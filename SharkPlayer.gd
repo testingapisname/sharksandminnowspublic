@@ -1,15 +1,6 @@
 extends KinematicBody2D
 
-
-
 # Player stats
-var health = 100
-var health_max = 100
-var health_regeneration = 1
-var mana = 100
-var mana_max = 100
-var mana_regeneration = 2
-
 var speed = 500
 var friction = 0.005
 var acceleration = 0.1
@@ -20,34 +11,20 @@ var attack_cooldown_time = 1000
 var next_attack_time = 0
 var attack_damage = 90
 
+# Player movement speed
+export var boostTimer = 10000000
+var last_direction = Vector2(0, 1)
+var attack_playing = false
+
 onready var screen_fader: TextureRect = $FadeLayer/ScreenFader
 
 signal player_stats_changed
 
 func _ready():
 	emit_signal("player_stats_changed", self)
-	
 
-	
 func _process(delta):
-	# Regenerates mana
-	var new_mana = min(mana + mana_regeneration * delta, mana_max)
-	if new_mana != mana:
-		mana = new_mana
-		emit_signal("player_stats_changed", self)
-
-	# Regenerates health
-	var new_health = min(health + health_regeneration * delta, health_max)
-	if new_health != health:
-		health = new_health
-		emit_signal("player_stats_changed", self)
-
-# Player movement speed
-
-export var boostTimer = 10000000
-var last_direction = Vector2(0, 1)
-var attack_playing = false
-
+	return
 
 func _physics_process(_delta):
 	# Get player input
@@ -79,8 +56,7 @@ func _physics_process(_delta):
 	# If input is digital, normalize it for diagonal movemeadnt
 	if abs(direction.x) == 1 and abs(direction.y) == 1:
 		direction = direction.normalized()
-	
-	
+		
 	# Apply movement
 	#var movement = speed * direction * delta
 	if attack_playing:
@@ -95,8 +71,6 @@ func _physics_process(_delta):
 		$RayCast2D.cast_to = direction.normalized() * 8
 	if not attack_playing:
 		animates_player(direction)
-
-
 
 func animates_player(direction: Vector2):
 	if direction != Vector2.ZERO:
@@ -113,7 +87,6 @@ func animates_player(direction: Vector2):
 		var animation = get_animation_direction(last_direction) + "_idle"
 		$AnimatedSprite.frames.set_animation_speed(animation, 2 + 8 * direction.length())
 		$AnimatedSprite.play(animation)
-
 
 func get_animation_direction(direction: Vector2):
 	var norm_direction = direction.normalized()
@@ -136,7 +109,6 @@ func _input(event):
 			var target = $RayCast2D.get_collider()
 			if target != null:
 				if target.name.find("Minnow") >= 0:
-					# Skeleton hit!
 					target.hit(attack_damage)
 			# Play attack animation
 			attack_playing = true
@@ -149,13 +121,7 @@ func _input(event):
 			attack_playing = false
 
 func hit(damage):
-	health -= damage
-	emit_signal("player_stats_changed", self)
-	if health <= 0:
-		set_process(false)
-		$AnimationPlayer.play("Game Over")
-	else:
-		$AnimationPlayer.play("Hit")
+	return
 
 func _on_AnimatedSprite_animation_finished():
 	attack_playing = false
