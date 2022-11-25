@@ -1,5 +1,6 @@
 extends Node
 
+
 var next_level = null
 
 const FADE_IN_TIME := 0.5
@@ -8,11 +9,16 @@ const FADE_OUT_TIME := 5.5
 onready var screen_fader: TextureRect = $FadeLayer/ScreenFader
 onready var current_level = $GrassLevel
 onready var anim = $AnimationPlayer
+var myString = "This thing"
+
 
 func _ready() -> void:
+	print(myString)
 	screen_fader.fade_out()
 	screen_fader.fade_in()
+	print(current_level)
 	current_level.connect("level_changed", self, "handle_level_changed")
+	print("Level Connected")
 
 func handle_level_changed(current_level_name: String):
 	var next_level_name: String

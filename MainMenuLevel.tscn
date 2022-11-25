@@ -111,6 +111,12 @@ script = ExtResource( 2 )
 margin_right = 40.0
 margin_bottom = 14.0
 
+[node name="MinnowCountLabel" type="Label" parent="."]
+margin_left = 4.0
+margin_top = 48.0
+margin_right = 43.0
+margin_bottom = 62.0
+
 [node name="ButtonClickedSound" type="AudioStreamPlayer" parent="."]
 stream = ExtResource( 3 )
 
