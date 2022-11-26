@@ -47,7 +47,7 @@ func load_level_parameters(new_level_parameters: Dictionary):
 	#	level_parameters.minnow_count = start_minnows
 		
 func instance_minnow(i):
-	print(minnow_StartPos)
+	#print(minnow_StartPos)
 	# Instance the minnow scene and add it to the scene tree
 	var minnow = minnow_scene.instance()
 	#var minnow = minnow_scene
@@ -75,21 +75,25 @@ func instance_minnow(i):
 		#	print("Minnow Count while minnow_count == 0: " + str(minnow_StartPos))
 		print(i)
 		print(minnow.position.x)
-		print(minnow.get_class())
+	#	print(minnow.get_class())
 		print(typeof(minnow.position.x))
-		minnow.position.x = minnow_StartPos
-		minnow.position.y = 970.309875
+		minnow.position.x = 0
+		print(minnow.position.x)
+		minnow.position.y = -670.309875
 		#	print("Minnow Position X : " + str(minnow.position.x))
 		#	print("Minnow Position y : " + str(minnow.position.y))
 		#	print("Minnow # " + str(minnow_count))
 			#print("Minnow Position X: " + str(minnow.position.x))
 			#print("Minnow Position Y: " + str(minnow.position.y))
-	elif i > 0:
+	elif i == 0:
 		#	placehold=0
 			#print("Minnow position " + str(minnow.position.x))
 			#minnow.position.x = -450.237579
 			#print("Minnow Count while minnow_count > 0: " + str(minnow_StartPos))
-		minnow.position.x = minnow.position.x - 100
+		print(minnow.position.x)
+		minnow.position.x = 200
+		minnow.position.y = -670.309875
+		print(minnow.position.x)
 		#minnow.position.y = minnow.position.y + 25
 			#minnow_StartPos = minnow.position.x
 			#minnow.position.y = 920.309875
@@ -100,6 +104,61 @@ func instance_minnow(i):
 			#print("Minnow Position Y: " + str(minnow.position.y))
 		#valid_position = test_position(minnow.position)
 		# Play skeleton's birth animation
+	elif i == 1:
+		print(minnow.position.x)
+		minnow.position.x = 300
+		minnow.position.y = -670.309875
+		print(minnow.position.x)
+	elif i == 2:
+		print(minnow.position.x)
+		minnow.position.x = 400
+		minnow.position.y = -670.309875
+		print(minnow.position.x)
+	elif i == 3:
+		print(minnow.position.x)
+		minnow.position.x = 500
+		minnow.position.y = -670.309875
+		print(minnow.position.x)
+	elif i == 4:
+		print(minnow.position.x)
+		minnow.position.x = 700
+		minnow.position.y = -670.309875
+		print(minnow.position.x)
+	elif i == 5:
+		print(minnow.position.x)
+		minnow.position.x = 800
+		minnow.position.y = -670.309875
+		print(minnow.position.x)
+	elif i == 6:
+		print(minnow.position.x)
+		minnow.position.x = 900
+		minnow.position.y = -670.309875
+		print(minnow.position.x)
+	elif i == 7:
+		print(minnow.position.x)
+		minnow.position.x = 1000
+		minnow.position.y = -670.309875
+		print(minnow.position.x)
+	elif i == 8:
+		print(minnow.position.x)
+		minnow.position.x = 1100
+		minnow.position.y = -670.309875
+		print(minnow.position.x)
+	elif i == 9:
+		print(minnow.position.x)
+		minnow.position.x = 1200
+		minnow.position.y = -670.309875
+		print(minnow.position.x)
+	elif i == 10:
+		print(minnow.position.x)
+		minnow.position.x = 1300
+		minnow.position.y = -670.309875
+		print(minnow.position.x)
+	elif i > 10:
+		print(minnow.position.x)
+		minnow.position.x = 300
+		minnow.position.y = -670.309875
+		print(minnow.position.x)
 	add_child(minnow)
 	minnow.arise()
 	# Connect Skeleton's death signal to the spawner
