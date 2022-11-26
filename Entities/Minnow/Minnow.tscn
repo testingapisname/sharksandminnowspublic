@@ -106,6 +106,7 @@ tracks/0/keys = {
 script = ExtResource( 3 )
 
 [node name="AnimatedSprite" type="AnimatedSprite" parent="."]
+position = Vector2( 500, 200 )
 frames = SubResource( 1 )
 animation = "left_idle"
 

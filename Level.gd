@@ -3,7 +3,8 @@ extends Node2D
 signal level_changed(level_name)
 
 onready var screen_fader: TextureRect = $FadeLayer/ScreenFader
-#var minnow_scene = preload("res://Entities/Minnow/Minnow.tscn")
+#onready var minnow_scene = get_node("/root/Main/SceneSwitcher/MainMenuLevel/Minnow")#preload("res://Entities/Minnow/Minnow.tscn")
+var minnow_scene = preload("res://Entities/Minnow/Minnow.tscn")
 
 
 export var spawn_area_minnows : Rect2 = Rect2(0, 0, 0, 0)
@@ -12,7 +13,7 @@ export var max_minnows = 10
 export var start_minnows = 10
 export var more_minnows = 0
 
-var minnow_StartPos = -420.237579
+var minnow_StartPos = -620.237579
 var placehold = 0
 
 var tilemap
@@ -28,30 +29,33 @@ var level_parameters := {
 
 func load_level_parameters(new_level_parameters: Dictionary):
 	level_parameters = new_level_parameters
-	print($ClickLabel)
 	$ClickLabel.text = "Clicks: " + str(level_parameters.clicks)
-	print($MinnowCountLabel)
 	$MinnowCountLabel.text = "Minnow Count: " + str(level_parameters.minnow_count)
-	print("Level")
-	print(get_tree().root.get_child(0))
-	tilemap = get_tree().root.get_node("./TileMap")
-	tree_tilemap = get_tree().root.get_node("./TileMap")
+	tilemap = get_node("/root/Main/SceneSwitcher/MainMenuLevel/TileMap")
+	tree_tilemap = get_node("/root/Main/SceneSwitcher/MainMenuLevel/TileMap")
+	
+	if get_node("/root/Main/SceneSwitcher/MainMenuLevel/TileMap"):
+		rng.randomize()
+		for i in range(start_minnows):
+			instance_minnow(i)
+			level_parameters.minnow_count = start_minnows
 	
 	rng.randomize()
-	for i in range(start_minnows):
-		instance_minnow()
+	#for i in range(start_minnows):
+	#	instance_minnow()
 		#print("Minnow Count: " + str(minnow_count))
-		level_parameters.minnow_count = start_minnows
+	#	level_parameters.minnow_count = start_minnows
 		
-func instance_minnow():
+func instance_minnow(i):
+	print(minnow_StartPos)
 	# Instance the minnow scene and add it to the scene tree
-	#var minnow = minnow_scene.instance()
-	#add_child(minnow)
+	var minnow = minnow_scene.instance()
+	#var minnow = minnow_scene
 	#print(minnow.get_instance_id())
 	# Place the skeleton in a valid position
 #	var test = globalGameVariables.minnow_count
-	var valid_position = false
-	while not valid_position:
+	#var valid_position = false
+	#while not valid_position:
 		#minnow.position.x = spawn_area.position.x + rng.randf_range(0, spawn_area.size.x)
 		#minnow.position.y = spawn_area.position.y + rng.randf_range(0, spawn_area.size.y)
 		#print("Rand Range X: " + str(rng.randf_range(0, spawn_area.size.x)))
@@ -66,22 +70,27 @@ func instance_minnow():
 		#print("Minnow Position Y: " + str(minnow.position.y))
 		#print("Minnow Position: " + str(minnow.position))
 
-		if level_parameters.minnow_count == 0:
-			placehold=0
+	if i == 0:
+		#	placehold=0
 		#	print("Minnow Count while minnow_count == 0: " + str(minnow_StartPos))
-	#		minnow.position.x = minnow_StartPos
-		#	minnow.position.y = 970.309875
+		print(i)
+		print(minnow.position.x)
+		print(minnow.get_class())
+		print(typeof(minnow.position.x))
+		minnow.position.x = minnow_StartPos
+		minnow.position.y = 970.309875
 		#	print("Minnow Position X : " + str(minnow.position.x))
 		#	print("Minnow Position y : " + str(minnow.position.y))
 		#	print("Minnow # " + str(minnow_count))
 			#print("Minnow Position X: " + str(minnow.position.x))
 			#print("Minnow Position Y: " + str(minnow.position.y))
-		elif level_parameters.minnow_count > 0:
-			placehold=0
+	elif i > 0:
+		#	placehold=0
 			#print("Minnow position " + str(minnow.position.x))
 			#minnow.position.x = -450.237579
 			#print("Minnow Count while minnow_count > 0: " + str(minnow_StartPos))
-			#minnow.position.x = minnow_StartPos + 100
+		minnow.position.x = minnow.position.x - 100
+		#minnow.position.y = minnow.position.y + 25
 			#minnow_StartPos = minnow.position.x
 			#minnow.position.y = 920.309875
 		#	print("Minnow Position X : "+str(minnow.position.x))
@@ -89,11 +98,10 @@ func instance_minnow():
 			#print("Minnow # " + str(minnow_count))
 			#print("Minnow Position X: " + str(minnow.position.x))
 			#print("Minnow Position Y: " + str(minnow.position.y))
-			#minnow.position.x = -420.697579
-			#minnow.position.y = -675.309875
 		#valid_position = test_position(minnow.position)
 		# Play skeleton's birth animation
-	#minnow.arise()
+	add_child(minnow)
+	minnow.arise()
 	# Connect Skeleton's death signal to the spawner
 	#print(minnow_count)
 	#minnow.connect("death", self, "_on_Skeleton_death")

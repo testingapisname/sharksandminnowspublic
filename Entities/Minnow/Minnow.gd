@@ -36,8 +36,6 @@ func _ready():
 	#print("Get Tree Root Name")
 	#print(get_tree().root.name.find("StartMenu"))
 	#print("Get Current Scene Name Child")
-	print("Minnow")
-	print(get_tree().get_current_scene().get_child(0).get_name())
 	
 	var getSceneChild = get_tree().get_current_scene().get_child(0).get_name()#get_tree().get_current_scene().get_child(2).get_name()
 	match getSceneChild:
@@ -64,7 +62,8 @@ func _on_Timer_timeout():
 #	print(position)
 #	print("player position")
 	#print(player)
-	var current_sceneChild = str(get_tree().get_current_scene().get_child(1).get_name())
+	#var current_sceneChild = str(get_tree().get_current_scene().get_child(1).get_name())
+	var current_sceneChild = str(get_node("/root/Main/SceneSwitcher/MainMenuLevel"))
 	var _current_scene = str(get_tree().get_current_scene().get_name())
 	#print("This is current_sceneChild: " + str(current_sceneChild))
 	#print("This is current_scene: " + str(current_scene))
@@ -156,13 +155,12 @@ func _on_Timer_timeout():
 		#	print("This is Garbage on timer in minnow")
 			#print("Get Tree")
 			#print(get_tree())
-			print("Get Tree Root Name")
-			print(get_tree().root.name.find("StartMenu"))
 			#print("Get Current Scene Name Child")
 #			print(get_tree().get_current_scene().get_child(2).get_name())
-			var getSceneChild = get_tree().get_current_scene().get_child(1).get_name()#.get_child().get_name()
-			print(getSceneChild)
-			player = get_tree().root.get_node("/root/MainMenu/Node/Player")
+			#var getSceneChild = get_tree().get_current_scene().get_child(1).get_name()#.get_child().get_name()
+			#print(getSceneChild)
+			#player = get_tree().root.get_node("/root/MainMenu/Node/Player")
+			player = get_tree().root.get_node("/root/Main/SceneSwitcher/MainMenuLevel/SharkPlayer")
 			var player_relative_position = player.position - position
 		#	print("After Player Position error")
 			if player_relative_position.length() <= 16:

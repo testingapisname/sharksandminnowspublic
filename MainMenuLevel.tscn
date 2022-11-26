@@ -154,6 +154,7 @@ animation = "up_attack"
 [node name="Camera2D" type="Camera2D" parent="SharkPlayer"]
 position = Vector2( 515, 108 )
 current = true
+zoom = Vector2( 5, 5 )
 
 [connection signal="pressed" from="ChangeSceneButton" to="." method="_on_ChangeSceneButton_pressed"]
 [connection signal="animation_finished" from="SharkPlayer/AnimatedSprite" to="SharkPlayer" method="_on_AnimatedSprite_animation_finished"]
