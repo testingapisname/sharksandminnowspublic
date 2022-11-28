@@ -47,7 +47,8 @@ func _ready():
 			player = get_tree().root.get_node("/root/MainMenu/upScene/Player")
 		_:
 			var _current_scene = str(get_tree().get_current_scene().get_name())
-			player = get_tree().root.get_node("/root/MainMenu/"+str(getSceneChild)+"/Player")
+			player = get_tree().root.get_node("/root/MainMenu/"+str(getSceneChild)+"/SharkPlayer")
+			print(player)
 #	print("Player")
 #	print(player)
 	#print("Current Scene Name: " + str(get_tree().get_current_scene().get_name()))
@@ -64,6 +65,12 @@ func _on_Timer_timeout():
 	#print(player)
 	#var current_sceneChild = str(get_tree().get_current_scene().get_child(1).get_name())
 	var current_sceneChild = str(get_node("/root/Main/SceneSwitcher/MainMenuLevel"))
+	print("Current Scene Child")
+	print(current_sceneChild)
+	if !get_node("/root/Main/SceneSwitcher/MainMenuLevel"):
+		current_sceneChild = str(get_node("/root/Main/SceneSwitcher/MainMenuLevelUp"))
+		print("Null")
+		print(current_sceneChild)
 	var _current_scene = str(get_tree().get_current_scene().get_name())
 	#print("This is current_sceneChild: " + str(current_sceneChild))
 	#print("This is current_scene: " + str(current_scene))
@@ -161,6 +168,8 @@ func _on_Timer_timeout():
 			#print(getSceneChild)
 			#player = get_tree().root.get_node("/root/MainMenu/Node/Player")
 			player = get_tree().root.get_node("/root/Main/SceneSwitcher/MainMenuLevel/SharkPlayer")
+			if !player:
+				player = get_tree().root.get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/SharkPlayer")
 			var player_relative_position = player.position - position
 		#	print("After Player Position error")
 			if player_relative_position.length() <= 16:
@@ -238,6 +247,8 @@ func _on_AnimatedSprite_animation_finished():
 		$AnimatedSprite.animation = "down_idle"
 		$Timer.start()
 	elif $AnimatedSprite.animation == "death":
+		print(Level.level_parameters.minnow_count)
+		Level.level_parameters.minnow_count = Level.level_parameters.minnow_count - 1
 		get_tree().queue_delete(self)
 	other_animation_playing = false
 

@@ -1,0 +1,123 @@
+[gd_scene load_steps=21 format=2]
+
+[ext_resource path="res://SharkPlayer.gd" type="Script" id=1]
+[ext_resource path="res://Entities/Shark/shark_left_attack_02.png" type="Texture" id=2]
+[ext_resource path="res://Entities/Shark/shark_left_idle_02.png" type="Texture" id=3]
+[ext_resource path="res://Entities/Shark/shark_down_idle_01.png" type="Texture" id=4]
+[ext_resource path="res://Entities/Shark/shark_right_attack_02.png" type="Texture" id=5]
+[ext_resource path="res://Entities/Shark/shark_left_idle_01.png" type="Texture" id=6]
+[ext_resource path="res://Entities/Shark/shark_left_attack_01.png" type="Texture" id=7]
+[ext_resource path="res://Entities/Shark/shark_up_idle_01.png" type="Texture" id=8]
+[ext_resource path="res://Entities/Shark/shark_right_idle_01.png" type="Texture" id=9]
+[ext_resource path="res://Entities/Shark/shark_down_idle_02.png" type="Texture" id=10]
+[ext_resource path="res://Entities/Shark/shark_up_attack_02.png" type="Texture" id=11]
+[ext_resource path="res://Entities/Shark/shark_right_idle_02.png" type="Texture" id=12]
+[ext_resource path="res://Entities/Shark/shark_right_attack_01.png" type="Texture" id=13]
+[ext_resource path="res://Entities/Shark/shark_down_attack_01.png" type="Texture" id=14]
+[ext_resource path="res://Entities/Shark/shark_up_attack_01.png" type="Texture" id=15]
+[ext_resource path="res://Entities/Shark/shark_up_idle_02.png" type="Texture" id=16]
+[ext_resource path="res://Entities/Shark/shark_down_attack_02.png" type="Texture" id=17]
+
+[sub_resource type="RectangleShape2D" id=1]
+extents = Vector2( 10, 7 )
+
+[sub_resource type="Animation" id=3]
+resource_name = "Hit"
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray(  ),
+"transitions": PoolRealArray(  ),
+"update": 0,
+"values": [  ]
+}
+
+[sub_resource type="SpriteFrames" id=2]
+animations = [ {
+"frames": [ ExtResource( 4 ), ExtResource( 14 ), ExtResource( 17 ) ],
+"loop": true,
+"name": "down_attack",
+"speed": 7.0
+}, {
+"frames": [ ExtResource( 4 ), ExtResource( 10 ) ],
+"loop": true,
+"name": "down_idle",
+"speed": 1.0
+}, {
+"frames": [ ExtResource( 4 ), ExtResource( 10 ) ],
+"loop": true,
+"name": "down_walk",
+"speed": 10.0
+}, {
+"frames": [ ExtResource( 6 ), ExtResource( 7 ), ExtResource( 2 ) ],
+"loop": true,
+"name": "left_attack",
+"speed": 7.0
+}, {
+"frames": [ ExtResource( 6 ), ExtResource( 3 ) ],
+"loop": true,
+"name": "left_idle",
+"speed": 1.0
+}, {
+"frames": [ ExtResource( 6 ), ExtResource( 3 ) ],
+"loop": true,
+"name": "left_walk",
+"speed": 10.0
+}, {
+"frames": [ ExtResource( 9 ), ExtResource( 13 ), ExtResource( 5 ) ],
+"loop": true,
+"name": "right_attack",
+"speed": 7.0
+}, {
+"frames": [ ExtResource( 9 ), ExtResource( 12 ) ],
+"loop": true,
+"name": "right_idle",
+"speed": 1.0
+}, {
+"frames": [ ExtResource( 9 ), ExtResource( 12 ) ],
+"loop": true,
+"name": "right_walk",
+"speed": 10.0
+}, {
+"frames": [ ExtResource( 8 ), ExtResource( 15 ), ExtResource( 11 ) ],
+"loop": true,
+"name": "up_attack",
+"speed": 7.0
+}, {
+"frames": [ ExtResource( 8 ), ExtResource( 16 ) ],
+"loop": true,
+"name": "up_idle",
+"speed": 1.0
+}, {
+"frames": [ ExtResource( 8 ), ExtResource( 16 ) ],
+"loop": true,
+"name": "up_walk",
+"speed": 10.0
+} ]
+
+[node name="SharkPlayer" type="KinematicBody2D"]
+script = ExtResource( 1 )
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource( 1 )
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+anims/Hit = SubResource( 3 )
+
+[node name="AnimatedSprite" type="AnimatedSprite" parent="."]
+frames = SubResource( 2 )
+animation = "up_attack"
+
+[node name="Camera2D" type="Camera2D" parent="."]
+current = true
+
+[node name="RayCast2D" type="RayCast2D" parent="."]
+scale = Vector2( 1, 1.2 )
+enabled = true
+cast_to = Vector2( 0, -10.8333 )
+
+[connection signal="animation_finished" from="AnimatedSprite" to="." method="_on_AnimatedSprite_animation_finished"]

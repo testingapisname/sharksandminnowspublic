@@ -13,8 +13,8 @@ export var max_minnows = 10
 export var start_minnows = 10
 export var more_minnows = 0
 
-var x = -450
-var y = -670
+var x = 10
+var y = 420
 
 var minnow_StartPos = -620.237579
 var placehold = 0
@@ -33,24 +33,24 @@ var level_parameters := {
 func load_level_parameters(new_level_parameters: Dictionary):
 	level_parameters = new_level_parameters
 	$ClickLabel.text = "Clicks: " + str(level_parameters.clicks)
-	$MinnowCountLabel.text = "Minnow Count: " + str(level_parameters.minnow_count)
+	$MinnowCountLabel.text = "Minnow Count: " + str(Level.level_parameters.minnow_count)
 	tilemap = get_node("/root/Main/SceneSwitcher/MainMenuLevel/TileMap")
 	tree_tilemap = get_node("/root/Main/SceneSwitcher/MainMenuLevel/TileMap")
+	if level_name == "MainMenuLevel":
+		y = -470
 	
 	if get_node("/root/Main/SceneSwitcher/MainMenuLevel/TileMap"):
-		rng.randomize()
-		for i in range(start_minnows):
-			instance_minnow(x,y)
+		for i in range(Level.level_parameters.minnow_count):
+			instance_minnow(x,y,level_parameters)
 			x = x + 100
-			level_parameters.minnow_count = start_minnows
+			#level_parameters.minnow_count = start_minnows
 	
-	rng.randomize()
 	#for i in range(start_minnows):
 	#	instance_minnow()
 		#print("Minnow Count: " + str(minnow_count))
 	#	level_parameters.minnow_count = start_minnows
 		
-func instance_minnow(x,y):
+func instance_minnow(x,y, level_parameters):
 	#print(minnow_StartPos)
 	# Instance the minnow scene and add it to the scene tree
 	var minnow = minnow_scene.instance()
@@ -80,7 +80,9 @@ func instance_minnow(x,y):
 	minnow.arise()
 	# Connect Skeleton's death signal to the spawner
 	#print(minnow_count)
-	#minnow.connect("death", self, "_on_Skeleton_death")
+	#print(minnow.connect("death", self, "_on_Skeleton_death"))
+	#if minnow.connect("death", self, "_on_Skeleton_death"):
+	#	level_parameters.minnow_count = level_parameters.minnow_count - 1
 		
 func test_position(position : Vector2):
 	# Check if the cell type in this position is grass or sand

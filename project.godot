@@ -13,6 +13,10 @@ config_version=4
 config/name="Godot Level Switcher Tutorial"
 run/main_scene="res://Main.tscn"
 
+[autoload]
+
+Level="*res://Level.gd"
+
 [input]
 
 attack={

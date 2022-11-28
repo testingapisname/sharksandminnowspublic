@@ -30,8 +30,12 @@ func handle_level_changed(current_level_name: String):
 			next_level_name = "MainMenu"
 		"desert":
 			next_level_name = "Grass"
+		"MainMenuLevel":
+			next_level_name = "MainMenuLevelUp"
+			print(next_level_name)
 		_:
 			next_level_name = "MainMenu"
+			print(next_level_name)
 
 	next_level = load("res://" + next_level_name + "Level.tscn").instance()
 	add_child(next_level)

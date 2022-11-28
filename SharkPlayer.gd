@@ -107,6 +107,7 @@ func _input(event):
 		if now >= next_attack_time:
 		# What's the target?
 			var target = $RayCast2D.get_collider()
+			print(target)
 			if target != null:
 				if target.name.find("Minnow") >= 0:
 					target.hit(attack_damage)
