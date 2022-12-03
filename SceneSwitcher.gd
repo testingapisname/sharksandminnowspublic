@@ -37,6 +37,9 @@ func handle_level_changed(current_level_name: String):
 			next_level_name = "MainMenu"
 			print(next_level_name)
 
+
+	screen_fader.fade_out()
+	screen_fader.fade_in()
 	next_level = load("res://" + next_level_name + "Level.tscn").instance()
 	add_child(next_level)
 	next_level.connect("level_changed", self, "handle_level_changed")
