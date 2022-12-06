@@ -114,10 +114,18 @@ animation = "up_attack"
 
 [node name="Camera2D" type="Camera2D" parent="."]
 current = true
+zoom = Vector2( 0.75, 0.75 )
 
 [node name="RayCast2D" type="RayCast2D" parent="."]
 scale = Vector2( 4, 2 )
 enabled = true
 cast_to = Vector2( 0, -10.8333 )
+
+[node name="MinnowCountLabel" type="Label" parent="."]
+margin_left = -504.0
+margin_top = -295.0
+margin_right = -405.0
+margin_bottom = -277.0
+text = "Minnow Count: 10"
 
 [connection signal="animation_finished" from="AnimatedSprite" to="." method="_on_AnimatedSprite_animation_finished"]

@@ -120,6 +120,10 @@ func _input(event):
 			next_attack_time = now + attack_cooldown_time
 		else:
 			attack_playing = false
+	if event.is_action_pressed("pause") and get_tree().paused == false:
+		get_tree().paused = true
+	else:
+		get_tree().paused = false
 
 func hit(damage):
 	return

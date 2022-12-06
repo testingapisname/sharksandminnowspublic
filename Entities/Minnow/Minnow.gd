@@ -48,33 +48,27 @@ func _ready():
 		_:
 			var _current_scene = str(get_tree().get_current_scene().get_name())
 			player = get_tree().root.get_node("/root/MainMenu/"+str(getSceneChild)+"/SharkPlayer")
-			print(player)
-#	print("Player")
-#	print(player)
+	#print("Player")
+	#print(player)
 	#print("Current Scene Name: " + str(get_tree().get_current_scene().get_name()))
 	
-
 	rng.randomize()
 
 func _on_Timer_timeout():
 	# Calculate the position of the player relative to the skeleton
-#	print("Player Position error")
-#	print("Position")
-#	print(position)
-#	print("player position")
+	#print("Player Position error")
+	#print("Position")
+	#print(position)
+	#print("player position")
 	#print(player)
 	#var current_sceneChild = str(get_tree().get_current_scene().get_child(1).get_name())
 	var current_sceneChild = str(get_node("/root/Main/SceneSwitcher/MainMenuLevel"))
-	print("Current Scene Child")
-	print(current_sceneChild)
 	if !get_node("/root/Main/SceneSwitcher/MainMenuLevel"):
 		current_sceneChild = str(get_node("/root/Main/SceneSwitcher/MainMenuLevelUp"))
-		print("Null")
-		print(current_sceneChild)
 	var _current_scene = str(get_tree().get_current_scene().get_name())
 	#print("This is current_sceneChild: " + str(current_sceneChild))
 	#print("This is current_scene: " + str(current_scene))
-#	print("On Timer Current_"+current_scene)
+	#print("On Timer Current_"+current_scene)
 	#player = get_tree().root.get_node("/root/MainMenu/upScene/Player")
 	#print("Player Loaded")
 	#print(player)
@@ -159,11 +153,11 @@ func _on_Timer_timeout():
 			if bounce_countdown > 0:
 				bounce_countdown = bounce_countdown - 1
 		_:
-		#	print("This is Garbage on timer in minnow")
+			#print("This is Garbage on timer in minnow")
 			#print("Get Tree")
 			#print(get_tree())
 			#print("Get Current Scene Name Child")
-#			print(get_tree().get_current_scene().get_child(2).get_name())
+			#print(get_tree().get_current_scene().get_child(2).get_name())
 			#var getSceneChild = get_tree().get_current_scene().get_child(1).get_name()#.get_child().get_name()
 			#print(getSceneChild)
 			#player = get_tree().root.get_node("/root/MainMenu/Node/Player")
@@ -193,9 +187,6 @@ func _on_Timer_timeout():
 	# Update bounce countdown
 			if bounce_countdown > 0:
 				bounce_countdown = bounce_countdown - 1
-
-			
-	
 
 func _physics_process(delta):
 	var movement = direction * speed * delta
@@ -249,6 +240,10 @@ func _on_AnimatedSprite_animation_finished():
 	elif $AnimatedSprite.animation == "death":
 		print(Level.level_parameters.minnow_count)
 		Level.level_parameters.minnow_count = Level.level_parameters.minnow_count - 1
+		if get_node("/root/Main/SceneSwitcher/MainMenuLevel/MinnowCountLabel"): 
+			get_node("/root/Main/SceneSwitcher/MainMenuLevel/SharkPlayer/MinnowCountLabel").text = "Minnow Count: " + str(Level.level_parameters.minnow_count)
+		if get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/MinnowCountLabel"):
+			get_node("/root/Main/SceneSwitcher/MainMenuLevel/SharkPlayer/MinnowCountLabel").text = "Minnow Count: " + str(Level.level_parameters.minnow_count)
 		get_tree().queue_delete(self)
 	other_animation_playing = false
 
@@ -267,7 +262,6 @@ func _process(delta):
 			$AnimatedSprite.play(animation)
 			# Add cooldown time to current time
 			next_attack_time = now + attack_cooldown_time
-	
 func hit(damage):
 	health -= damage
 	if health > 0:
@@ -279,8 +273,6 @@ func hit(damage):
 		other_animation_playing = true
 		$AnimatedSprite.play("death")
 		emit_signal("death")
-
-
 
 func _on_AnimatedSprite_frame_changed():
 	if $AnimatedSprite.animation.ends_with("_attack") and $AnimatedSprite.frame == 1:

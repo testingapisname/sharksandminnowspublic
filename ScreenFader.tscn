@@ -11,8 +11,9 @@ gradient = SubResource( 1 )
 width = 2048
 
 [node name="ScreenFader" type="TextureRect"]
-margin_right = 1023.0
-margin_bottom = 602.0
+margin_right = 5913.0
+margin_bottom = 3325.0
+rect_scale = Vector2( 0.967101, 1.08843 )
 texture = SubResource( 2 )
 expand = true
 stretch_mode = 1

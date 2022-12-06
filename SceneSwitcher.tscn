@@ -65,6 +65,8 @@ anims/fade_out = SubResource( 2 )
 
 [node name="FadeLayer" type="CanvasLayer" parent="."]
 layer = 3
+scale = Vector2( 2, 2 )
+transform = Transform2D( 2, 0, 0, 2, 0, 0 )
 
 [node name="ScreenFader" parent="FadeLayer" instance=ExtResource( 3 )]
 visible = false

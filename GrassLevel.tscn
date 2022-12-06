@@ -80,8 +80,8 @@ layer = 3
 visible = false
 
 [node name="ScreenFader" parent="FadeLayer" instance=ExtResource( 6 )]
-margin_right = 1280.0
-margin_bottom = 720.0
+margin_right = 1920.0
+margin_bottom = 1080.0
 
 [connection signal="pressed" from="ChangeSceneButton" to="." method="_on_ChangeSceneButton_pressed"]
 [connection signal="pressed" from="ClickButton" to="." method="_on_ClickButton_pressed"]

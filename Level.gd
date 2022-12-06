@@ -33,7 +33,7 @@ var level_parameters := {
 func load_level_parameters(new_level_parameters: Dictionary):
 	level_parameters = new_level_parameters
 	$ClickLabel.text = "Clicks: " + str(level_parameters.clicks)
-	$MinnowCountLabel.text = "Minnow Count: " + str(Level.level_parameters.minnow_count)
+	#$MinnowCountLabel.text = "Minnow Count: " + str(Level.level_parameters.minnow_count)
 	tilemap = get_node("/root/Main/SceneSwitcher/MainMenuLevel/TileMap")
 	tree_tilemap = get_node("/root/Main/SceneSwitcher/MainMenuLevel/TileMap")
 	if level_name == "MainMenuLevel":
@@ -136,7 +136,6 @@ func _on_ChangeSceneButton_pressed() -> void:
 	print("Pressed Change Scene")
 	$ButtonClickedSound.play()
 	$ChangeSceneButton.disabled = true
-	print(level_name)
 	emit_signal("level_changed", level_name)
 
 func _on_ClickButton_pressed() -> void:
