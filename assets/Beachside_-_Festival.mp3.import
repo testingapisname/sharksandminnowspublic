@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/Beachside_-_Festival.mp3-23ce9196d411cc03ff1bbb9a200468d6.mp3str"
+
+[deps]
+
+source_file="res://assets/Beachside_-_Festival.mp3"
+dest_files=[ "res://.import/Beachside_-_Festival.mp3-23ce9196d411cc03ff1bbb9a200468d6.mp3str" ]
+
+[params]
+
+loop=true
+loop_offset=0

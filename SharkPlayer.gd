@@ -103,6 +103,7 @@ func get_animation_direction(direction: Vector2):
 func _input(event):
 	if event.is_action_pressed("attack"):
 	# Check if player can attack
+		$SharkBite.play()
 		var now = OS.get_ticks_msec()
 		if now >= next_attack_time:
 		# What's the target?
@@ -115,18 +116,17 @@ func _input(event):
 			attack_playing = true
 			var animation = get_animation_direction(last_direction) + "_attack"
 			$AnimatedSprite.play(animation)
-			
 		# Add cooldown time to current time
 			next_attack_time = now + attack_cooldown_time
 		else:
 			attack_playing = false
-	if event.is_action_pressed("pause") and get_tree().paused == false:
+	if event.is_action_pressed("pause"):
 		get_tree().paused = true
-	else:
-		get_tree().paused = false
+		$PauseScene.show()
 
 func hit(damage):
 	return
 
 func _on_AnimatedSprite_animation_finished():
 	attack_playing = false
+	$Swimming.play()

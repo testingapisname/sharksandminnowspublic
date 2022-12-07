@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/SharkBite2.mp3-09f37ff5f803c0cb666f7d41cb40b6d7.mp3str"
+
+[deps]
+
+source_file="res://assets/SharkBite2.mp3"
+dest_files=[ "res://.import/SharkBite2.mp3-09f37ff5f803c0cb666f7d41cb40b6d7.mp3str" ]
+
+[params]
+
+loop=false
+loop_offset=0

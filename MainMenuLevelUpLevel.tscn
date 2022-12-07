@@ -1,10 +1,11 @@
-[gd_scene load_steps=6 format=2]
+[gd_scene load_steps=7 format=2]
 
 [ext_resource path="res://assets/Video-Game-Power-Level-Up-B1-www.fesliyanstudios.com (1).wav" type="AudioStream" id=1]
 [ext_resource path="res://assets/Door-Bell-Ding-A1-www.fesliyanstudios.com.wav" type="AudioStream" id=2]
 [ext_resource path="res://Entities/Shark/SharkPlayer.tscn" type="PackedScene" id=3]
 [ext_resource path="res://Level.gd" type="Script" id=4]
 [ext_resource path="res://assets/MapTileset.tres" type="TileSet" id=5]
+[ext_resource path="res://assets/Beachside_-_Festival.mp3" type="AudioStream" id=6]
 
 [node name="MainMenuLevelUp" type="Node2D"]
 position = Vector2( -1978, 1542 )
@@ -40,5 +41,9 @@ tile_data = PoolIntArray( -3735552, 0, 0, -3670016, 0, 0, -3538949, 0, 0, -35389
 
 [node name="SharkPlayer" parent="." instance=ExtResource( 3 )]
 position = Vector2( 159, 29 )
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource( 6 )
+autoplay = true
 
 [connection signal="pressed" from="ChangeSceneButton" to="." method="_on_ChangeSceneButton_pressed"]

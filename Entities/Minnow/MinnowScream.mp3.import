@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/MinnowScream.mp3-a06fdf3c0a31f5bef871dedfa5d0a6cc.mp3str"
+
+[deps]
+
+source_file="res://Entities/Minnow/MinnowScream.mp3"
+dest_files=[ "res://.import/MinnowScream.mp3-a06fdf3c0a31f5bef871dedfa5d0a6cc.mp3str" ]
+
+[params]
+
+loop=true
+loop_offset=0

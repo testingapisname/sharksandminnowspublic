@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=2]
+[gd_scene load_steps=24 format=2]
 
 [ext_resource path="res://SharkPlayer.gd" type="Script" id=1]
 [ext_resource path="res://Entities/Shark/shark_left_attack_02.png" type="Texture" id=2]
@@ -17,6 +17,9 @@
 [ext_resource path="res://Entities/Shark/shark_up_attack_01.png" type="Texture" id=15]
 [ext_resource path="res://Entities/Shark/shark_up_idle_02.png" type="Texture" id=16]
 [ext_resource path="res://Entities/Shark/shark_down_attack_02.png" type="Texture" id=17]
+[ext_resource path="res://assets/SharkBite2.mp3" type="AudioStream" id=18]
+[ext_resource path="res://PauseScene.tscn" type="PackedScene" id=19]
+[ext_resource path="res://assets/SwimSoundShort.mp3" type="AudioStream" id=20]
 
 [sub_resource type="RectangleShape2D" id=1]
 extents = Vector2( 10, 7 )
@@ -127,5 +130,15 @@ margin_top = -295.0
 margin_right = -405.0
 margin_bottom = -277.0
 text = "Minnow Count: 10"
+
+[node name="PauseScene" parent="." instance=ExtResource( 19 )]
+pause_mode = 2
+visible = false
+
+[node name="SharkBite" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource( 18 )
+
+[node name="Swimming" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource( 20 )
 
 [connection signal="animation_finished" from="AnimatedSprite" to="." method="_on_AnimatedSprite_animation_finished"]

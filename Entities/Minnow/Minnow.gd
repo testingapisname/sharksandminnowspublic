@@ -27,7 +27,7 @@ var attack_cooldown_time = 1500
 var next_attack_time = 0
 var round_direction = 0 #Use this to get the minnows to go up or down. 0 = down / 1 = up
 
-signal death
+#signal death
 
 func _ready():
 	#print("Minnow Scene Started _ready")
@@ -243,9 +243,11 @@ func _on_AnimatedSprite_animation_finished():
 		if get_node("/root/Main/SceneSwitcher/MainMenuLevel/MinnowCountLabel"): 
 			get_node("/root/Main/SceneSwitcher/MainMenuLevel/SharkPlayer/MinnowCountLabel").text = "Minnow Count: " + str(Level.level_parameters.minnow_count)
 		if get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/MinnowCountLabel"):
-			get_node("/root/Main/SceneSwitcher/MainMenuLevel/SharkPlayer/MinnowCountLabel").text = "Minnow Count: " + str(Level.level_parameters.minnow_count)
+			get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/SharkPlayer/MinnowCountLabel").text = "Minnow Count: " + str(Level.level_parameters.minnow_count)
+		
 		get_tree().queue_delete(self)
 	other_animation_playing = false
+
 
 func _process(delta):
 	# Regenerates health
@@ -263,6 +265,7 @@ func _process(delta):
 			# Add cooldown time to current time
 			next_attack_time = now + attack_cooldown_time
 func hit(damage):
+	$DeadMinnow.play()
 	health -= damage
 	if health > 0:
 		$AnimationPlayer.play("hit")
