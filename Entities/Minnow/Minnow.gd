@@ -265,7 +265,7 @@ func _process(delta):
 			# Add cooldown time to current time
 			next_attack_time = now + attack_cooldown_time
 func hit(damage):
-	$DeadMinnow.play()
+	$AnimationPlayer.play("DeadMinnow")
 	health -= damage
 	if health > 0:
 		$AnimationPlayer.play("hit")

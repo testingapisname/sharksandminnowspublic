@@ -42,7 +42,8 @@ tile_data = PoolIntArray( -3735552, 0, 0, -3670016, 0, 0, -3538949, 0, 0, -35389
 [node name="SharkPlayer" parent="." instance=ExtResource( 3 )]
 position = Vector2( 159, 29 )
 
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="SharkPlayer"]
+position = Vector2( -159, -29 )
 stream = ExtResource( 6 )
 autoplay = true
 
