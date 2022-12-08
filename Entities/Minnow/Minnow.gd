@@ -27,16 +27,8 @@ var attack_cooldown_time = 1500
 var next_attack_time = 0
 var round_direction = 0 #Use this to get the minnows to go up or down. 0 = down / 1 = up
 
-#signal death
 
 func _ready():
-	#print("Minnow Scene Started _ready")
-	#print("Get Tree")
-	#print(get_tree())
-	#print("Get Tree Root Name")
-	#print(get_tree().root.name.find("StartMenu"))
-	#print("Get Current Scene Name Child")
-	
 	var getSceneChild = get_tree().get_current_scene().get_child(0).get_name()#get_tree().get_current_scene().get_child(2).get_name()
 	match getSceneChild:
 		"Root":
@@ -48,39 +40,16 @@ func _ready():
 		_:
 			var _current_scene = str(get_tree().get_current_scene().get_name())
 			player = get_tree().root.get_node("/root/MainMenu/"+str(getSceneChild)+"/SharkPlayer")
-	#print("Player")
-	#print(player)
-	#print("Current Scene Name: " + str(get_tree().get_current_scene().get_name()))
-	
 	rng.randomize()
 
 func _on_Timer_timeout():
-	# Calculate the position of the player relative to the skeleton
-	#print("Player Position error")
-	#print("Position")
-	#print(position)
-	#print("player position")
-	#print(player)
-	#var current_sceneChild = str(get_tree().get_current_scene().get_child(1).get_name())
 	var current_sceneChild = str(get_node("/root/Main/SceneSwitcher/MainMenuLevel"))
 	if !get_node("/root/Main/SceneSwitcher/MainMenuLevel"):
 		current_sceneChild = str(get_node("/root/Main/SceneSwitcher/MainMenuLevelUp"))
 	var _current_scene = str(get_tree().get_current_scene().get_name())
-	#print("This is current_sceneChild: " + str(current_sceneChild))
-	#print("This is current_scene: " + str(current_scene))
-	#print("On Timer Current_"+current_scene)
-	#player = get_tree().root.get_node("/root/MainMenu/upScene/Player")
-	#print("Player Loaded")
-	#print(player)
-	#print("Before Player Used")
-	#print(current_scene)
-	#print(current_sceneChild)
-	
 	match current_sceneChild:
 		"Root":
-		#	print("This is Root on timer in minnow")
 			var player_relative_position = player.position - position
-		#	print("After Player Position error")
 			if player_relative_position.length() <= 16:
 				# If player is near, don't move but turn toward it
 				direction = Vector2.ZERO
@@ -101,71 +70,11 @@ func _on_Timer_timeout():
 	# Update bounce countdown
 			if bounce_countdown > 0:
 				bounce_countdown = bounce_countdown - 1
-		"upScene":
-		#	print("This is upScene on timer in minnow")
-			var player_relative_position = player.position - position
-		#	print("After Player Position error")
-			if player_relative_position.length() <= 16:
-				# If player is near, don't move but turn toward it
-				direction = Vector2.ZERO
-				last_direction = -player_relative_position.normalized()
-			elif player_relative_position.length() <= 100 and bounce_countdown == 0:
-			# If player is within range, move toward it
-				direction = -player_relative_position.normalized()
-			elif bounce_countdown == 0:
-				# If player is too far, randomly decide whether to stand still or where to move
-				#var random_number = rng.randf()
-				var random_number = 0.07 #forces the if below to make all minnows swim down. need to set line for safety then flip them to go up
-				if random_number < 0.05:
-					direction = Vector2.ZERO
-				elif random_number < 0.1:
-					#print("Is this happening?!@?!?!/")
-					direction = Vector2.UP.rotated(0)
-				#direction = Vector2.DOWN.rotated(rng.randf() * 2 * PI)
-	
-	# Update bounce countdown
-			if bounce_countdown > 0:
-				bounce_countdown = bounce_countdown - 1
-		"@upScene@24":
-		#	print("This is upScene on timer in minnow")
-			player = get_tree().root.get_node("/root/MainMenu/@upScene@24/Player")
-			var player_relative_position = player.position - position
-		#	print("After Player Position error")
-			if player_relative_position.length() <= 16:
-				# If player is near, don't move but turn toward it
-				direction = Vector2.ZERO
-				last_direction = -player_relative_position.normalized()
-			elif player_relative_position.length() <= 100 and bounce_countdown == 0:
-			# If player is within range, move toward it
-				direction = -player_relative_position.normalized()
-			elif bounce_countdown == 0:
-				# If player is too far, randomly decide whether to stand still or where to move
-				#var random_number = rng.randf()
-				var random_number = 0.07 #forces the if below to make all minnows swim down. need to set line for safety then flip them to go up
-				if random_number < 0.05:
-					direction = Vector2.ZERO
-				elif random_number < 0.1:
-				#	print("Is this happening?!@?!?!/")
-					direction = Vector2.UP.rotated(0)
-				#direction = Vector2.DOWN.rotated(rng.randf() * 2 * PI)
-	
-	# Update bounce countdown
-			if bounce_countdown > 0:
-				bounce_countdown = bounce_countdown - 1
 		_:
-			#print("This is Garbage on timer in minnow")
-			#print("Get Tree")
-			#print(get_tree())
-			#print("Get Current Scene Name Child")
-			#print(get_tree().get_current_scene().get_child(2).get_name())
-			#var getSceneChild = get_tree().get_current_scene().get_child(1).get_name()#.get_child().get_name()
-			#print(getSceneChild)
-			#player = get_tree().root.get_node("/root/MainMenu/Node/Player")
 			player = get_tree().root.get_node("/root/Main/SceneSwitcher/MainMenuLevel/SharkPlayer")
 			if !player:
 				player = get_tree().root.get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/SharkPlayer")
 			var player_relative_position = player.position - position
-		#	print("After Player Position error")
 			if player_relative_position.length() <= 16:
 				# If player is near, don't move but turn toward it
 				direction = Vector2.ZERO
@@ -180,7 +89,6 @@ func _on_Timer_timeout():
 				if random_number < 0.05:
 					direction = Vector2.ZERO
 				elif random_number < 0.1:
-				#	print("Is this happening?!@?!?!/")
 					direction = Vector2.UP.rotated(0)
 				#direction = Vector2.DOWN.rotated(rng.randf() * 2 * PI)
 	

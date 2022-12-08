@@ -21,6 +21,7 @@ onready var screen_fader: TextureRect = $FadeLayer/ScreenFader
 signal player_stats_changed
 
 func _ready():
+	$MinnowCountLabel.text = "Minnow Count: " + str(Level.level_parameters.minnow_count)
 	emit_signal("player_stats_changed", self)
 
 func _process(delta):

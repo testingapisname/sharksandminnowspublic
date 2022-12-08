@@ -43,21 +43,11 @@ func load_level_parameters(new_level_parameters: Dictionary):
 		for i in range(Level.level_parameters.minnow_count):
 			instance_minnow(x,y,level_parameters)
 			x = x + 100
-			#level_parameters.minnow_count = start_minnows
-	
-	#for i in range(start_minnows):
-	#	instance_minnow()
-		#print("Minnow Count: " + str(minnow_count))
-	#	level_parameters.minnow_count = start_minnows
-		
+
 func instance_minnow(x,y, level_parameters):
-	#print(minnow_StartPos)
 	# Instance the minnow scene and add it to the scene tree
 	var minnow = minnow_scene.instance()
-	#var minnow = minnow_scene
-	#print(minnow.get_instance_id())
-	# Place the skeleton in a valid position
-#	var test = globalGameVariables.minnow_count
+	# Place the minnow in a valid position
 	#var valid_position = false
 	#while not valid_position:
 		#minnow.position.x = spawn_area.position.x + rng.randf_range(0, spawn_area.size.x)
@@ -78,16 +68,9 @@ func instance_minnow(x,y, level_parameters):
 	
 	add_child(minnow)
 	minnow.arise()
-	# Connect Skeleton's death signal to the spawner
-	#print(minnow_count)
-	#print(minnow.connect("death", self, "_on_Skeleton_death"))
-	#if minnow.connect("death", self, "_on_Skeleton_death"):
-	#	level_parameters.minnow_count = level_parameters.minnow_count - 1
 		
 func test_position(position : Vector2):
-	# Check if the cell type in this position is grass or sand
-	#print(tilemap)
-	
+	# Check if the cell type in this position is grass or sand	
 	var cell_coord = tilemap.world_to_map(position)
 	var cell_type_id = tilemap.get_cellv(cell_coord)
 	var grass_or_sand = (cell_type_id == tilemap.tile_set.find_tile_by_name("grass")) || (cell_type_id == tilemap.tile_set.find_tile_by_name("sand"))

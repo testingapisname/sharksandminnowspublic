@@ -13,10 +13,12 @@ script = ExtResource( 4 )
 level_name = "MainMenuLevelUp"
 
 [node name="ClickLabel" type="Label" parent="."]
+visible = false
 margin_right = 40.0
 margin_bottom = 14.0
 
 [node name="MinnowCountLabel" type="Label" parent="."]
+visible = false
 margin_left = 4.0
 margin_top = 48.0
 margin_right = 43.0
