@@ -12,6 +12,9 @@ var shallowReachedCount = 0
 export var max_minnows = 10
 export var start_minnows = 10
 export var more_minnows = 0
+var seconds: int = 0
+var minutes: int = 0
+var timer
 
 var x = 10
 var y = 420
@@ -27,8 +30,10 @@ export (String) var level_name = "level"
 
 var level_parameters := {
 	"clicks": 0,
-	"minnow_count": 10
+	"minnow_count": 10,
+	"up": 1
 }
+onready var CountDownLabel = get_node("/root/Main/SceneSwitcher/MainMenuLevel/CountDownLabel")
 
 func load_level_parameters(new_level_parameters: Dictionary):
 	level_parameters = new_level_parameters
@@ -38,12 +43,10 @@ func load_level_parameters(new_level_parameters: Dictionary):
 	tree_tilemap = get_node("/root/Main/SceneSwitcher/MainMenuLevel/TileMap")
 	if level_name == "MainMenuLevel":
 		y = -470
-	
 	if get_node("/root/Main/SceneSwitcher/MainMenuLevel/TileMap"):
 		for i in range(Level.level_parameters.minnow_count):
 			instance_minnow(x,y,level_parameters)
 			x = x + 100
-
 func instance_minnow(x,y, level_parameters):
 	# Instance the minnow scene and add it to the scene tree
 	var minnow = minnow_scene.instance()

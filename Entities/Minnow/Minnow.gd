@@ -8,6 +8,9 @@ var player
 
 # Random number generator
 var rng = RandomNumberGenerator.new()
+var rng1 = RandomNumberGenerator.new()
+
+
 
 # Movement variables
 export var speed = 100
@@ -41,60 +44,76 @@ func _ready():
 			var _current_scene = str(get_tree().get_current_scene().get_name())
 			player = get_tree().root.get_node("/root/MainMenu/"+str(getSceneChild)+"/SharkPlayer")
 	rng.randomize()
+	rng1.randomize()
+	rng.randf_range(0,10)
+	rng1.randf_range(0,10)
+	var randomVector = Vector2(rng.randf(),rng1.randf())
 
 func _on_Timer_timeout():
 	var current_sceneChild = str(get_node("/root/Main/SceneSwitcher/MainMenuLevel"))
+	rng.randomize()
+	rng1.randomize()
+	var randomVector = Vector2(rng.randf(),rng1.randf())
 	if !get_node("/root/Main/SceneSwitcher/MainMenuLevel"):
 		current_sceneChild = str(get_node("/root/Main/SceneSwitcher/MainMenuLevelUp"))
-	var _current_scene = str(get_tree().get_current_scene().get_name())
-	match current_sceneChild:
-		"Root":
-			var player_relative_position = player.position - position
-			if player_relative_position.length() <= 16:
-				# If player is near, don't move but turn toward it
-				direction = Vector2.ZERO
-				last_direction = -player_relative_position.normalized()
-			elif player_relative_position.length() <= 100 and bounce_countdown == 0:
-			# If player is within range, move toward it
-				direction = -player_relative_position.normalized()
-			elif bounce_countdown == 0:
-				# If player is too far, randomly decide whether to stand still or where to move
-				#var random_number = rng.randf()
-				var random_number = 0.07 #forces the if below to make all minnows swim down. need to set line for safety then flip them to go up
-				if random_number < 0.05:
-					direction = Vector2.ZERO
-				elif random_number < 0.1:
-					direction = Vector2.DOWN.rotated(0)
-				#direction = Vector2.DOWN.rotated(rng.randf() * 2 * PI)
-	
-	# Update bounce countdown
-			if bounce_countdown > 0:
-				bounce_countdown = bounce_countdown - 1
-		_:
+	var current_scene = str(get_tree().get_current_scene().get_name())
+	if Level.level_parameters.up == 1:
 			player = get_tree().root.get_node("/root/Main/SceneSwitcher/MainMenuLevel/SharkPlayer")
 			if !player:
 				player = get_tree().root.get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/SharkPlayer")
 			var player_relative_position = player.position - position
 			if player_relative_position.length() <= 16:
 				# If player is near, don't move but turn toward it
-				direction = Vector2.ZERO
-				last_direction = -player_relative_position.normalized()
+				direction = Vector2.ZERO + randomVector
+				last_direction = -player_relative_position.normalized() + randomVector
 			elif player_relative_position.length() <= 100 and bounce_countdown == 0:
 			# If player is within range, move toward it
-				direction = -player_relative_position.normalized()
+				direction = -player_relative_position.normalized() + randomVector
 			elif bounce_countdown == 0:
 				# If player is too far, randomly decide whether to stand still or where to move
 				#var random_number = rng.randf()
-				var random_number = 0.07 #forces the if below to make all minnows swim down. need to set line for safety then flip them to go up
+				var random_number = rng1.randf_range(0,1) #forces the if below to make all minnows swim down. need to set line for safety then flip them to go up
 				if random_number < 0.05:
-					direction = Vector2.ZERO
+					direction = Vector2.ZERO + randomVector
 				elif random_number < 0.1:
-					direction = Vector2.UP.rotated(0)
+					rng1.randomize()
+					rng1.randf()
+					rng.randomize()
+					rng.randf()
+					randomVector.y = rng1.randf()
+					randomVector.x = rng.randf()
+					direction = Vector2.DOWN.rotated(0) + randomVector
+	else:
+		player = get_tree().root.get_node("/root/Main/SceneSwitcher/MainMenuLevel/SharkPlayer")
+		if !player:
+			player = get_tree().root.get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/SharkPlayer")
+		var player_relative_position = player.position - position
+		if player_relative_position.length() <= 16:
+			# If player is near, don't move but turn toward it
+			direction = Vector2.ZERO + randomVector
+			last_direction = -player_relative_position.normalized() + randomVector
+		elif player_relative_position.length() <= 100 and bounce_countdown == 0:
+		# If player is within range, move toward it
+			direction = -player_relative_position.normalized() + randomVector
+		elif bounce_countdown == 0:
+			# If player is too far, randomly decide whether to stand still or where to move
+			#var random_number = rng.randf()
+			var random_number = rng1.randf_range(0,1) #forces the if below to make all minnows swim down. need to set line for safety then flip them to go up
+			if random_number < 0.05:
+				direction = Vector2.ZERO + randomVector
+			elif random_number < 0.1:
+				rng1.randomize()
+				rng1.randf()
+				rng.randomize()
+				rng.randf()
+				randomVector.y = rng1.randf()
+				randomVector.x = rng.randf()
+				direction = Vector2.UP.rotated(0) + randomVector
 				#direction = Vector2.DOWN.rotated(rng.randf() * 2 * PI)
 	
 	# Update bounce countdown
-			if bounce_countdown > 0:
-				bounce_countdown = bounce_countdown - 1
+		if bounce_countdown > 0:
+			bounce_countdown = bounce_countdown - 1
 
 func _physics_process(delta):
 	var movement = direction * speed * delta

@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=2]
+[gd_scene load_steps=26 format=2]
 
 [ext_resource path="res://SharkPlayer.gd" type="Script" id=1]
 [ext_resource path="res://Entities/Shark/shark_left_attack_02.png" type="Texture" id=2]
@@ -20,6 +20,8 @@
 [ext_resource path="res://assets/SharkBite2.mp3" type="AudioStream" id=18]
 [ext_resource path="res://PauseScene.tscn" type="PackedScene" id=19]
 [ext_resource path="res://assets/SwimSoundShort.mp3" type="AudioStream" id=20]
+[ext_resource path="res://Entities/Shark/ChainSkin_shark_right_idle_01.png" type="Texture" id=21]
+[ext_resource path="res://Entities/Shark/ChainSkin_shark_right_idle_02.png" type="Texture" id=22]
 
 [sub_resource type="RectangleShape2D" id=1]
 extents = Vector2( 10, 7 )
@@ -76,7 +78,7 @@ animations = [ {
 "name": "right_attack",
 "speed": 7.0
 }, {
-"frames": [ ExtResource( 9 ), ExtResource( 12 ) ],
+"frames": [ ExtResource( 21 ), ExtResource( 22 ) ],
 "loop": true,
 "name": "right_idle",
 "speed": 1.0
@@ -106,29 +108,31 @@ animations = [ {
 script = ExtResource( 1 )
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2( 2, 2 )
 shape = SubResource( 1 )
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 anims/Hit = SubResource( 3 )
 
 [node name="AnimatedSprite" type="AnimatedSprite" parent="."]
+scale = Vector2( 2, 2 )
 frames = SubResource( 2 )
-animation = "up_attack"
+animation = "right_idle"
 
 [node name="Camera2D" type="Camera2D" parent="."]
 current = true
 zoom = Vector2( 0.75, 0.75 )
 
 [node name="RayCast2D" type="RayCast2D" parent="."]
-scale = Vector2( 4, 2 )
+scale = Vector2( 8, 16 )
 enabled = true
-cast_to = Vector2( 0, -10.8333 )
+cast_to = Vector2( 5.25, 0 )
 
 [node name="MinnowCountLabel" type="Label" parent="."]
-margin_left = -504.0
-margin_top = -295.0
-margin_right = -405.0
-margin_bottom = -277.0
+margin_left = -636.0
+margin_top = -329.0
+margin_right = -521.0
+margin_bottom = -311.0
 text = "Minnow Count: 10"
 
 [node name="PauseScene" parent="." instance=ExtResource( 19 )]
@@ -137,9 +141,16 @@ visible = false
 
 [node name="SharkBite" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource( 18 )
+bus = "SFX"
 
 [node name="Swimming" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource( 20 )
 bus = "SFX"
+
+[node name="CountDownLabel" type="Label" parent="."]
+margin_left = -42.0
+margin_top = -379.0
+margin_right = 46.0
+margin_bottom = -344.0
 
 [connection signal="animation_finished" from="AnimatedSprite" to="." method="_on_AnimatedSprite_animation_finished"]

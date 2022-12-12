@@ -5,6 +5,9 @@ var speed = 500
 var friction = 0.005
 var acceleration = 0.1
 var velocity = Vector2.ZERO
+var seconds: int = 0
+var minutes: int = 0
+var timer
 
 # Attack variables
 var attack_cooldown_time = 1000
@@ -23,9 +26,29 @@ signal player_stats_changed
 func _ready():
 	$MinnowCountLabel.text = "Minnow Count: " + str(Level.level_parameters.minnow_count)
 	emit_signal("player_stats_changed", self)
+	timer = Timer.new()
+	timer.connect("timeout",self,"_on_timer_Timeout")
+	timer.set_wait_time(1)
+	timer.set_one_shot(false)
+	add_child(timer)
+	timer.start()
+	print(timer)
 
 func _process(delta):
 	return
+
+func _on_timer_Timeout():
+	seconds += 1
+	if seconds == 60:
+		seconds = 0
+		minutes += 1
+	if minutes == 60:
+		minutes  = 0
+	print( minutes, " : ", str(seconds).pad_zeros(2) )
+	if get_node("/root/Main/SceneSwitcher/MainMenuLevel/TileMap"):
+		get_node("/root/Main/SceneSwitcher/MainMenuLevel/SharkPlayer/CountDownLabel").set_text("Time: " + str(minutes, " : ", str(seconds).pad_zeros(2)))
+
+
 
 func _physics_process(_delta):
 	# Get player input
