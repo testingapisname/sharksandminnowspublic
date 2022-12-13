@@ -129,6 +129,9 @@ func _on_Timer_timeout():
 		if bounce_countdown > 0:
 			bounce_countdown = bounce_countdown - 1
 			
+	if !player:
+		self.queue_free()
+			
 func _on_timer_Timeout():
 	seconds += 1
 	if seconds == 60:

@@ -16,6 +16,8 @@ var seconds: int = 0
 var minutes: int = 0
 var timer
 
+var minnowArray = []
+
 var x = 10
 var y = 420
 
@@ -89,6 +91,7 @@ func instance_minnow(x,y, level_parameters):
 	
 	add_child(minnow)
 	minnow.arise()
+	#minnowArray.append(minnow.get_path_to())
 		
 func test_position(position : Vector2):
 	# Check if the cell type in this position is grass or sand	
@@ -152,4 +155,6 @@ func _on_HighScoreButton_pressed():
 	$ButtonClickedSound.play()
 	$ChangeSceneButton.disabled = true
 	Level.level_parameters.score = 1
+	for minnow in minnowArray:
+		get_node(minnow).queue_free()
 	emit_signal("level_changed", "HighScoreScreen")
