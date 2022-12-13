@@ -8,6 +8,7 @@ var velocity = Vector2.ZERO
 var seconds: int = 0
 var minutes: int = 0
 var timer
+var time
 
 # Attack variables
 var attack_cooldown_time = 1000
@@ -24,6 +25,7 @@ onready var screen_fader: TextureRect = $FadeLayer/ScreenFader
 signal player_stats_changed
 
 func _ready():
+	print("Ready Shark Minnow Count" + str(Level.level_parameters.minnow_count))
 	$MinnowCountLabel.text = "Minnow Count: " + str(Level.level_parameters.minnow_count)
 	emit_signal("player_stats_changed", self)
 	timer = Timer.new()
@@ -35,7 +37,11 @@ func _ready():
 	print(timer)
 
 func _process(delta):
-	return
+	if Level.level_parameters.minnow_count == 0:
+		time = str(minutes) + ":" + str(seconds)
+		Level.level_parameters.fastestTimes.append(time)
+	if Level.level_parameters.up == 0:
+		$MinnowCountLabel.text = "Minnow Count: " + str(Level.level_parameters.minnow_count)
 
 func _on_timer_Timeout():
 	seconds += 1
@@ -44,9 +50,11 @@ func _on_timer_Timeout():
 		minutes += 1
 	if minutes == 60:
 		minutes  = 0
-	print( minutes, " : ", str(seconds).pad_zeros(2) )
 	if get_node("/root/Main/SceneSwitcher/MainMenuLevel/TileMap"):
 		get_node("/root/Main/SceneSwitcher/MainMenuLevel/SharkPlayer/CountDownLabel").set_text("Time: " + str(minutes, " : ", str(seconds).pad_zeros(2)))
+	if get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/TileMap"):
+		print("here")
+		get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/SharkPlayer/CountDownLabel").set_text("Time: " + str(minutes, " : ", str(seconds).pad_zeros(2)))
 
 
 

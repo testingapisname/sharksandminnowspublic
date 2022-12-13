@@ -30,23 +30,41 @@ export (String) var level_name = "level"
 
 var level_parameters := {
 	"clicks": 0,
-	"minnow_count": 10,
-	"up": 1
+	"minnow_count": 2,
+	"up": 1,
+	"fastestTimes": ["test1","test2"],
+	"score": 0,
 }
 onready var CountDownLabel = get_node("/root/Main/SceneSwitcher/MainMenuLevel/CountDownLabel")
 
 func load_level_parameters(new_level_parameters: Dictionary):
+	print("Load Level Parameters: " + str(Level.level_parameters.minnow_count))
 	level_parameters = new_level_parameters
-	$ClickLabel.text = "Clicks: " + str(level_parameters.clicks)
+	Level.level_parameters.minnow_count = 2
+	$ClickLabel.text = "Clicks: " + str(Level.level_parameters.clicks)
 	#$MinnowCountLabel.text = "Minnow Count: " + str(Level.level_parameters.minnow_count)
 	tilemap = get_node("/root/Main/SceneSwitcher/MainMenuLevel/TileMap")
 	tree_tilemap = get_node("/root/Main/SceneSwitcher/MainMenuLevel/TileMap")
 	if level_name == "MainMenuLevel":
 		y = -470
+	if level_name == "HighScore":
+		print("Here")
+		for time in Level.level_parameters.fastestTimes:
+			print(time)
+			$ItemList.add_item(time)
 	if get_node("/root/Main/SceneSwitcher/MainMenuLevel/TileMap"):
 		for i in range(Level.level_parameters.minnow_count):
 			instance_minnow(x,y,level_parameters)
 			x = x + 100
+			
+func _process(delta):
+	if Level.level_parameters.minnow_count == 0:
+		print("You Win")
+		print(str(Level.level_parameters.fastestTimes))
+		Level.level_parameters.up = 0
+		emit_signal("level_changed", level_name)
+		
+
 func instance_minnow(x,y, level_parameters):
 	# Instance the minnow scene and add it to the scene tree
 	var minnow = minnow_scene.instance()
@@ -127,3 +145,11 @@ func _on_ChangeSceneButton_pressed() -> void:
 func _on_ClickButton_pressed() -> void:
 	print("Pressed Click Button")
 	set_clicks(level_parameters.clicks + 1)
+
+
+func _on_HighScoreButton_pressed():
+	print("Pressed High Score Button Scene")
+	$ButtonClickedSound.play()
+	$ChangeSceneButton.disabled = true
+	Level.level_parameters.score = 1
+	emit_signal("level_changed", "HighScoreScreen")

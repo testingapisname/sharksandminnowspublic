@@ -48,5 +48,12 @@ position = Vector2( 159, 29 )
 position = Vector2( -159, -29 )
 stream = ExtResource( 6 )
 autoplay = true
+bus = "Music"
+
+[node name="CountDownLabel" type="Label" parent="."]
+margin_left = -36.0
+margin_top = -354.0
+margin_right = 374.0
+margin_bottom = -208.0
 
 [connection signal="pressed" from="ChangeSceneButton" to="." method="_on_ChangeSceneButton_pressed"]

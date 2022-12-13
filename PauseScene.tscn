@@ -56,6 +56,22 @@ margin_right = 535.0
 margin_bottom = 248.0
 text = "SFX"
 
+[node name="MusicVolumeSlider" type="HSlider" parent="."]
+margin_left = 556.0
+margin_top = 255.0
+margin_right = 635.0
+margin_bottom = 279.0
+min_value = -80.0
+max_value = 0.0
+
+[node name="Music" type="Label" parent="."]
+margin_left = 492.0
+margin_top = 261.0
+margin_right = 532.0
+margin_bottom = 275.0
+text = "Music"
+
 [connection signal="pressed" from="Resume" to="." method="_on_Resume_pressed"]
 [connection signal="value_changed" from="MasterVolumeSlider" to="." method="_on_HSlider_value_changed"]
 [connection signal="value_changed" from="SFXVolumeSlider" to="." method="_on_SFXVolumeSlider_value_changed"]
+[connection signal="value_changed" from="MusicVolumeSlider" to="." method="_on_MusicVolumeSlider_value_changed"]

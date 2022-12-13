@@ -30,6 +30,11 @@ var attack_cooldown_time = 1500
 var next_attack_time = 0
 var round_direction = 0 #Use this to get the minnows to go up or down. 0 = down / 1 = up
 
+var timer
+var time
+var seconds: int = 0
+var minutes: int = 0
+
 
 func _ready():
 	var getSceneChild = get_tree().get_current_scene().get_child(0).get_name()#get_tree().get_current_scene().get_child(2).get_name()
@@ -42,12 +47,19 @@ func _ready():
 			player = get_tree().root.get_node("/root/MainMenu/upScene/Player")
 		_:
 			var _current_scene = str(get_tree().get_current_scene().get_name())
-			player = get_tree().root.get_node("/root/MainMenu/"+str(getSceneChild)+"/SharkPlayer")
+		#	player = get_tree().root.get_node("/root/MainMenu/"+str(getSceneChild)+"/SharkPlayer")
 	rng.randomize()
 	rng1.randomize()
 	rng.randf_range(0,10)
 	rng1.randf_range(0,10)
 	var randomVector = Vector2(rng.randf(),rng1.randf())
+	
+	timer = Timer.new()
+	timer.connect("timeout",self,"_on_timer_Timeout")
+	timer.set_wait_time(1)
+	timer.set_one_shot(false)
+	add_child(timer)
+	timer.start()
 
 func _on_Timer_timeout():
 	var current_sceneChild = str(get_node("/root/Main/SceneSwitcher/MainMenuLevel"))
@@ -83,6 +95,8 @@ func _on_Timer_timeout():
 					randomVector.y = rng1.randf()
 					randomVector.x = rng.randf()
 					direction = Vector2.DOWN.rotated(0) + randomVector
+	elif Level.level_parameters.score == 1:
+		print("Test")
 	else:
 		player = get_tree().root.get_node("/root/Main/SceneSwitcher/MainMenuLevel/SharkPlayer")
 		if !player:
@@ -114,6 +128,14 @@ func _on_Timer_timeout():
 	# Update bounce countdown
 		if bounce_countdown > 0:
 			bounce_countdown = bounce_countdown - 1
+			
+func _on_timer_Timeout():
+	seconds += 1
+	if seconds == 60:
+		seconds = 0
+		minutes += 1
+	if minutes == 60:
+		minutes  = 0
 
 func _physics_process(delta):
 	var movement = direction * speed * delta
@@ -166,6 +188,9 @@ func _on_AnimatedSprite_animation_finished():
 		$Timer.start()
 	elif $AnimatedSprite.animation == "death":
 		print(Level.level_parameters.minnow_count)
+		if Level.level_parameters.minnow_count == 1:
+			time = str(minutes) + ":" + str(seconds)
+			Level.level_parameters.fastestTimes.append(time)
 		Level.level_parameters.minnow_count = Level.level_parameters.minnow_count - 1
 		if get_node("/root/Main/SceneSwitcher/MainMenuLevel/MinnowCountLabel"): 
 			get_node("/root/Main/SceneSwitcher/MainMenuLevel/SharkPlayer/MinnowCountLabel").text = "Minnow Count: " + str(Level.level_parameters.minnow_count)

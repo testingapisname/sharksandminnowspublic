@@ -1,0 +1,29 @@
+[gd_scene load_steps=2 format=2]
+
+[ext_resource path="res://Level.gd" type="Script" id=1]
+
+[node name="HighScoreScreen" type="Node2D"]
+script = ExtResource( 1 )
+level_name = "HighScore"
+
+[node name="ColorRect" type="ColorRect" parent="."]
+visible = false
+margin_right = 877.0
+margin_bottom = 499.0
+
+[node name="ClickLabel" type="Label" parent="."]
+visible = false
+margin_right = 40.0
+margin_bottom = 14.0
+
+[node name="ItemList" type="ItemList" parent="."]
+margin_left = 725.0
+margin_top = 227.0
+margin_right = 1138.0
+margin_bottom = 383.0
+
+[node name="ChangeSceneButton" type="Button" parent="."]
+margin_left = 735.0
+margin_top = 407.0
+margin_right = 1137.0
+margin_bottom = 571.0
