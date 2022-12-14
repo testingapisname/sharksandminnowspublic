@@ -140,9 +140,11 @@ func set_clicks(new_click_amount: int):
 	$ClickLabel.text = "Clicks: " + str(level_parameters.clicks)
 
 func _on_ChangeSceneButton_pressed() -> void:
+	print(print_tree_pretty())
 	print("Pressed Change Scene")
 	$ButtonClickedSound.play()
 	$ChangeSceneButton.disabled = true
+	print(level_name)
 	emit_signal("level_changed", level_name)
 
 func _on_ClickButton_pressed() -> void:

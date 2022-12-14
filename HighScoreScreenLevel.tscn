@@ -1,8 +1,10 @@
-[gd_scene load_steps=2 format=2]
+[gd_scene load_steps=3 format=2]
 
 [ext_resource path="res://Level.gd" type="Script" id=1]
+[ext_resource path="res://assets/Video-Game-Power-Level-Up-B1-www.fesliyanstudios.com (1).wav" type="AudioStream" id=2]
 
 [node name="HighScoreScreen" type="Node2D"]
+position = Vector2( -4, -840 )
 script = ExtResource( 1 )
 level_name = "HighScore"
 
@@ -27,3 +29,12 @@ margin_left = 735.0
 margin_top = 407.0
 margin_right = 1137.0
 margin_bottom = 571.0
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2( 950, 283 )
+current = true
+
+[node name="ButtonClickedSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource( 2 )
+
+[connection signal="pressed" from="ChangeSceneButton" to="." method="_on_ChangeSceneButton_pressed"]

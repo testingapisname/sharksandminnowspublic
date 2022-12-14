@@ -36,10 +36,17 @@ func handle_level_changed(current_level_name: String):
 		"HighScoreScreen":
 			next_level_name = "HighScoreScreen"
 			if Level.level_parameters.score == 0:
-				next_level_name = "MainMenuLevelUp"
+				next_level_name = "Grass"
 				Level.level_parameters.score = 1
 			print(next_level_name)
+		"level":
+			print(current_level_name)
+			print("level garbage")
+			next_level_name = "MainMenu"
+			print(next_level_name)
 		_:
+			print(current_level_name)
+			print("garbage")
 			next_level_name = "MainMenu"
 			print(next_level_name)
 
