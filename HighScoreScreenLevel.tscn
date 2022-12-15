@@ -1,7 +1,9 @@
-[gd_scene load_steps=3 format=2]
+[gd_scene load_steps=5 format=2]
 
 [ext_resource path="res://Level.gd" type="Script" id=1]
 [ext_resource path="res://assets/Video-Game-Power-Level-Up-B1-www.fesliyanstudios.com (1).wav" type="AudioStream" id=2]
+[ext_resource path="res://assets/StartMenuImage.PNG" type="Texture" id=3]
+[ext_resource path="res://assets/raleway24.tres" type="DynamicFont" id=4]
 
 [node name="HighScoreScreen" type="Node2D"]
 position = Vector2( -4, -840 )
@@ -13,22 +15,18 @@ visible = false
 margin_right = 877.0
 margin_bottom = 499.0
 
-[node name="ClickLabel" type="Label" parent="."]
-visible = false
-margin_right = 40.0
-margin_bottom = 14.0
-
 [node name="ItemList" type="ItemList" parent="."]
-margin_left = 725.0
-margin_top = 227.0
+margin_left = 747.0
+margin_top = -175.0
 margin_right = 1138.0
 margin_bottom = 383.0
 
 [node name="MainMenu" type="Button" parent="."]
-margin_left = 735.0
+margin_left = 750.0
 margin_top = 407.0
 margin_right = 1137.0
-margin_bottom = 571.0
+margin_bottom = 448.0
+text = "Main Menu"
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2( 950, 283 )
@@ -36,5 +34,26 @@ current = true
 
 [node name="ButtonClickedSound" type="AudioStreamPlayer" parent="."]
 stream = ExtResource( 2 )
+
+[node name="Sprite" type="Sprite" parent="."]
+position = Vector2( 970, 291 )
+scale = Vector2( 3.28094, 2.62005 )
+z_index = -1
+texture = ExtResource( 3 )
+
+[node name="Label" type="Label" parent="."]
+margin_left = 727.0
+margin_top = -221.0
+margin_right = 1132.0
+margin_bottom = -102.0
+custom_fonts/font = ExtResource( 4 )
+text = "High Scores"
+align = 1
+uppercase = true
+
+[node name="ClickLabel" type="Label" parent="."]
+visible = false
+margin_right = 40.0
+margin_bottom = 14.0
 
 [connection signal="pressed" from="MainMenu" to="." method="_on_MainMenu_pressed"]

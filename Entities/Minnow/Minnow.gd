@@ -63,17 +63,18 @@ func _ready():
 
 func _on_Timer_timeout():
 	var current_sceneChild = str(get_node("/root/Main/SceneSwitcher/MainMenuLevel"))
-	print("Current Scene Child in Minnow: " + str(current_sceneChild))
+	#print("Current Scene Child in Minnow: " + str(current_sceneChild))
 	rng.randomize()
 	rng1.randomize()
 	var randomVector = Vector2(rng.randf(),rng1.randf())
 	if !get_node("/root/Main/SceneSwitcher/MainMenuLevel"):
-		print("!Current Scene Child in Minnow: " + str(current_sceneChild))
+		#print("!Current Scene Child in Minnow: " + str(current_sceneChild))
 		current_sceneChild = str(get_node("/root/Main/SceneSwitcher/MainMenuLevelUp"))
 	var current_scene = str(get_tree().get_current_scene().get_name())
 	if Level.level_parameters.up == 1:
 			player = get_tree().root.get_node("/root/Main/SceneSwitcher/MainMenuLevel/SharkPlayer")
 			if !player:
+				print("Shark Up Player")
 				player = get_tree().root.get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/SharkPlayer")
 			var player_relative_position = player.position - position
 			if player_relative_position.length() <= 16:
@@ -195,16 +196,26 @@ func _on_AnimatedSprite_animation_finished():
 		print(Level.level_parameters.minnow_count)
 		if Level.level_parameters.minnow_count == 1:
 			time = str(minutes) + ":" + str(seconds)
+			print(get_tree())
+			time = _getLevelName() + time
 			Level.level_parameters.fastestTimes.append(time)
 		Level.level_parameters.minnow_count = Level.level_parameters.minnow_count - 1
-		if get_node("/root/Main/SceneSwitcher/MainMenuLevel/MinnowCountLabel"): 
+		if get_node("/root/Main/SceneSwitcher/MainMenuLevel/MinnowCountLabel"):
+			print("Get MainMenu Level Minnow Count Label")
 			get_node("/root/Main/SceneSwitcher/MainMenuLevel/SharkPlayer/MinnowCountLabel").text = "Minnow Count: " + str(Level.level_parameters.minnow_count)
 		if get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/MinnowCountLabel"):
+			print("Get MainMenu Up Level Minnow Count Label")
 			get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/SharkPlayer/MinnowCountLabel").text = "Minnow Count: " + str(Level.level_parameters.minnow_count)
 		
 		get_tree().queue_delete(self)
 	other_animation_playing = false
 
+
+func _getLevelName():
+	if get_node("/root/Main/SceneSwitcher/MainMenuLevel/MinnowCountLabel"):
+		return "Level 1 - "
+	if get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/MinnowCountLabel"):
+		return "Level 2 - "
 
 func _process(delta):
 	# Regenerates health

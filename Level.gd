@@ -34,7 +34,7 @@ var level_parameters := {
 	"clicks": 0,
 	"minnow_count": 3,
 	"up": 1,
-	"fastestTimes": ["test1","test2"],
+	"fastestTimes": [],
 	"score": 0,
 }
 onready var CountDownLabel = get_node("/root/Main/SceneSwitcher/MainMenuLevel/CountDownLabel")
@@ -51,12 +51,13 @@ func load_level_parameters(new_level_parameters: Dictionary):
 	if level_name == "MainMenuLevel":
 		y = -470
 	if level_name == "HighScore":
-		print("Here")
+		#print("Here")
+		Level.level_parameters.fastestTimes.sort()
 		for time in Level.level_parameters.fastestTimes:
-			print(time)
+			#print(time)
 			$ItemList.add_item(time)
 	if get_node("/root/Main/SceneSwitcher/MainMenuLevel/TileMap"):
-		print("If Passed")
+		#print("If Passed")
 		for i in range(Level.level_parameters.minnow_count):
 			print(Level.level_parameters.minnow_count)
 			instance_minnow(x,y,level_parameters)

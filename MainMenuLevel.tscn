@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=2]
+[gd_scene load_steps=9 format=2]
 
 [ext_resource path="res://assets/MapTileset.tres" type="TileSet" id=1]
 [ext_resource path="res://Level.gd" type="Script" id=2]
@@ -7,6 +7,7 @@
 [ext_resource path="res://Entities/Shark/SharkPlayer.tscn" type="PackedScene" id=5]
 [ext_resource path="res://assets/Beachside_-_Festival.mp3" type="AudioStream" id=6]
 [ext_resource path="res://assets/raleway24.tres" type="DynamicFont" id=7]
+[ext_resource path="res://Entities/Boat/Boat.tscn" type="PackedScene" id=8]
 
 [node name="MainMenuLevel" type="Node2D"]
 position = Vector2( 2595, 1488 )
@@ -65,6 +66,9 @@ margin_right = 818.0
 margin_bottom = 106.0
 custom_fonts/font = ExtResource( 7 )
 text = "Fastest Times"
+
+[node name="Boat" parent="." instance=ExtResource( 8 )]
+position = Vector2( 656, -198 )
 
 [connection signal="pressed" from="ChangeSceneButton" to="." method="_on_ChangeSceneButton_pressed"]
 [connection signal="pressed" from="HighScoreButton" to="." method="_on_HighScoreButton_pressed"]
