@@ -13,16 +13,16 @@ var myString = "This thing"
 
 
 func _ready() -> void:
-	print(myString)
+	#print(myString)
 	screen_fader.fade_out()
 	screen_fader.fade_in()
-	print(current_level)
+	#print(current_level)
 	current_level.connect("level_changed", self, "handle_level_changed")
-	print("Level Connected")
+	#print("Level Connected")
 
 func handle_level_changed(current_level_name: String):
 	var next_level_name: String
-	print(current_level_name)
+	#print(current_level_name)
 	match current_level_name:
 		"mainmenu":
 			next_level_name = "Desert"
@@ -32,23 +32,23 @@ func handle_level_changed(current_level_name: String):
 			next_level_name = "Grass"
 		"MainMenuLevel":
 			next_level_name = "MainMenuLevelUp"
-			print(next_level_name)
+		#	print(next_level_name)
 		"HighScoreScreen":
 			next_level_name = "HighScoreScreen"
 			if Level.level_parameters.score == 0:
 				next_level_name = "Grass"
 				Level.level_parameters.score = 1
-			print(next_level_name)
+		#	print(next_level_name)
 		"level":
-			print(current_level_name)
-			print("level garbage")
+		#	print(current_level_name)
+		#	print("level garbage")
 			next_level_name = "MainMenu"
-			print(next_level_name)
+		#	print(next_level_name)
 		_:
-			print(current_level_name)
-			print("garbage")
+			#print(current_level_name)
+		#	print("garbage")
 			next_level_name = "MainMenu"
-			print(next_level_name)
+		#	print(next_level_name)
 
 
 	screen_fader.fade_out()

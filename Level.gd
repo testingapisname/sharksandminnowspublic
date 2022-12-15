@@ -40,14 +40,14 @@ var level_parameters := {
 onready var CountDownLabel = get_node("/root/Main/SceneSwitcher/MainMenuLevel/CountDownLabel")
 
 func load_level_parameters(new_level_parameters: Dictionary):
-	print("Load Level Parameters: " + str(Level.level_parameters.minnow_count))
+	#print("Load Level Parameters: " + str(Level.level_parameters.minnow_count))
 	level_parameters = new_level_parameters
 	Level.level_parameters.minnow_count = 3
 	$ClickLabel.text = "Clicks: " + str(Level.level_parameters.clicks)
 	#$MinnowCountLabel.text = "Minnow Count: " + str(Level.level_parameters.minnow_count)
 	tilemap = get_node("/root/Main/SceneSwitcher/MainMenuLevel/TileMap")
 	tree_tilemap = get_node("/root/Main/SceneSwitcher/MainMenuLevel/TileMap")
-	print(level_name)
+	#print(level_name)
 	if level_name == "MainMenuLevel":
 		y = -470
 	if level_name == "HighScore":
@@ -59,14 +59,14 @@ func load_level_parameters(new_level_parameters: Dictionary):
 	if get_node("/root/Main/SceneSwitcher/MainMenuLevel/TileMap"):
 		#print("If Passed")
 		for i in range(Level.level_parameters.minnow_count):
-			print(Level.level_parameters.minnow_count)
+			#print(Level.level_parameters.minnow_count)
 			instance_minnow(x,y,level_parameters)
 			x = x + 100
 			
 func _process(delta):
 	if Level.level_parameters.minnow_count == 0:
-		print("You Win")
-		print(str(Level.level_parameters.fastestTimes))
+		#print("You Win")
+		#print(str(Level.level_parameters.fastestTimes))
 		Level.level_parameters.up = 0
 		emit_signal("level_changed", level_name)
 		
@@ -74,7 +74,7 @@ func _process(delta):
 func instance_minnow(x,y, level_parameters):
 	# Instance the minnow scene and add it to the scene tree
 	var minnow = minnow_scene.instance()
-	print(minnow)
+	#print(minnow)
 	# Place the minnow in a valid position
 	#var valid_position = false
 	#while not valid_position:
@@ -131,7 +131,7 @@ func test_position(position : Vector2):
 	return no_water
 
 func play_loaded_sound() -> void:
-	print("Plays sound")
+#	print("Plays sound")
 	$LevelLoadedSound.play()
 	$ChangeSceneButton.disabled = false
 
@@ -145,20 +145,20 @@ func set_clicks(new_click_amount: int):
 	$ClickLabel.text = "Clicks: " + str(level_parameters.clicks)
 
 func _on_ChangeSceneButton_pressed() -> void:
-	print(print_tree_pretty())
-	print("Pressed Change Scene")
+	#print(print_tree_pretty())
+	#print("Pressed Change Scene")
 	$ButtonClickedSound.play()
 	$ChangeSceneButton.disabled = true
-	print(level_name)
+	#print(level_name)
 	emit_signal("level_changed", level_name)
 
 func _on_ClickButton_pressed() -> void:
-	print("Pressed Click Button")
+	#print("Pressed Click Button")
 	set_clicks(level_parameters.clicks + 1)
 
 
 func _on_HighScoreButton_pressed():
-	print("Pressed High Score Button Scene")
+#	print("Pressed High Score Button Scene")
 	$ButtonClickedSound.play()
 	$ChangeSceneButton.disabled = true
 	Level.level_parameters.score = 1

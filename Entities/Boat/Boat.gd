@@ -32,17 +32,17 @@ var minutes: int = 0
 
 
 func _ready():
-	#var getSceneChild = get_tree().get_current_scene().get_child(0).get_name()#get_tree().get_current_scene().get_child(2).get_name()
-	#match getSceneChild:
-	#	"Root":
-	#		var _current_scene = str(get_tree().get_current_scene().get_name())
-	#		player = get_tree().root.get_node("/root/MainMenu/Root/Player")
-	#	"upScene":
-	#		var _current_scene = str(get_tree().get_current_scene().get_name())
-	#		player = get_tree().root.get_node("/root/MainMenu/upScene/Player")
-	#	_:
-	#		var _current_scene = str(get_tree().get_current_scene().get_name())
-		#	player = get_tree().root.get_node("/root/MainMenu/"+str(getSceneChild)+"/SharkPlayer")
+	var getSceneChild = get_tree().get_current_scene().get_child(0).get_name()#get_tree().get_current_scene().get_child(2).get_name()
+	match getSceneChild:
+		"Root":
+			var _current_scene = str(get_tree().get_current_scene().get_name())
+			player = get_tree().root.get_node("/root/MainMenu/Root/Player")
+		"upScene":
+			var _current_scene = str(get_tree().get_current_scene().get_name())
+			player = get_tree().root.get_node("/root/MainMenu/upScene/Player")
+		_:
+			var _current_scene = str(get_tree().get_current_scene().get_name())
+			player = get_tree().root.get_node("/root/MainMenu/"+str(getSceneChild)+"/SharkPlayer")
 	rng.randomize()
 	rng1.randomize()
 	rng.randf_range(0,10)
@@ -55,6 +55,8 @@ func _ready():
 	timer.set_one_shot(false)
 	add_child(timer)
 	timer.start()
+	$Timer.start()
+	print("Timer Start")
 
 func _on_Timer_timeout():
 	var current_sceneChild = str(get_node("/root/Main/SceneSwitcher/MainMenuLevel"))
@@ -137,6 +139,7 @@ func _on_timer_Timeout():
 		minutes += 1
 	if minutes == 60:
 		minutes  = 0
+	print("timer timeout")
 
 func _physics_process(delta):
 	var movement = direction * speed * delta

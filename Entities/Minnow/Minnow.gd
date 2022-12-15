@@ -74,7 +74,7 @@ func _on_Timer_timeout():
 	if Level.level_parameters.up == 1:
 			player = get_tree().root.get_node("/root/Main/SceneSwitcher/MainMenuLevel/SharkPlayer")
 			if !player:
-				print("Shark Up Player")
+				#print("Shark Up Player")
 				player = get_tree().root.get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/SharkPlayer")
 			var player_relative_position = player.position - position
 			if player_relative_position.length() <= 16:
@@ -193,18 +193,18 @@ func _on_AnimatedSprite_animation_finished():
 		$AnimatedSprite.animation = "down_idle"
 		$Timer.start()
 	elif $AnimatedSprite.animation == "death":
-		print(Level.level_parameters.minnow_count)
+		#print(Level.level_parameters.minnow_count)
 		if Level.level_parameters.minnow_count == 1:
 			time = str(minutes) + ":" + str(seconds)
-			print(get_tree())
+			#print(get_tree())
 			time = _getLevelName() + time
 			Level.level_parameters.fastestTimes.append(time)
 		Level.level_parameters.minnow_count = Level.level_parameters.minnow_count - 1
 		if get_node("/root/Main/SceneSwitcher/MainMenuLevel/MinnowCountLabel"):
-			print("Get MainMenu Level Minnow Count Label")
+			#print("Get MainMenu Level Minnow Count Label")
 			get_node("/root/Main/SceneSwitcher/MainMenuLevel/SharkPlayer/MinnowCountLabel").text = "Minnow Count: " + str(Level.level_parameters.minnow_count)
 		if get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/MinnowCountLabel"):
-			print("Get MainMenu Up Level Minnow Count Label")
+			#print("Get MainMenu Up Level Minnow Count Label")
 			get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/SharkPlayer/MinnowCountLabel").text = "Minnow Count: " + str(Level.level_parameters.minnow_count)
 		
 		get_tree().queue_delete(self)
