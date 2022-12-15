@@ -63,10 +63,12 @@ func _ready():
 
 func _on_Timer_timeout():
 	var current_sceneChild = str(get_node("/root/Main/SceneSwitcher/MainMenuLevel"))
+	print("Current Scene Child in Minnow: " + str(current_sceneChild))
 	rng.randomize()
 	rng1.randomize()
 	var randomVector = Vector2(rng.randf(),rng1.randf())
 	if !get_node("/root/Main/SceneSwitcher/MainMenuLevel"):
+		print("!Current Scene Child in Minnow: " + str(current_sceneChild))
 		current_sceneChild = str(get_node("/root/Main/SceneSwitcher/MainMenuLevelUp"))
 	var current_scene = str(get_tree().get_current_scene().get_name())
 	if Level.level_parameters.up == 1:
@@ -95,8 +97,8 @@ func _on_Timer_timeout():
 					randomVector.y = rng1.randf()
 					randomVector.x = rng.randf()
 					direction = Vector2.DOWN.rotated(0) + randomVector
-	elif Level.level_parameters.score == 1:
-		print("Test")
+	#elif Level.level_parameters.score == 1:
+	#	print("Test")
 	else:
 		player = get_tree().root.get_node("/root/Main/SceneSwitcher/MainMenuLevel/SharkPlayer")
 		if !player:
@@ -129,8 +131,8 @@ func _on_Timer_timeout():
 		if bounce_countdown > 0:
 			bounce_countdown = bounce_countdown - 1
 			
-	if !player:
-		self.queue_free()
+	#if !player:
+		#self.queue_free()
 			
 func _on_timer_Timeout():
 	seconds += 1

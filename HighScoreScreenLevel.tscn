@@ -24,7 +24,7 @@ margin_top = 227.0
 margin_right = 1138.0
 margin_bottom = 383.0
 
-[node name="ChangeSceneButton" type="Button" parent="."]
+[node name="MainMenu" type="Button" parent="."]
 margin_left = 735.0
 margin_top = 407.0
 margin_right = 1137.0
@@ -37,4 +37,4 @@ current = true
 [node name="ButtonClickedSound" type="AudioStreamPlayer" parent="."]
 stream = ExtResource( 2 )
 
-[connection signal="pressed" from="ChangeSceneButton" to="." method="_on_ChangeSceneButton_pressed"]
+[connection signal="pressed" from="MainMenu" to="." method="_on_MainMenu_pressed"]
