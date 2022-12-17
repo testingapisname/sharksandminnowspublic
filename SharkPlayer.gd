@@ -15,6 +15,8 @@ var attack_cooldown_time = 1000
 var next_attack_time = 0
 var attack_damage = 90
 
+var stats = SharkStats.health
+
 # Player movement speed
 export var boostTimer = 10000000
 var last_direction = Vector2(0, 1)
@@ -23,8 +25,11 @@ var attack_playing = false
 onready var screen_fader: TextureRect = $FadeLayer/ScreenFader
 
 signal player_stats_changed
+signal get_player
+
 
 func _ready():
+	#stats.connect("no_health", self, "queue_free")
 	print("Ready Shark Minnow Count" + str(Level.level_parameters.minnow_count))
 	$MinnowCountLabel.text = "Minnow Count: " + str(Level.level_parameters.minnow_count)
 	emit_signal("player_stats_changed", self)
@@ -52,9 +57,10 @@ func _on_timer_Timeout():
 		minutes  = 0
 	if get_node("/root/Main/SceneSwitcher/MainMenuLevel/TileMap"):
 		get_node("/root/Main/SceneSwitcher/MainMenuLevel/SharkPlayer/CountDownLabel").set_text("Time: " + str(minutes, " : ", str(seconds).pad_zeros(2)))
-	if get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/TileMap"):
-		print("here")
-		get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/SharkPlayer/CountDownLabel").set_text("Time: " + str(minutes, " : ", str(seconds).pad_zeros(2)))
+	#if get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/TileMap"):
+	if get_parent().get_node("TileMap"):
+		#print("here")
+		get_parent().get_node("SharkPlayer/CountDownLabel").set_text("Time: " + str(minutes, " : ", str(seconds).pad_zeros(2)))#get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/SharkPlayer/CountDownLabel").set_text("Time: " + str(minutes, " : ", str(seconds).pad_zeros(2)))
 
 
 
@@ -162,3 +168,7 @@ func hit(damage):
 func _on_AnimatedSprite_animation_finished():
 	attack_playing = false
 	$Swimming.play()
+	
+func get_player():
+	print("Playing")
+	return $"."

@@ -16,6 +16,7 @@ run/main_scene="res://Main.tscn"
 [autoload]
 
 Level="*res://Level.gd"
+SharkStats="*res://Entities/Shark/SharkStats.gd"
 
 [display]
 

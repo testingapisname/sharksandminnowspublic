@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=2]
+[gd_scene load_steps=29 format=2]
 
 [ext_resource path="res://SharkPlayer.gd" type="Script" id=1]
 [ext_resource path="res://Entities/Shark/shark_left_attack_02.png" type="Texture" id=2]
@@ -22,6 +22,9 @@
 [ext_resource path="res://assets/SwimSoundShort.mp3" type="AudioStream" id=20]
 [ext_resource path="res://Entities/Shark/ChainSkin_shark_right_idle_01.png" type="Texture" id=21]
 [ext_resource path="res://Entities/Shark/ChainSkin_shark_right_idle_02.png" type="Texture" id=22]
+[ext_resource path="res://HealthUi.tscn" type="PackedScene" id=23]
+[ext_resource path="res://HealthUi.gd" type="Script" id=24]
+[ext_resource path="res://Entities/Shark/SharkStats.gd" type="Script" id=25]
 
 [sub_resource type="RectangleShape2D" id=1]
 extents = Vector2( 10, 7 )
@@ -152,5 +155,15 @@ margin_left = -42.0
 margin_top = -379.0
 margin_right = 46.0
 margin_bottom = -344.0
+
+[node name="HealthUi" parent="." instance=ExtResource( 23 )]
+margin_left = -486.0
+margin_top = -343.0
+margin_right = -446.0
+margin_bottom = -303.0
+script = ExtResource( 24 )
+
+[node name="SharkStats" type="Node" parent="."]
+script = ExtResource( 25 )
 
 [connection signal="animation_finished" from="AnimatedSprite" to="." method="_on_AnimatedSprite_animation_finished"]

@@ -10,7 +10,7 @@ var player
 var rng = RandomNumberGenerator.new()
 var rng1 = RandomNumberGenerator.new()
 
-
+signal get_player
 
 # Movement variables
 export var speed = 100
@@ -62,20 +62,65 @@ func _ready():
 	timer.start()
 
 func _on_Timer_timeout():
+	player = get_parent().get_node("SharkPlayer")
+	#print(player)
+	if !player:
+		get_tree().queue_delete(self)
 	var current_sceneChild = str(get_node("/root/Main/SceneSwitcher/MainMenuLevel"))
 	#print("Current Scene Child in Minnow: " + str(current_sceneChild))
 	rng.randomize()
 	rng1.randomize()
 	var randomVector = Vector2(rng.randf(),rng1.randf())
-	if !get_node("/root/Main/SceneSwitcher/MainMenuLevel"):
+	#if !get_node("/root/Main/SceneSwitcher/MainMenuLevel"):
 		#print("!Current Scene Child in Minnow: " + str(current_sceneChild))
-		current_sceneChild = str(get_node("/root/Main/SceneSwitcher/MainMenuLevelUp"))
+		#current_sceneChild = str(get_node("/root/Main/SceneSwitcher/MainMenuLevelUp"))
 	var current_scene = str(get_tree().get_current_scene().get_name())
 	if Level.level_parameters.up == 1:
 			player = get_tree().root.get_node("/root/Main/SceneSwitcher/MainMenuLevel/SharkPlayer")
 			if !player:
 				#print("Shark Up Player")
-				player = get_tree().root.get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/SharkPlayer")
+				player = get_parent().get_node("SharkPlayer")#get_tree().root.get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/SharkPlayer")
+			#if player == null:
+			#	print("Delete Minnow")
+			#	print(self)
+			#	get_tree().queue_delete(self)
+		#	print(player)
+			if player != null:
+				var player_relative_position = player.position - position
+				if player_relative_position.length() <= 16:
+					# If player is near, don't move but turn toward it
+					direction = Vector2.ZERO + randomVector
+					last_direction = -player_relative_position.normalized() + randomVector
+				elif player_relative_position.length() <= 100 and bounce_countdown == 0:
+				# If player is within range, move toward it
+					direction = -player_relative_position.normalized() + randomVector
+				elif bounce_countdown == 0:
+					# If player is too far, randomly decide whether to stand still or where to move
+					#var random_number = rng.randf()
+					var random_number = rng1.randf_range(0,1) #forces the if below to make all minnows swim down. need to set line for safety then flip them to go up
+					if random_number < 0.05:
+						direction = Vector2.ZERO + randomVector
+					elif random_number < 0.1:
+						rng1.randomize()
+						rng1.randf()
+						rng.randomize()
+						rng.randf()
+						randomVector.y = rng1.randf()
+						randomVector.x = rng.randf()
+						direction = Vector2.DOWN.rotated(0) + randomVector
+				else:
+					pass
+				#	print(get_tree())
+				#	print("DELETING MYSELF 1")
+				#	get_tree().queue_delete(self)
+	#elif Level.level_parameters.score == 1:
+	#	print("Test")
+	else:
+		print(print_tree_pretty())
+		player = get_tree().root.get_node("/root/Main/SceneSwitcher/MainMenuLevel/SharkPlayer")
+		if !player:
+			player = get_tree().root.get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/SharkPlayer")
+		if player != null:
 			var player_relative_position = player.position - position
 			if player_relative_position.length() <= 16:
 				# If player is near, don't move but turn toward it
@@ -97,36 +142,12 @@ func _on_Timer_timeout():
 					rng.randf()
 					randomVector.y = rng1.randf()
 					randomVector.x = rng.randf()
-					direction = Vector2.DOWN.rotated(0) + randomVector
-	#elif Level.level_parameters.score == 1:
-	#	print("Test")
-	else:
-		player = get_tree().root.get_node("/root/Main/SceneSwitcher/MainMenuLevel/SharkPlayer")
-		if !player:
-			player = get_tree().root.get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/SharkPlayer")
-		var player_relative_position = player.position - position
-		if player_relative_position.length() <= 16:
-			# If player is near, don't move but turn toward it
-			direction = Vector2.ZERO + randomVector
-			last_direction = -player_relative_position.normalized() + randomVector
-		elif player_relative_position.length() <= 100 and bounce_countdown == 0:
-		# If player is within range, move toward it
-			direction = -player_relative_position.normalized() + randomVector
-		elif bounce_countdown == 0:
-			# If player is too far, randomly decide whether to stand still or where to move
-			#var random_number = rng.randf()
-			var random_number = rng1.randf_range(0,1) #forces the if below to make all minnows swim down. need to set line for safety then flip them to go up
-			if random_number < 0.05:
-				direction = Vector2.ZERO + randomVector
-			elif random_number < 0.1:
-				rng1.randomize()
-				rng1.randf()
-				rng.randomize()
-				rng.randf()
-				randomVector.y = rng1.randf()
-				randomVector.x = rng.randf()
-				direction = Vector2.UP.rotated(0) + randomVector
-				#direction = Vector2.DOWN.rotated(rng.randf() * 2 * PI)
+					direction = Vector2.UP.rotated(0) + randomVector
+					#direction = Vector2.DOWN.rotated(rng.randf() * 2 * PI)
+			else:
+				pass
+			#	print("DELETING MYSELF 2")
+			#	get_tree().queue_delete(self)
 	
 	# Update bounce countdown
 		if bounce_countdown > 0:

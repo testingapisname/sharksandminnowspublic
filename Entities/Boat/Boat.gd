@@ -14,14 +14,14 @@ var last_direction = Vector2(0, 1)
 var bounce_countdown = 0
 var other_animation_playing = false
 # Called when the node enters the scene tree for the first time.
-
+var i = 0
 # Minnow stats
-var health = 1
+var health = 3
 var health_max = 1
 var health_regeneration = 0
 # Attack variables
-var attack_damage = 10
-var attack_cooldown_time = 1500
+var attack_damage = 1
+var attack_cooldown_time = 0
 var next_attack_time = 0
 var round_direction = 0 #Use this to get the minnows to go up or down. 0 = down / 1 = up
 
@@ -42,7 +42,7 @@ func _ready():
 			player = get_tree().root.get_node("/root/MainMenu/upScene/Player")
 		_:
 			var _current_scene = str(get_tree().get_current_scene().get_name())
-			player = get_tree().root.get_node("/root/MainMenu/"+str(getSceneChild)+"/SharkPlayer")
+		#	player = get_tree().root.get_node("/root/MainMenu/"+str(getSceneChild)+"/SharkPlayer")
 	rng.randomize()
 	rng1.randomize()
 	rng.randf_range(0,10)
@@ -59,6 +59,8 @@ func _ready():
 	print("Timer Start")
 
 func _on_Timer_timeout():
+	#print("I exist")
+	player = get_parent().get_node("SharkPlayer")
 	var current_sceneChild = str(get_node("/root/Main/SceneSwitcher/MainMenuLevel"))
 	#print("Current Scene Child in Minnow: " + str(current_sceneChild))
 	rng.randomize()
@@ -68,19 +70,22 @@ func _on_Timer_timeout():
 		#print("!Current Scene Child in Minnow: " + str(current_sceneChild))
 		current_sceneChild = str(get_node("/root/Main/SceneSwitcher/MainMenuLevelUp"))
 	var current_scene = str(get_tree().get_current_scene().get_name())
+	var boat = $"."
+#	print("What about here")
 	if Level.level_parameters.up == 1:
-			player = get_tree().root.get_node("/root/Main/SceneSwitcher/MainMenuLevel/SharkPlayer")
-			if !player:
-				print("Shark Up Player")
-				player = get_tree().root.get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/SharkPlayer")
+			#player = get_tree().root.get_node("/root/Main/SceneSwitcher/MainMenuLevel/SharkPlayer")
+			#if !player:
+		#		print("Shark Up Player")
+			#	player = get_tree().root.get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/SharkPlayer")
+	#		print("Player: ")
 			var player_relative_position = player.position - position
 			if player_relative_position.length() <= 16:
 				# If player is near, don't move but turn toward it
 				direction = Vector2.ZERO + randomVector
-				last_direction = -player_relative_position.normalized() + randomVector
+				last_direction = player_relative_position.normalized() + randomVector
 			elif player_relative_position.length() <= 100 and bounce_countdown == 0:
 			# If player is within range, move toward it
-				direction = -player_relative_position.normalized() + randomVector
+				direction = player_relative_position.normalized() + randomVector
 			elif bounce_countdown == 0:
 				# If player is too far, randomly decide whether to stand still or where to move
 				#var random_number = rng.randf()
@@ -98,6 +103,7 @@ func _on_Timer_timeout():
 	#elif Level.level_parameters.score == 1:
 	#	print("Test")
 	else:
+	#	print(get_tree().root.get_path())
 		player = get_tree().root.get_node("/root/Main/SceneSwitcher/MainMenuLevel/SharkPlayer")
 		if !player:
 			player = get_tree().root.get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/SharkPlayer")
@@ -108,7 +114,7 @@ func _on_Timer_timeout():
 			last_direction = -player_relative_position.normalized() + randomVector
 		elif player_relative_position.length() <= 100 and bounce_countdown == 0:
 		# If player is within range, move toward it
-			direction = -player_relative_position.normalized() + randomVector
+			direction = player_relative_position.normalized() + randomVector
 		elif bounce_countdown == 0:
 			# If player is too far, randomly decide whether to stand still or where to move
 			#var random_number = rng.randf()
@@ -139,9 +145,10 @@ func _on_timer_Timeout():
 		minutes += 1
 	if minutes == 60:
 		minutes  = 0
-	print("timer timeout")
+	#print("timer timeout")
 
 func _physics_process(delta):
+	#print("Boat 151")
 	var movement = direction * speed * delta
 	
 	var collision = move_and_collide(movement)
@@ -187,25 +194,21 @@ func arise():
 	$AnimatedSprite.play("birth")
 
 func _on_AnimatedSprite_animation_finished():
+	#print($AnimatedSprite.animation)
 	if $AnimatedSprite.animation == "birth":
 		$AnimatedSprite.animation = "down_idle"
 		$Timer.start()
 	elif $AnimatedSprite.animation == "death":
-		print(Level.level_parameters.minnow_count)
+		#print(Level.level_parameters.minnow_count)
 		if Level.level_parameters.minnow_count == 1:
 			time = str(minutes) + ":" + str(seconds)
-			print(get_tree())
-			time = _getLevelName() + time
-			Level.level_parameters.fastestTimes.append(time)
-		Level.level_parameters.minnow_count = Level.level_parameters.minnow_count - 1
-		if get_node("/root/Main/SceneSwitcher/MainMenuLevel/MinnowCountLabel"):
-			print("Get MainMenu Level Minnow Count Label")
-			get_node("/root/Main/SceneSwitcher/MainMenuLevel/SharkPlayer/MinnowCountLabel").text = "Minnow Count: " + str(Level.level_parameters.minnow_count)
-		if get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/MinnowCountLabel"):
-			print("Get MainMenu Up Level Minnow Count Label")
-			get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/SharkPlayer/MinnowCountLabel").text = "Minnow Count: " + str(Level.level_parameters.minnow_count)
+			#$Timer.start()
+		#	print(get_tree())
+			#time = _getLevelName() + time
+			#Level.level_parameters.fastestTimes.append(time)
+		#Level.level_parameters.minnow_count = Level.level_parameters.minnow_count - 
 		
-		get_tree().queue_delete(self)
+	#	get_tree().queue_delete(self)
 	other_animation_playing = false
 
 
@@ -223,28 +226,52 @@ func _process(delta):
 	if now >= next_attack_time:
 		# What's the target?
 		var target = $RayCast2D.get_collider()
-		if target != null and target.name == "Player" and player.health > 0:
+		#print("This boat 228: " + str(target))
+		if target != null and target.name == "SharkPlayer": #and SharkStats.health > 0:
 			# Play attack animation
+			#print("This happening")
+		#	print(target.name + str(i))
+			#i +=1
 			other_animation_playing = true
 			var animation = get_animation_direction(last_direction) + "_attack"
 			$AnimatedSprite.play(animation)
 			# Add cooldown time to current time
 			next_attack_time = now + attack_cooldown_time
+		#	print("After Target 240")
+			
 func hit(damage):
-	$AnimationPlayer.play("DeadMinnow")
-	health -= damage
-	if health > 0:
-		$AnimationPlayer.play("hit")
+	#$AnimationPlayer.play("DeadMinnow")
+	print("SharkStats.health: " + str(SharkStats.health))
+#	print("Hit function hit")
+	var target = $RayCast2D.get_collider()
+	print(target)
+	if target.name == "SharkPlayer":
+	#	print("SharkPlayer Hit")
+		#other_animation_playing = false
+		SharkStats.health -= damage
+	if SharkStats.health > 0:
+	#	print("Is this happening????")
+		pass
+		#$AnimationPlayer.play("hit")
+	#	print("Hit")
 	else:
-		$Timer.stop()
-		direction = Vector2.ZERO
-		set_process(false)
-		other_animation_playing = true
-		$AnimatedSprite.play("death")
-		emit_signal("death")
+		pass
+#	else:
+	#	$Timer.stop()
+		#direction = Vector2.ZERO
+	#	set_process(false)
+		#other_animation_playing = true
+		#$AnimatedSprite.play("death")
+		#emit_signal("death")
 
 func _on_AnimatedSprite_frame_changed():
-	if $AnimatedSprite.animation.ends_with("_attack") and $AnimatedSprite.frame == 1:
+	#print("Boat 266")
+	#print($AnimatedSprite.animation)
+	if $AnimatedSprite.animation.ends_with("_attack"):# and $AnimatedSprite.frame == 1:
+		var boat = $"."
 		var target = $RayCast2D.get_collider()
-		if target != null and target.name == "Player" and player.health > 0:
-			player.hit(attack_damage)
+	#	print(target.name)
+		if target != null and target.name == "SharkPlayer":# and SharkStats.health > 0:
+		#	print("Hit before Hit")
+			pass
+			boat.hit(attack_damage)#, target.name)

@@ -39,6 +39,8 @@ var level_parameters := {
 }
 onready var CountDownLabel = get_node("/root/Main/SceneSwitcher/MainMenuLevel/CountDownLabel")
 
+
+
 func load_level_parameters(new_level_parameters: Dictionary):
 	#print("Load Level Parameters: " + str(Level.level_parameters.minnow_count))
 	level_parameters = new_level_parameters
@@ -69,6 +71,8 @@ func _process(delta):
 		#print(str(Level.level_parameters.fastestTimes))
 		Level.level_parameters.up = 0
 		emit_signal("level_changed", level_name)
+	if SharkStats.health < 1:
+		emit_signal("level_changed", "level")
 		
 
 func instance_minnow(x,y, level_parameters):
