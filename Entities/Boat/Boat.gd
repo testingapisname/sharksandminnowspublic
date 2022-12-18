@@ -104,15 +104,16 @@ func _on_Timer_timeout():
 	#	print("Test")
 	else:
 	#	print(get_tree().root.get_path())
-		player = get_tree().root.get_node("/root/Main/SceneSwitcher/MainMenuLevel/SharkPlayer")
+		#player = get_tree().root.get_node("/root/Main/SceneSwitcher/MainMenuLevel/SharkPlayer")
 		if !player:
 			player = get_tree().root.get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/SharkPlayer")
+	#	player = get_parent().get_node("SharkPlayer")
 		var player_relative_position = player.position - position
-		if player_relative_position.length() <= 16:
+		if player_relative_position.length() <= 100000:
 			# If player is near, don't move but turn toward it
 			direction = Vector2.ZERO + randomVector
-			last_direction = -player_relative_position.normalized() + randomVector
-		elif player_relative_position.length() <= 100 and bounce_countdown == 0:
+			last_direction = player_relative_position.normalized() + randomVector
+		elif player_relative_position.length() <= 10000 and bounce_countdown == 0:
 		# If player is within range, move toward it
 			direction = player_relative_position.normalized() + randomVector
 		elif bounce_countdown == 0:
@@ -161,7 +162,7 @@ func _physics_process(delta):
 		animates_monster(direction)
 	# Turn RayCast2D toward movement direction
 	if direction != Vector2.ZERO:
-		$RayCast2D.cast_to = direction.normalized() * 16
+		$RayCast2D.cast_to = direction.normalized() * 8# * 16
 
 func get_animation_direction(direction):
 	var _norm_direction = direction.normalized()
@@ -223,7 +224,7 @@ func _process(delta):
 	health = min(health + health_regeneration * delta, health_max)
 	# Check if Skeleton can attack
 	var now = OS.get_ticks_msec()
-	if now >= next_attack_time:
+	if now:# >= next_attack_time:
 		# What's the target?
 		var target = $RayCast2D.get_collider()
 		#print("This boat 228: " + str(target))
@@ -236,7 +237,7 @@ func _process(delta):
 			var animation = get_animation_direction(last_direction) + "_attack"
 			$AnimatedSprite.play(animation)
 			# Add cooldown time to current time
-			next_attack_time = now + attack_cooldown_time
+			next_attack_time = now #+ attack_cooldown_time
 		#	print("After Target 240")
 			
 func hit(damage):

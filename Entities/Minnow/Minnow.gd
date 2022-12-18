@@ -76,7 +76,7 @@ func _on_Timer_timeout():
 		#current_sceneChild = str(get_node("/root/Main/SceneSwitcher/MainMenuLevelUp"))
 	var current_scene = str(get_tree().get_current_scene().get_name())
 	if Level.level_parameters.up == 1:
-			player = get_tree().root.get_node("/root/Main/SceneSwitcher/MainMenuLevel/SharkPlayer")
+	#		player = get_tree().root.get_node("/root/Main/SceneSwitcher/MainMenuLevel/SharkPlayer")
 			if !player:
 				#print("Shark Up Player")
 				player = get_parent().get_node("SharkPlayer")#get_tree().root.get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/SharkPlayer")
@@ -237,6 +237,8 @@ func _getLevelName():
 		return "Level 1 - "
 	if get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/MinnowCountLabel"):
 		return "Level 2 - "
+	else:
+		return "Unknown level"
 
 func _process(delta):
 	# Regenerates health
