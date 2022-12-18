@@ -246,10 +246,10 @@ func hit(damage):
 #	print("Hit function hit")
 	var target = $RayCast2D.get_collider()
 	print(target)
-	if target.name == "SharkPlayer":
+	#if target.name == "SharkPlayer":
 	#	print("SharkPlayer Hit")
 		#other_animation_playing = false
-		SharkStats.health -= damage
+	SharkStats.health -= damage
 	if SharkStats.health > 0:
 	#	print("Is this happening????")
 		pass
@@ -276,3 +276,11 @@ func _on_AnimatedSprite_frame_changed():
 		#	print("Hit before Hit")
 			pass
 			boat.hit(attack_damage)#, target.name)
+
+
+func _on_Area2D_body_entered(body) -> void:
+	var boat = $"."
+	print(body.name)
+	if body.name == "SharkPlayer":
+		boat.hit(attack_damage)
+	print("a node overlapped this area")
