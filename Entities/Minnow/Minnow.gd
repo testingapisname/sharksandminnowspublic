@@ -36,6 +36,8 @@ var time
 var seconds: int = 0
 var minutes: int = 0
 
+signal death()
+
 
 func _ready():
 	rng.randomize()
@@ -56,7 +58,7 @@ func _on_Timer_timeout():
 	#print(player)
 	if !player:
 		get_tree().queue_delete(self)
-	var current_sceneChild = str(get_node("/root/Main/SceneSwitcher/MainMenuLevel"))
+	#var current_sceneChild = str(get_node("/root/Main/SceneSwitcher/MainMenuLevel"))
 	#print("Current Scene Child in Minnow: " + str(current_sceneChild))
 	rng.randomize()
 	rng1.randomize()
@@ -141,6 +143,7 @@ func get_animation_direction(direction):
 	return "down"
 
 func animates_monster(direction):
+#	print("Line 146 animate_monster: " + str($AnimatedSprite.animation))
 	if direction != Vector2.ZERO:
 		last_direction = direction
 		
@@ -159,12 +162,15 @@ func arise():
 	$AnimatedSprite.play("birth")
 
 func _on_AnimatedSprite_animation_finished():
+	print("Animation Finished " + str($AnimatedSprite.animation))
 	if $AnimatedSprite.animation == "birth":
 		$AnimatedSprite.animation = "down_idle"
 		$Timer.start()
 	elif $AnimatedSprite.animation == "death":
 		#print(Level.level_parameters.minnow_count)
+		print("Minnow Died")
 		if Level.level_parameters.minnow_count == 1:
+			print("Minnow Count should go to 0")
 			time = str(minutes) + ":" + str(seconds)
 			#print(get_tree())
 			time = _getLevelName() + time
@@ -172,25 +178,27 @@ func _on_AnimatedSprite_animation_finished():
 		Level.level_parameters.minnow_count = Level.level_parameters.minnow_count - 1
 		minnowCountLabel = get_parent().get_node("SharkPlayer/MinnowCountLabel")
 		minnowCountLabel.text = "Minnow Count: " + str(Level.level_parameters.minnow_count)
-		if get_node("/root/Main/SceneSwitcher/MainMenuLevel/MinnowCountLabel"):
+	
+	
+	#	if get_node("/root/Main/SceneSwitcher/MainMenuLevel/MinnowCountLabel"):
 			#print("Get MainMenu Level Minnow Count Label")
-			get_node("/root/Main/SceneSwitcher/MainMenuLevel/SharkPlayer/MinnowCountLabel").text = "Minnow Count: " + str(Level.level_parameters.minnow_count)
-		if get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/MinnowCountLabel"):
+	#		get_node("/root/Main/SceneSwitcher/MainMenuLevel/SharkPlayer/MinnowCountLabel").text = "Minnow Count: " + str(Level.level_parameters.minnow_count)
+	#	if get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/MinnowCountLabel"):
 			#print("Get MainMenu Up Level Minnow Count Label")
-			get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/SharkPlayer/MinnowCountLabel").text = "Minnow Count: " + str(Level.level_parameters.minnow_count)
+	#		get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/SharkPlayer/MinnowCountLabel").text = "Minnow Count: " + str(Level.level_parameters.minnow_count)
 		
 		get_tree().queue_delete(self)
 	other_animation_playing = false
 
 
 func _getLevelName():
-	if get_node("/root/Main/SceneSwitcher/MainMenuLevel/MinnowCountLabel"):
-		return "Level 1 - "
-	if get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/MinnowCountLabel"):
-		return "Level 2 - "
-	else:
-		return "Unknown level"
-
+	#if get_node("/root/Main/SceneSwitcher/MainMenuLevel/MinnowCountLabel"):
+	#	return "Level 1 - "
+	#if get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/MinnowCountLabel"):
+	#	return "Level 2 - "
+	#else:
+	#	return "Unknown level"
+	return "Unknown Level"
 func _process(delta):
 	# Regenerates health
 	health = min(health + health_regeneration * delta, health_max)
@@ -203,24 +211,31 @@ func _process(delta):
 			# Play attack animation
 			other_animation_playing = true
 			var animation = get_animation_direction(last_direction) + "_attack"
+			print(animation)
 			$AnimatedSprite.play(animation)
 			# Add cooldown time to current time
 			next_attack_time = now + attack_cooldown_time
 func hit(damage):
-	$AnimationPlayer.play("DeadMinnow")
+	#$AnimationPlayer.play("DeadMinnow")
 	health -= damage
 	if health > 0:
 		$AnimationPlayer.play("hit")
 	else:
 		$Timer.stop()
 		direction = Vector2.ZERO
+		print("Before process false")
 		set_process(false)
+		print("After process false")
 		other_animation_playing = true
 		$AnimatedSprite.play("death")
-		emit_signal("death")
+		print("After death before signal")
+		print($AnimatedSprite.animation)
+		#emit_signal("death")
 
 func _on_AnimatedSprite_frame_changed():
+	print("Line 235 on anmiated sprite frame change")
 	if $AnimatedSprite.animation.ends_with("_attack") and $AnimatedSprite.frame == 1:
+		print("No way")
 		var target = $RayCast2D.get_collider()
 		if target != null and target.name == "Player" and player.health > 0:
 			player.hit(attack_damage)

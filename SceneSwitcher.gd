@@ -13,7 +13,7 @@ var myString = "This thing"
 
 
 func _ready() -> void:
-	#print(myString)
+	print(myString)
 	screen_fader.fade_out()
 	screen_fader.fade_in()
 	#print(current_level)
@@ -22,7 +22,9 @@ func _ready() -> void:
 
 func handle_level_changed(current_level_name: String):
 	var next_level_name: String
-	print(current_level_name)
+	print("Line 25" + current_level_name)
+	print("Line 26 " + str(Level.level_parameters.currentLevel))
+	#Level.level_parameters.currentLevel += 1
 	match current_level_name:
 		"mainmenu":
 			next_level_name = "Desert"
@@ -50,10 +52,17 @@ func handle_level_changed(current_level_name: String):
 			SharkStats.health = 10
 		#	print(next_level_name)
 		"TwoLevel":
+			print("Two Level: " + str(current_level_name))
+		#	print("level garbage")
+			Level.level_parameters.currentLevel = Level.level_parameters.currentLevel + 1
+			next_level_name = "Three"
+			SharkStats.health = 10
+		#	print(next_level_name)
+		"ThreeLevel":
 		#	print(current_level_name)
 		#	print("level garbage")
 			Level.level_parameters.currentLevel += 1
-			next_level_name = "Three"
+			next_level_name = "Four"
 			SharkStats.health = 10
 		#	print(next_level_name)
 		_:
@@ -68,6 +77,7 @@ func handle_level_changed(current_level_name: String):
 	screen_fader.fade_in()
 	#print(next_level_name)
 	next_level = load("res://" + next_level_name + "Level.tscn").instance()
+	print("Next Level 77 "+ str(next_level))
 	add_child(next_level)
 	next_level.connect("level_changed", self, "handle_level_changed")
 	transfer_data_between_scenes(current_level, next_level)

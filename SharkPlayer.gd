@@ -22,7 +22,7 @@ export var boostTimer = 10000000
 var last_direction = Vector2(0, 1)
 var attack_playing = false
 
-onready var screen_fader: TextureRect = $FadeLayer/ScreenFader
+#onready var screen_fader: TextureRect = $FadeLayer/ScreenFader
 
 signal player_stats_changed
 signal get_player
@@ -146,7 +146,9 @@ func _input(event):
 			var target = $RayCast2D.get_collider()
 		#	print(target)
 			if target != null:
+				print("Shark Player 149: " + str(target))
 				if target.name.find("Minnow") >= 0:
+					print("Shark Player 151: " + str(target))
 					target.hit(attack_damage)
 			# Play attack animation
 			attack_playing = true
@@ -161,6 +163,7 @@ func _input(event):
 		$PauseScene.show()
 
 func hit(damage):
+	print(damage)
 	return
 
 func _on_AnimatedSprite_animation_finished():

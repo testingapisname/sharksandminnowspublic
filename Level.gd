@@ -2,7 +2,7 @@ extends Node2D
 
 signal level_changed(level_name)
 
-onready var screen_fader: TextureRect = $FadeLayer/ScreenFader
+#onready var screen_fader: TextureRect = $FadeLayer/ScreenFader
 #onready var minnow_scene = get_node("/root/Main/SceneSwitcher/MainMenuLevel/Minnow")#preload("res://Entities/Minnow/Minnow.tscn")
 var minnow_scene = preload("res://Entities/Minnow/Minnow.tscn")
 
@@ -38,19 +38,20 @@ export (String) var level_name = "level"
 
 var level_parameters := {
 	"clicks": 0,
-	"minnow_count": 2,
+	"minnow_count": 1,
 	"currentLevel": 0,
 	"fastestTimes": [],
 	"score": 0,
 }
-onready var CountDownLabel = get_node("/root/Main/SceneSwitcher/MainMenuLevel/CountDownLabel")
+#onready var CountDownLabel = get_node("/root/Main/SceneSwitcher/MainMenuLevel/CountDownLabel")
 
 func load_level_parameters(new_level_parameters: Dictionary):
 	#print("Load Level Parameters: " + str(Level.level_parameters.minnow_count))
 	level_parameters = new_level_parameters
-	Level.level_parameters.minnow_count = 2
+	Level.level_parameters.minnow_count = 1
 	#$ClickLabel.text = "Clicks: " + str(Level.level_parameters.clicks)
 	#$MinnowCountLabel.text = "Minnow Count: " + str(Level.level_parameters.minnow_count)
+	print("Does this happen?")
 	tilemaps = get_tilemaps()
 	tilemap = tilemaps[0]#get_parent().get_node("OneLevel/BackgroundTileMap")
 	#print("Background Tilemap" + str(tilemap))#get_node("/root/Main/SceneSwitcher/MainMenuLevel/TileMap")
@@ -77,6 +78,7 @@ func load_level_parameters(new_level_parameters: Dictionary):
 			instance_minnow(x,y,level_parameters)
 			
 func get_tilemaps():
+	print("Get Tile Maps Get Level: " + get_level())
 	getLevelNode = get_level()
 	backgroundTileMap = get_parent().get_node(getLevelNode + "/BackgroundTileMap")
 	itemTileMap = get_parent().get_node(getLevelNode + "/ItemTileMap")
@@ -89,15 +91,18 @@ func get_level():
 	if Level.level_parameters.currentLevel == 2:
 		return "TwoLevel"
 	if Level.level_parameters.currentLevel == 3:
+		print("Is it ever 3")
 		return "ThreeLevel"
 	else:
 		return "OneLevel"
 			
 func _process(delta):
+#	print("Process Level Name" + str(level_name))
 	if Level.level_parameters.minnow_count == 0:
 		#print("You Win")
 		#print(str(Level.level_parameters.fastestTimes))
 		#Level.level_parameters.currentLevel = Level.level_parameters.currentLevel + 1
+		print("Emit Level Change on Minnow Count = 0")
 		emit_signal("level_changed", level_name)
 	if SharkStats.health < 1:
 		emit_signal("level_changed", "level")
@@ -144,7 +149,8 @@ func instance_minnow(x,y, level_parameters):
 	#minnowArray.append(minnow.get_path_to())
 		
 func test_position(position : Vector2):
-	# Check if the cell type in this position is grass or sand	
+	# Check if the cell type in this position is grass or sand
+	print("Is this dying here")	
 	var cell_coord = tilemap.world_to_map(position)
 	#print(cell_coord)
 	var cell_type_id = tilemap.get_cellv(cell_coord)
