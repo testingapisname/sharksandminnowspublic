@@ -1,6 +1,6 @@
 extends ColorRect
 
-var simultaneous_scene = preload("res://Main.tscn").instance()
+#var simultaneous_scene = preload("res://Main.tscn").instance()
 
 signal level_changed(level_name)
 var level_name

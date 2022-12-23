@@ -4,7 +4,7 @@ var player
 # Random number generator
 var rng = RandomNumberGenerator.new()
 var rng1 = RandomNumberGenerator.new()
-
+var collisionLeft = 1
 
 
 # Movement variables
@@ -65,41 +65,44 @@ func _on_Timer_timeout():
 	#print("Current Scene Child in Minnow: " + str(current_sceneChild))
 	rng.randomize()
 	rng1.randomize()
-	var randomVector = Vector2(rng.randf(),rng1.randf())
+	#var randomVector = Vector2(rng.randf(),rng1.randf())
+	var randomVector = Vector2(-10, 0)
 	if !get_node("/root/Main/SceneSwitcher/MainMenuLevel"):
 		#print("!Current Scene Child in Minnow: " + str(current_sceneChild))
 		current_sceneChild = str(get_node("/root/Main/SceneSwitcher/MainMenuLevelUp"))
 	var current_scene = str(get_tree().get_current_scene().get_name())
 	var boat = $"."
 #	print("What about here")
-	if Level.level_parameters.up == 1:
+	if Level.level_parameters.currentLevel == 1:
+		
 			#player = get_tree().root.get_node("/root/Main/SceneSwitcher/MainMenuLevel/SharkPlayer")
 			#if !player:
 		#		print("Shark Up Player")
 			#	player = get_tree().root.get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/SharkPlayer")
 	#		print("Player: ")
-			var player_relative_position = player.position - position
-			if player_relative_position.length() <= 16:
+			#print("Boat Movement")
+		var player_relative_position = player.position - position
+		if player_relative_position.length() <= 16:
 				# If player is near, don't move but turn toward it
-				direction = Vector2.ZERO + randomVector
-				last_direction = player_relative_position.normalized() + randomVector
-			elif player_relative_position.length() <= 100 and bounce_countdown == 0:
+			direction = Vector2.ZERO# + randomVector
+			last_direction = player_relative_position.normalized()# + randomVector
+		elif player_relative_position.length() <= 100 and bounce_countdown == 0:
 			# If player is within range, move toward it
-				direction = player_relative_position.normalized() + randomVector
-			elif bounce_countdown == 0:
+			direction = player_relative_position.normalized() + randomVector
+		elif bounce_countdown == 0:
 				# If player is too far, randomly decide whether to stand still or where to move
 				#var random_number = rng.randf()
-				var random_number = rng1.randf_range(0,1) #forces the if below to make all minnows swim down. need to set line for safety then flip them to go up
-				if random_number < 0.05:
-					direction = Vector2.ZERO + randomVector
-				elif random_number < 0.1:
-					rng1.randomize()
-					rng1.randf()
-					rng.randomize()
-					rng.randf()
-					randomVector.y = rng1.randf()
-					randomVector.x = rng.randf()
-					direction = Vector2.DOWN.rotated(0) + randomVector
+			var random_number = rng1.randf_range(0,1) #forces the if below to make all minnows swim down. need to set line for safety then flip them to go up
+			if random_number < 0.05:
+				direction = Vector2.ZERO + randomVector
+			elif random_number < 0.1:
+				rng1.randomize()
+				rng1.randf()
+				rng.randomize()
+				rng.randf()
+				#randomVector.y = rng1.randf()
+				#randomVector.x = rng.randf()
+				#direction = Vector2.DOWN.rotated(0) + randomVector
 	#elif Level.level_parameters.score == 1:
 	#	print("Test")
 	else:
@@ -109,11 +112,11 @@ func _on_Timer_timeout():
 			player = get_tree().root.get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/SharkPlayer")
 	#	player = get_parent().get_node("SharkPlayer")
 		var player_relative_position = player.position - position
-		if player_relative_position.length() <= 100000:
+		if player_relative_position.length() <= 16:
 			# If player is near, don't move but turn toward it
-			direction = Vector2.ZERO + randomVector
+			direction = Vector2.ZERO# + randomVector
 			last_direction = player_relative_position.normalized() + randomVector
-		elif player_relative_position.length() <= 10000 and bounce_countdown == 0:
+		elif player_relative_position.length() <= 100 and bounce_countdown == 0:
 		# If player is within range, move toward it
 			direction = player_relative_position.normalized() + randomVector
 		elif bounce_countdown == 0:
@@ -127,9 +130,9 @@ func _on_Timer_timeout():
 				rng1.randf()
 				rng.randomize()
 				rng.randf()
-				randomVector.y = rng1.randf()
-				randomVector.x = rng.randf()
-				direction = Vector2.UP.rotated(0) + randomVector
+				#randomVector.y = rng1.randf()
+				#randomVector.x = rng.randf()
+				#direction = Vector2.UP.rotated(0) + randomVector
 				#direction = Vector2.DOWN.rotated(rng.randf() * 2 * PI)
 	
 	# Update bounce countdown
@@ -149,20 +152,30 @@ func _on_timer_Timeout():
 	#print("timer timeout")
 
 func _physics_process(delta):
-	#print("Boat 151")
+	moveBoatLeftandRight(delta)
+
+func moveBoatLeftandRight(delta):
 	var movement = direction * speed * delta
 	
 	var collision = move_and_collide(movement)
 	
-	if collision != null and collision.collider.name != "Player":
-		direction = direction.rotated(rng.randf_range(PI/4, PI/2))
+	if collision != null and collision.collider.name != "Player" and collisionLeft == 1:
+	#	direction = direction.rotated(rng.randf_range(PI/4, PI/2))
+		var vectorRight = Vector2(10, 0)
+		direction = Vector2.ZERO + vectorRight
 		bounce_countdown = rng.randi_range(2, 5)
+		collisionLeft = 0
+	elif collision != null and collision.collider.name != "Player" and collisionLeft == 0:
+		var vectorLeft = Vector2(-10, 0)
+		direction = Vector2.ZERO + vectorLeft
+		bounce_countdown = rng.randi_range(2, 5)
+		collisionLeft = 1
 		
 	if not other_animation_playing:
 		animates_monster(direction)
 	# Turn RayCast2D toward movement direction
 	if direction != Vector2.ZERO:
-		$RayCast2D.cast_to = direction.normalized() * 8# * 16
+		return
 
 func get_animation_direction(direction):
 	var _norm_direction = direction.normalized()
@@ -242,10 +255,10 @@ func _process(delta):
 			
 func hit(damage):
 	#$AnimationPlayer.play("DeadMinnow")
-	print("SharkStats.health: " + str(SharkStats.health))
+	#print("SharkStats.health: " + str(SharkStats.health))
 #	print("Hit function hit")
 	var target = $RayCast2D.get_collider()
-	print(target)
+	#print(target)
 	#if target.name == "SharkPlayer":
 	#	print("SharkPlayer Hit")
 		#other_animation_playing = false
@@ -280,7 +293,8 @@ func _on_AnimatedSprite_frame_changed():
 
 func _on_Area2D_body_entered(body) -> void:
 	var boat = $"."
-	print(body.name)
+	#print(body.name)
 	if body.name == "SharkPlayer":
+		print("Shark Player Node Overlapped this area: " + str(body.name))
 		boat.hit(attack_damage)
-	print("a node overlapped this area")
+#	print("a node overlapped this area")

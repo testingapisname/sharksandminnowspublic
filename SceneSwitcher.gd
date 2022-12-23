@@ -22,12 +22,12 @@ func _ready() -> void:
 
 func handle_level_changed(current_level_name: String):
 	var next_level_name: String
-	#print(current_level_name)
+	print(current_level_name)
 	match current_level_name:
 		"mainmenu":
 			next_level_name = "Desert"
 		"grass":
-			next_level_name = "MainMenu"
+			next_level_name = "One"
 		"desert":
 			next_level_name = "Grass"
 			SharkStats.health = 10
@@ -41,23 +41,32 @@ func handle_level_changed(current_level_name: String):
 			if Level.level_parameters.score == 0:
 				next_level_name = "Grass"
 				Level.level_parameters.score = 1
-		#	print(next_level_name)
-		"level":
+		#	print(next_level_name
+		"OneLevel":
 		#	print(current_level_name)
 		#	print("level garbage")
-			next_level_name = "MainMenu"
+			Level.level_parameters.currentLevel += 1
+			next_level_name = "Two"
+			SharkStats.health = 10
+		#	print(next_level_name)
+		"TwoLevel":
+		#	print(current_level_name)
+		#	print("level garbage")
+			Level.level_parameters.currentLevel += 1
+			next_level_name = "Three"
 			SharkStats.health = 10
 		#	print(next_level_name)
 		_:
 			#print(current_level_name)
 		#	print("garbage")
-			next_level_name = "MainMenu"
+			next_level_name = "One"
 			SharkStats.health = 2
 		#	print(next_level_name)
 
 
 	screen_fader.fade_out()
 	screen_fader.fade_in()
+	#print(next_level_name)
 	next_level = load("res://" + next_level_name + "Level.tscn").instance()
 	add_child(next_level)
 	next_level.connect("level_changed", self, "handle_level_changed")

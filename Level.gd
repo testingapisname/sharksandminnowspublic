@@ -16,9 +16,15 @@ var seconds: int = 0
 var minutes: int = 0
 var timer
 
+var backgroundTileMap
+var itemTileMap
+var getLevelNode
+var tilemaps
+export var spawn_area : Rect2 = Rect2(-600, -350, 700, 1000)
+
 var minnowArray = []
 
-var x = 10
+var x = -50
 var y = 420
 
 var minnow_StartPos = -620.237579
@@ -32,23 +38,23 @@ export (String) var level_name = "level"
 
 var level_parameters := {
 	"clicks": 0,
-	"minnow_count": 3,
-	"up": 1,
+	"minnow_count": 2,
+	"currentLevel": 0,
 	"fastestTimes": [],
 	"score": 0,
 }
 onready var CountDownLabel = get_node("/root/Main/SceneSwitcher/MainMenuLevel/CountDownLabel")
 
-
-
 func load_level_parameters(new_level_parameters: Dictionary):
 	#print("Load Level Parameters: " + str(Level.level_parameters.minnow_count))
 	level_parameters = new_level_parameters
-	Level.level_parameters.minnow_count = 3
-	$ClickLabel.text = "Clicks: " + str(Level.level_parameters.clicks)
+	Level.level_parameters.minnow_count = 2
+	#$ClickLabel.text = "Clicks: " + str(Level.level_parameters.clicks)
 	#$MinnowCountLabel.text = "Minnow Count: " + str(Level.level_parameters.minnow_count)
-	tilemap = get_node("/root/Main/SceneSwitcher/MainMenuLevel/TileMap")
-	tree_tilemap = get_node("/root/Main/SceneSwitcher/MainMenuLevel/TileMap")
+	tilemaps = get_tilemaps()
+	tilemap = tilemaps[0]#get_parent().get_node("OneLevel/BackgroundTileMap")
+	#print("Background Tilemap" + str(tilemap))#get_node("/root/Main/SceneSwitcher/MainMenuLevel/TileMap")
+	tree_tilemap = tilemaps[1]#get_parent().get_node("ItemTileMap")#get_node("/root/Main/SceneSwitcher/MainMenuLevel/TileMap")
 	#print(level_name)
 	if level_name == "MainMenuLevel":
 		y = -470
@@ -58,18 +64,40 @@ func load_level_parameters(new_level_parameters: Dictionary):
 		for time in Level.level_parameters.fastestTimes:
 			#print(time)
 			$ItemList.add_item(time)
-	if get_node("/root/Main/SceneSwitcher/MainMenuLevel/TileMap"):
-		#print("If Passed")
-		for i in range(Level.level_parameters.minnow_count):
-			#print(Level.level_parameters.minnow_count)
+	print(Level.level_parameters.minnow_count)
+	for i in range(Level.level_parameters.minnow_count):
+	#	print(i)
+		if Level.level_parameters.currentLevel == 1:
+			y = 200
+			x = x + 50
 			instance_minnow(x,y,level_parameters)
-			x = x + 100
+		else:
+			y = 200
+			x = x + 50
+			instance_minnow(x,y,level_parameters)
+			
+func get_tilemaps():
+	getLevelNode = get_level()
+	backgroundTileMap = get_parent().get_node(getLevelNode + "/BackgroundTileMap")
+	itemTileMap = get_parent().get_node(getLevelNode + "/ItemTileMap")
+	return [backgroundTileMap, itemTileMap]
+	
+func get_level():
+	print("Current Level Parameter: " + str(Level.level_parameters.currentLevel))
+	if Level.level_parameters.currentLevel == 1:
+		return "OneLevel"
+	if Level.level_parameters.currentLevel == 2:
+		return "TwoLevel"
+	if Level.level_parameters.currentLevel == 3:
+		return "ThreeLevel"
+	else:
+		return "OneLevel"
 			
 func _process(delta):
 	if Level.level_parameters.minnow_count == 0:
 		#print("You Win")
 		#print(str(Level.level_parameters.fastestTimes))
-		Level.level_parameters.up = 0
+		#Level.level_parameters.currentLevel = Level.level_parameters.currentLevel + 1
 		emit_signal("level_changed", level_name)
 	if SharkStats.health < 1:
 		emit_signal("level_changed", "level")
@@ -80,23 +108,36 @@ func instance_minnow(x,y, level_parameters):
 	var minnow = minnow_scene.instance()
 	#print(minnow)
 	# Place the minnow in a valid position
-	#var valid_position = false
-	#while not valid_position:
-		#minnow.position.x = spawn_area.position.x + rng.randf_range(0, spawn_area.size.x)
-		#minnow.position.y = spawn_area.position.y + rng.randf_range(0, spawn_area.size.y)
+	print("Get Level before if: " + get_level())
+	if get_level() == "OneLevel":
+		spawn_area = Rect2(-600, -350, 700, 1000)
+	if get_level() == "TwoLevel":
+		print("Two Level: " + get_level())
+		spawn_area = Rect2(5000, 0, 700, 1000)
+	if get_level() == "ThreeLevel":
+		print("Three Level: " + get_level())
+		spawn_area = Rect2(5000, 0, 700, 1000)
+	else:
+		spawn_area = Rect2(-600, -350, 700, 1000)
+	var valid_position = false
+	while not valid_position:
+		minnow.position.x = spawn_area.position.x + rng.randf_range(0, spawn_area.size.x)
+		minnow.position.y = spawn_area.position.y + rng.randf_range(0, spawn_area.size.y)
 		#print("Rand Range X: " + str(rng.randf_range(0, spawn_area.size.x)))
 		#print("Rand Range Y: " + str(rng.randf_range(0, spawn_area.size.y)))
 		#print("Spawn_area X: " + str(spawn_area.position.x))
 		#print("Spawn_area y: " + str(spawn_area.position.y))
 		#print("Rand_Range + Spawn_area X: " + str(spawn_area.position.x + rng.randf_range(0, spawn_area.size.x)))
 		#print("Rand_Range + Spawn_area Y: " + str(spawn_area.position.y + rng.randf_range(0, spawn_area.size.y)))
-	#	minnow.position.x = spawn_area.position.x + rng.randf_range(0, spawn_area.size.x)
+		#minnow.position.x = spawn_area.position.x + rng.randf_range(0, spawn_area.size.x)
 		#minnow.position.y = spawn_area.position.y + rng.randf_range(0, spawn_area.size.y)
 		#print("Minnow Position X: " + str(minnow.position.x))
 		#print("Minnow Position Y: " + str(minnow.position.y))
 		#print("Minnow Position: " + str(minnow.position))
-	minnow.position.x = x
-	minnow.position.y = y
+		valid_position = test_position(minnow.position)
+	#minnow.position.x = x
+	#minnow.position.y = y
+	
 	
 	add_child(minnow)
 	minnow.arise()
@@ -105,6 +146,7 @@ func instance_minnow(x,y, level_parameters):
 func test_position(position : Vector2):
 	# Check if the cell type in this position is grass or sand	
 	var cell_coord = tilemap.world_to_map(position)
+	#print(cell_coord)
 	var cell_type_id = tilemap.get_cellv(cell_coord)
 	var grass_or_sand = (cell_type_id == tilemap.tile_set.find_tile_by_name("grass")) || (cell_type_id == tilemap.tile_set.find_tile_by_name("sand"))
 	#print("This is grass_or_sand: " + str(grass_or_sand))
@@ -113,9 +155,9 @@ func test_position(position : Vector2):
 	cell_type_id = tree_tilemap.get_cellv(cell_coord)
 	var no_trees = (cell_type_id != tilemap.tile_set.find_tile_by_name("tree"))
 	
-	cell_coord = tree_tilemap.world_to_map(position)
-	cell_type_id = tree_tilemap.get_cellv(cell_coord)
-	var no_water = (cell_type_id != tilemap.tile_set.find_tile_by_name("water"))
+	cell_coord = tilemap.world_to_map(position)
+	cell_type_id = tilemap.get_cellv(cell_coord)
+	var no_water = (cell_type_id == tilemap.tile_set.find_tile_by_name("01Darkwater"))
 	
 	if grass_or_sand != true and no_trees != true:
 	#	print("both are false")
@@ -131,8 +173,12 @@ func test_position(position : Vector2):
 	#	return true
 	# If the two conditions are true, the position is valid
 #	print("This is no_water: " + str(no_water))
-	no_water = true
-	return no_water
+	if no_water == true:
+	#	print(no_water)
+		return no_water
+	else:
+	#	print(no_water)
+		return false
 
 func play_loaded_sound() -> void:
 #	print("Plays sound")
@@ -154,6 +200,7 @@ func _on_ChangeSceneButton_pressed() -> void:
 	$ButtonClickedSound.play()
 	$ChangeSceneButton.disabled = true
 	#print(level_name)
+	Level.level_parameters.currentLevel = Level.level_parameters.currentLevel + 1
 	emit_signal("level_changed", level_name)
 
 func _on_ClickButton_pressed() -> void:

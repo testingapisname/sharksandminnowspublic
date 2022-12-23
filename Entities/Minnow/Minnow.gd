@@ -18,6 +18,7 @@ var direction : Vector2
 var last_direction = Vector2(0, 1)
 var bounce_countdown = 0
 var other_animation_playing = false
+var minnowCountLabel
 # Called when the node enters the scene tree for the first time.
 
 # Minnow stats
@@ -37,17 +38,6 @@ var minutes: int = 0
 
 
 func _ready():
-	var getSceneChild = get_tree().get_current_scene().get_child(0).get_name()#get_tree().get_current_scene().get_child(2).get_name()
-	match getSceneChild:
-		"Root":
-			var _current_scene = str(get_tree().get_current_scene().get_name())
-			player = get_tree().root.get_node("/root/MainMenu/Root/Player")
-		"upScene":
-			var _current_scene = str(get_tree().get_current_scene().get_name())
-			player = get_tree().root.get_node("/root/MainMenu/upScene/Player")
-		_:
-			var _current_scene = str(get_tree().get_current_scene().get_name())
-		#	player = get_tree().root.get_node("/root/MainMenu/"+str(getSceneChild)+"/SharkPlayer")
 	rng.randomize()
 	rng1.randomize()
 	rng.randf_range(0,10)
@@ -75,86 +65,45 @@ func _on_Timer_timeout():
 		#print("!Current Scene Child in Minnow: " + str(current_sceneChild))
 		#current_sceneChild = str(get_node("/root/Main/SceneSwitcher/MainMenuLevelUp"))
 	var current_scene = str(get_tree().get_current_scene().get_name())
-	if Level.level_parameters.up == 1:
 	#		player = get_tree().root.get_node("/root/Main/SceneSwitcher/MainMenuLevel/SharkPlayer")
-			if !player:
-				#print("Shark Up Player")
-				player = get_parent().get_node("SharkPlayer")#get_tree().root.get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/SharkPlayer")
+	if !player:
+		player = get_parent().get_node("SharkPlayer")#get_tree().root.get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/SharkPlayer")
 			#if player == null:
 			#	print("Delete Minnow")
 			#	print(self)
 			#	get_tree().queue_delete(self)
 		#	print(player)
-			if player != null:
-				var player_relative_position = player.position - position
-				if player_relative_position.length() <= 16:
+	if player != null:
+		var player_relative_position = player.position - position
+		if player_relative_position.length() <= 16:
 					# If player is near, don't move but turn toward it
-					direction = Vector2.ZERO + randomVector
-					last_direction = -player_relative_position.normalized() + randomVector
-				elif player_relative_position.length() <= 100 and bounce_countdown == 0:
+			direction = Vector2.ZERO + randomVector
+			last_direction = -player_relative_position.normalized() + randomVector
+		elif player_relative_position.length() <= 100 and bounce_countdown == 0:
 				# If player is within range, move toward it
-					direction = -player_relative_position.normalized() + randomVector
-				elif bounce_countdown == 0:
+			direction = -player_relative_position.normalized() + randomVector
+		elif bounce_countdown == 0:
 					# If player is too far, randomly decide whether to stand still or where to move
 					#var random_number = rng.randf()
-					var random_number = rng1.randf_range(0,1) #forces the if below to make all minnows swim down. need to set line for safety then flip them to go up
-					if random_number < 0.05:
-						direction = Vector2.ZERO + randomVector
-					elif random_number < 0.1:
-						rng1.randomize()
-						rng1.randf()
-						rng.randomize()
-						rng.randf()
-						randomVector.y = rng1.randf()
-						randomVector.x = rng.randf()
-						direction = Vector2.DOWN.rotated(0) + randomVector
-				else:
-					pass
+			var random_number = rng1.randf_range(0,1) #forces the if below to make all minnows swim down. need to set line for safety then flip them to go up
+			if random_number < 0.05:
+				direction = Vector2.ZERO + randomVector
+			elif random_number < 0.1:
+				rng1.randomize()
+				rng1.randf()
+				rng.randomize()
+				rng.randf()
+				randomVector.y = rng1.randf()
+				randomVector.x = rng.randf()
+				direction = Vector2.DOWN.rotated(0) + randomVector
+		else:
+			pass
 				#	print(get_tree())
 				#	print("DELETING MYSELF 1")
 				#	get_tree().queue_delete(self)
 	#elif Level.level_parameters.score == 1:
 	#	print("Test")
-	else:
-		print(print_tree_pretty())
-		player = get_tree().root.get_node("/root/Main/SceneSwitcher/MainMenuLevel/SharkPlayer")
-		if !player:
-			player = get_tree().root.get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/SharkPlayer")
-		if player != null:
-			var player_relative_position = player.position - position
-			if player_relative_position.length() <= 16:
-				# If player is near, don't move but turn toward it
-				direction = Vector2.ZERO + randomVector
-				last_direction = -player_relative_position.normalized() + randomVector
-			elif player_relative_position.length() <= 100 and bounce_countdown == 0:
-			# If player is within range, move toward it
-				direction = -player_relative_position.normalized() + randomVector
-			elif bounce_countdown == 0:
-				# If player is too far, randomly decide whether to stand still or where to move
-				#var random_number = rng.randf()
-				var random_number = rng1.randf_range(0,1) #forces the if below to make all minnows swim down. need to set line for safety then flip them to go up
-				if random_number < 0.05:
-					direction = Vector2.ZERO + randomVector
-				elif random_number < 0.1:
-					rng1.randomize()
-					rng1.randf()
-					rng.randomize()
-					rng.randf()
-					randomVector.y = rng1.randf()
-					randomVector.x = rng.randf()
-					direction = Vector2.UP.rotated(0) + randomVector
-					#direction = Vector2.DOWN.rotated(rng.randf() * 2 * PI)
-			else:
-				pass
-			#	print("DELETING MYSELF 2")
-			#	get_tree().queue_delete(self)
 	
-	# Update bounce countdown
-		if bounce_countdown > 0:
-			bounce_countdown = bounce_countdown - 1
-			
-	#if !player:
-		#self.queue_free()
 			
 func _on_timer_Timeout():
 	seconds += 1
@@ -221,6 +170,8 @@ func _on_AnimatedSprite_animation_finished():
 			time = _getLevelName() + time
 			Level.level_parameters.fastestTimes.append(time)
 		Level.level_parameters.minnow_count = Level.level_parameters.minnow_count - 1
+		minnowCountLabel = get_parent().get_node("SharkPlayer/MinnowCountLabel")
+		minnowCountLabel.text = "Minnow Count: " + str(Level.level_parameters.minnow_count)
 		if get_node("/root/Main/SceneSwitcher/MainMenuLevel/MinnowCountLabel"):
 			#print("Get MainMenu Level Minnow Count Label")
 			get_node("/root/Main/SceneSwitcher/MainMenuLevel/SharkPlayer/MinnowCountLabel").text = "Minnow Count: " + str(Level.level_parameters.minnow_count)

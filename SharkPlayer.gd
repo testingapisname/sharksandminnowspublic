@@ -39,13 +39,17 @@ func _ready():
 	timer.set_one_shot(false)
 	add_child(timer)
 	timer.start()
-	print(timer)
+#	print("Player X Position: " +str(self.position.x))
+#	print("Player Y Position: " +str(self.position.y))
+#	print(timer)
 
 func _process(delta):
 	if Level.level_parameters.minnow_count == 0:
 		time = str(minutes) + ":" + str(seconds)
 		Level.level_parameters.fastestTimes.append(time)
-	if Level.level_parameters.up == 0:
+	if Level.level_parameters.currentLevel == 0:
+		$MinnowCountLabel.text = "Minnow Count: " + str(Level.level_parameters.minnow_count)
+	else:
 		$MinnowCountLabel.text = "Minnow Count: " + str(Level.level_parameters.minnow_count)
 
 func _on_timer_Timeout():
@@ -55,14 +59,8 @@ func _on_timer_Timeout():
 		minutes += 1
 	if minutes == 60:
 		minutes  = 0
-	if get_node("/root/Main/SceneSwitcher/MainMenuLevel/TileMap"):
-		get_node("/root/Main/SceneSwitcher/MainMenuLevel/SharkPlayer/CountDownLabel").set_text("Time: " + str(minutes, " : ", str(seconds).pad_zeros(2)))
-	#if get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/TileMap"):
-	if get_parent().get_node("TileMap"):
-		#print("here")
-		get_parent().get_node("SharkPlayer/CountDownLabel").set_text("Time: " + str(minutes, " : ", str(seconds).pad_zeros(2)))#get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/SharkPlayer/CountDownLabel").set_text("Time: " + str(minutes, " : ", str(seconds).pad_zeros(2)))
-
-
+	$CountDownLabel.set_text("Time: " + str(minutes, " : ", str(seconds).pad_zeros(2)))
+	
 
 func _physics_process(_delta):
 	# Get player input
@@ -146,7 +144,7 @@ func _input(event):
 		if now >= next_attack_time:
 		# What's the target?
 			var target = $RayCast2D.get_collider()
-			print(target)
+		#	print(target)
 			if target != null:
 				if target.name.find("Minnow") >= 0:
 					target.hit(attack_damage)
