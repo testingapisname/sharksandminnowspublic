@@ -93,6 +93,9 @@ func get_level():
 	if Level.level_parameters.currentLevel == 3:
 		print("Is it ever 3")
 		return "ThreeLevel"
+	if Level.level_parameters.currentLevel == 4:
+		print("Is it ever 5")
+		return "FourthLevel"
 	else:
 		return "OneLevel"
 			
@@ -121,13 +124,15 @@ func instance_minnow(x,y, level_parameters):
 		spawn_area = Rect2(5000, 0, 700, 1000)
 	if get_level() == "ThreeLevel":
 		print("Three Level: " + get_level())
-		spawn_area = Rect2(5000, 0, 700, 1000)
+		spawn_area = Rect2(0, 0, 700, 500)
 	else:
-		spawn_area = Rect2(-600, -350, 700, 1000)
+		spawn_area = Rect2(0, 0, 700, 1000)
 	var valid_position = false
 	while not valid_position:
 		minnow.position.x = spawn_area.position.x + rng.randf_range(0, spawn_area.size.x)
 		minnow.position.y = spawn_area.position.y + rng.randf_range(0, spawn_area.size.y)
+		print("Minnow Position X: "+str(minnow.position.x))
+		print("Minnow Position Y: "+str(minnow.position.y))
 		#print("Rand Range X: " + str(rng.randf_range(0, spawn_area.size.x)))
 		#print("Rand Range Y: " + str(rng.randf_range(0, spawn_area.size.y)))
 		#print("Spawn_area X: " + str(spawn_area.position.x))
@@ -150,7 +155,8 @@ func instance_minnow(x,y, level_parameters):
 		
 func test_position(position : Vector2):
 	# Check if the cell type in this position is grass or sand
-	print("Is this dying here")	
+	#print("Is this dying here")
+	print(tilemap)	
 	var cell_coord = tilemap.world_to_map(position)
 	#print(cell_coord)
 	var cell_type_id = tilemap.get_cellv(cell_coord)
@@ -180,7 +186,7 @@ func test_position(position : Vector2):
 	# If the two conditions are true, the position is valid
 #	print("This is no_water: " + str(no_water))
 	if no_water == true:
-	#	print(no_water)
+		print(no_water)
 		return no_water
 	else:
 	#	print(no_water)
