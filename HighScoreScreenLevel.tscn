@@ -16,6 +16,7 @@ margin_right = 877.0
 margin_bottom = 499.0
 
 [node name="ItemList" type="ItemList" parent="."]
+visible = false
 margin_left = 747.0
 margin_top = -175.0
 margin_right = 1138.0
@@ -42,12 +43,12 @@ z_index = -1
 texture = ExtResource( 3 )
 
 [node name="Label" type="Label" parent="."]
-margin_left = 727.0
-margin_top = -221.0
-margin_right = 1132.0
-margin_bottom = -102.0
+margin_left = 736.0
+margin_top = -165.0
+margin_right = 1141.0
+margin_bottom = -113.0
 custom_fonts/font = ExtResource( 4 )
-text = "High Scores"
+text = "Fastest Times"
 align = 1
 uppercase = true
 
@@ -56,4 +57,29 @@ visible = false
 margin_right = 40.0
 margin_bottom = 14.0
 
+[node name="BackgroundTileMap" type="TileMap" parent="."]
+format = 1
+
+[node name="ItemTileMap" type="TileMap" parent="."]
+format = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+margin_left = 865.0
+margin_top = 456.0
+margin_right = 1234.0
+margin_bottom = 506.0
+
+[node name="PreviousLevel" type="Button" parent="HBoxContainer"]
+margin_right = 82.0
+margin_bottom = 50.0
+text = "Prev. Level"
+
+[node name="NextLevel" type="Button" parent="HBoxContainer"]
+margin_left = 86.0
+margin_right = 166.0
+margin_bottom = 50.0
+text = "Next Level"
+
 [connection signal="pressed" from="MainMenu" to="." method="_on_MainMenu_pressed"]
+[connection signal="pressed" from="HBoxContainer/PreviousLevel" to="." method="_on_PreviousLevel_pressed"]
+[connection signal="pressed" from="HBoxContainer/NextLevel" to="." method="_on_NextLevel_pressed"]

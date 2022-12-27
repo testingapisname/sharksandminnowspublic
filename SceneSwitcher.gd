@@ -70,6 +70,7 @@ func handle_level_changed(current_level_name: String):
 			print("garbage")
 			#Level.level_parameters.currentLevel += 1
 			next_level_name = "One"
+			Level.level_parameters.currentLevel = 1
 			SharkStats.health = 2
 		#	print(next_level_name)
 

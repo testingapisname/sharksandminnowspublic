@@ -16,6 +16,10 @@ var seconds: int = 0
 var minutes: int = 0
 var timer
 
+var itemListPosition : Vector2 = Vector2(600,-150)
+
+var fastestScoresItemList : ItemList = ItemList.new()
+
 var backgroundTileMap
 var itemTileMap
 var getLevelNode
@@ -38,17 +42,19 @@ export (String) var level_name = "level"
 
 var level_parameters := {
 	"clicks": 0,
-	"minnow_count": 1,
+	"minnow_count": 2,
 	"currentLevel": 0,
-	"fastestTimes": [],
+	#"fastestTimes": {"Level One" : ["05:04", "04:05"],"Level Two" : ["06:06", "07:07"],"Level Three" : ["08:08", "08:08"]},
+	"fastestTimes": ["Level One 04:04", "Level Two 05:05", "Level Three 06:06"],
 	"score": 0,
+	"fastestTimesPage": 1
 }
 #onready var CountDownLabel = get_node("/root/Main/SceneSwitcher/MainMenuLevel/CountDownLabel")
 
 func load_level_parameters(new_level_parameters: Dictionary):
 	#print("Load Level Parameters: " + str(Level.level_parameters.minnow_count))
 	level_parameters = new_level_parameters
-	Level.level_parameters.minnow_count = 1
+	Level.level_parameters.minnow_count = 2
 	#$ClickLabel.text = "Clicks: " + str(Level.level_parameters.clicks)
 	#$MinnowCountLabel.text = "Minnow Count: " + str(Level.level_parameters.minnow_count)
 	print("Does this happen?")
@@ -61,21 +67,35 @@ func load_level_parameters(new_level_parameters: Dictionary):
 		y = -470
 	if level_name == "HighScore":
 		#print("Here")
-		Level.level_parameters.fastestTimes.sort()
+		#Level.level_parameters.fastestTimes.sort()
 		for time in Level.level_parameters.fastestTimes:
 			#print(time)
 			$ItemList.add_item(time)
-	print(Level.level_parameters.minnow_count)
-	for i in range(Level.level_parameters.minnow_count):
+		self.add_child(fastestScoresItemList)
+		fastestScoresItemList.rect_global_position.x = 743
+		fastestScoresItemList.rect_global_position.y = -950
+		fastestScoresItemList.rect_size.x = 391
+		fastestScoresItemList.rect_size.y = 500
+		
+		for level in Level.level_parameters.fastestTimes:
+			#print(time)
+			if level == "Level One":
+				for time in Level.level_parameters.fastestTimes[level]:
+					fastestScoresItemList.add_item(time)
+					print(time)
+		print(fastestScoresItemList)
+	else:
+		print(Level.level_parameters.minnow_count)
+		for i in range(Level.level_parameters.minnow_count):
 	#	print(i)
-		if Level.level_parameters.currentLevel == 1:
-			y = 200
-			x = x + 50
-			instance_minnow(x,y,level_parameters)
-		else:
-			y = 200
-			x = x + 50
-			instance_minnow(x,y,level_parameters)
+			if Level.level_parameters.currentLevel == 1:
+				y = 200
+				x = x + 50
+				instance_minnow(x,y,level_parameters)
+			else:
+				y = 200
+				x = x + 50
+				instance_minnow(x,y,level_parameters)
 			
 func get_tilemaps():
 	print("Get Tile Maps Get Level: " + get_level())
@@ -97,6 +117,7 @@ func get_level():
 		print("Is it ever 5")
 		return "FourthLevel"
 	else:
+		Level.level_parameters.currentLevel = 1
 		return "OneLevel"
 			
 func _process(delta):
@@ -225,6 +246,7 @@ func _on_HighScoreButton_pressed():
 	$ButtonClickedSound.play()
 	$ChangeSceneButton.disabled = true
 	Level.level_parameters.score = 1
+	Level.level_parameters.fastestTimesPage = 1
 	#for minnow in minnowArray:
 	#	get_node(minnow).queue_free()
 	emit_signal("level_changed", "HighScoreScreen")
@@ -232,3 +254,69 @@ func _on_HighScoreButton_pressed():
 
 func _on_MainMenu_pressed():
 	get_tree().change_scene("res://Main.tscn")
+	
+func _on_NextLevel_pressed():
+	Level.level_parameters.fastestTimesPage += 1
+	if Level.level_parameters.fastestTimesPage == 4:
+		Level.level_parameters.fastestTimesPage = 3
+	fastestScoresItemList.clear()
+	for time in Level.level_parameters.fastestTimes:
+		if Level.level_parameters.fastestTimesPage == 2:
+			if "Level Two" in time:
+				fastestScoresItemList.add_item(time)
+		if Level.level_parameters.fastestTimesPage == 3:
+			if "Level Three" in time:
+				fastestScoresItemList.add_item(time)
+				
+func _on_PreviousLevel_pressed():
+	Level.level_parameters.fastestTimesPage -= 1
+	fastestScoresItemList.clear()
+	if Level.level_parameters.fastestTimesPage == 0:
+		Level.level_parameters.fastestTimesPage = 1
+	for time in Level.level_parameters.fastestTimes:
+		if Level.level_parameters.fastestTimesPage == 1:
+			if "Level One" in time:
+				fastestScoresItemList.add_item(time)
+		if Level.level_parameters.fastestTimesPage == 2:
+			if "Level Two" in time:
+				fastestScoresItemList.add_item(time)
+		if Level.level_parameters.fastestTimesPage == 3:
+			if "Level Three" in time:
+				fastestScoresItemList.add_item(time)
+var minutes_a
+var seconds_a
+var minutes_b
+var seconds_b
+var time_a
+var time_b
+func sort_array(array):
+	# Sort the array using the built-in sort function
+	array.sort()
+	var i = 0
+	# Define a function to compare two elements of the array
+	for time in array:
+		# Split the elements into minutes and seconds
+		time_a = time.split(":")
+		time_b = array[i+1].split(":")
+		i+=1
+		# Compare the minutes values
+		if time_a[0] > time_b[0]:
+			return 1
+		elif time_a[0] < time_b[0]:
+			return -1
+		else:
+			# If the minutes values are equal, compare the seconds values
+			if time_a[1] > time_b[1]:
+				return 1
+			elif time_a[1] < time_b[1]:
+				return -1
+			else:
+				# If the minutes and seconds values are both equal, return 0
+				return 0
+	
+	# Use the built-in sort function to sort the array using the compare function
+
+# Example usageOutputs ["00:45", "01:15", "01:30", "02:15"]
+
+
+# output: ['00:45', '01:30', '1:00', '2:15']

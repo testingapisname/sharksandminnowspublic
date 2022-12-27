@@ -171,9 +171,16 @@ func _on_AnimatedSprite_animation_finished():
 		print("Minnow Died")
 		if Level.level_parameters.minnow_count == 1:
 			print("Minnow Count should go to 0")
-			time = str(minutes) + ":" + str(seconds)
+			if seconds < 10:
+				time = str(minutes) + ":0" + str(seconds)
+			if minutes < 10:
+				time = "0" + str(minutes) + ":" + str(seconds)
+			if minutes < 10 and seconds < 10:
+				time = "0" + str(minutes) + ":0" + str(seconds)
+			else:
+				time = str(minutes) + ":" + str(seconds)
 			#print(get_tree())
-			time = _getLevelName() + time
+			time = get_level() + " " + time
 			Level.level_parameters.fastestTimes.append(time)
 		Level.level_parameters.minnow_count = Level.level_parameters.minnow_count - 1
 		minnowCountLabel = get_parent().get_node("SharkPlayer/MinnowCountLabel")
@@ -191,14 +198,22 @@ func _on_AnimatedSprite_animation_finished():
 	other_animation_playing = false
 
 
-func _getLevelName():
-	#if get_node("/root/Main/SceneSwitcher/MainMenuLevel/MinnowCountLabel"):
-	#	return "Level 1 - "
-	#if get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/MinnowCountLabel"):
-	#	return "Level 2 - "
-	#else:
-	#	return "Unknown level"
-	return "Unknown Level"
+func get_level():
+	print("Current Level Parameter: " + str(Level.level_parameters.currentLevel))
+	if Level.level_parameters.currentLevel == 1:
+		return "Level One"
+	if Level.level_parameters.currentLevel == 2:
+		return "Level Two"
+	if Level.level_parameters.currentLevel == 3:
+		print("Is it ever 3")
+		return "Level Three"
+	if Level.level_parameters.currentLevel == 4:
+		print("Is it ever 5")
+		return "Level Four"
+	else:
+		Level.level_parameters.currentLevel = 1
+		return "Level One"
+
 func _process(delta):
 	# Regenerates health
 	health = min(health + health_regeneration * delta, health_max)
