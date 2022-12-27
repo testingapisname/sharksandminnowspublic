@@ -35,6 +35,7 @@ var timer
 var time
 var seconds: int = 0
 var minutes: int = 0
+var pureSeconds: int = 0
 
 signal death()
 
@@ -108,6 +109,7 @@ func _on_Timer_timeout():
 	
 			
 func _on_timer_Timeout():
+	pureSeconds +=1
 	seconds += 1
 	if seconds == 60:
 		seconds = 0
@@ -181,7 +183,8 @@ func _on_AnimatedSprite_animation_finished():
 				time = str(minutes) + ":" + str(seconds)
 			#print(get_tree())
 			time = get_level() + " " + time
-			Level.level_parameters.fastestTimes.append(time)
+			#Level.level_parameters.fastestTimes.append(time)
+			Level.level_parameters.fastestTimes[get_level()].append(pureSeconds)
 		Level.level_parameters.minnow_count = Level.level_parameters.minnow_count - 1
 		minnowCountLabel = get_parent().get_node("SharkPlayer/MinnowCountLabel")
 		minnowCountLabel.text = "Minnow Count: " + str(Level.level_parameters.minnow_count)
