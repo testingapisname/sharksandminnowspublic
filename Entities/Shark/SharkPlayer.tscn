@@ -205,7 +205,7 @@ libraries = {
 }
 
 [node name="Camera2D" type="Camera2D" parent="."]
-zoom = Vector2(0.75, 0.75)
+zoom = Vector2(1.25, 1.25)
 
 [node name="RayCast2D" type="RayCast2D" parent="."]
 scale = Vector2(8, 16)
