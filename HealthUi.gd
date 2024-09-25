@@ -4,10 +4,10 @@ extends Control
 # Declare member variables here. Examples:
 # var a = 2
 # var b = "text"
-var hearts = 3 setget set_hearts
-var max_hearts = 3 setget set_max_hearts
+var hearts = 3: set = set_hearts
+var max_hearts = 3: set = set_max_hearts
 
-onready var label = $Label
+@onready var label = $Label
 
 func set_hearts(value):
 	hearts = clamp(value,0,max_hearts)

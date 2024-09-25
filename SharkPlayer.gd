@@ -1,47 +1,39 @@
-extends KinematicBody2D
+extends CharacterBody2D
 
 # Player stats
-var speed = 500
-var friction = 0.005
-var acceleration = 0.1
-var velocity = Vector2.ZERO
+@export var speed = 500
+@export var friction = 0.005
+@export var acceleration = 0.1
 var seconds: int = 0
 var minutes: int = 0
 var timer
 var time
 
 # Attack variables
-var attack_cooldown_time = 1000
+@export var attack_cooldown_time = 1000
 var next_attack_time = 0
 var attack_damage = 90
 
 var stats = SharkStats.health
 
 # Player movement speed
-export var boostTimer = 10000000
+@export var boostTimer = 10000000
 var last_direction = Vector2(0, 1)
 var attack_playing = false
-
-#onready var screen_fader: TextureRect = $FadeLayer/ScreenFader
 
 signal player_stats_changed
 signal get_player
 
-
 func _ready():
-	#stats.connect("no_health", self, "queue_free")
-	print("Ready Shark Minnow Count" + str(Level.level_parameters.minnow_count))
+	print("Ready Shark Minnow Count " + str(Level.level_parameters.minnow_count))
 	$MinnowCountLabel.text = "Minnow Count: " + str(Level.level_parameters.minnow_count)
 	emit_signal("player_stats_changed", self)
 	timer = Timer.new()
-	timer.connect("timeout",self,"_on_timer_Timeout")
+	timer.connect("timeout", Callable(self, "_on_timer_Timeout"))
 	timer.set_wait_time(1)
 	timer.set_one_shot(false)
 	add_child(timer)
 	timer.start()
-#	print("Player X Position: " +str(self.position.x))
-#	print("Player Y Position: " +str(self.position.y))
-#	print(timer)
 
 func _process(delta):
 	if Level.level_parameters.minnow_count == 0:
@@ -58,16 +50,15 @@ func _on_timer_Timeout():
 		seconds = 0
 		minutes += 1
 	if minutes == 60:
-		minutes  = 0
+		minutes = 0
 	$CountDownLabel.set_text("Time: " + str(minutes, " : ", str(seconds).pad_zeros(2)))
-	
 
-func _physics_process(_delta):
+func _physics_process(delta):
 	# Get player input
 	var direction: Vector2
-	
 	var input_velocity = Vector2.ZERO
-	# Check input for "desired" velocity
+	
+	# Check input for desired velocity
 	if Input.is_action_pressed("ui_right"):
 		input_velocity.x += 1
 	if Input.is_action_pressed("ui_left"):
@@ -76,53 +67,40 @@ func _physics_process(_delta):
 		input_velocity.y += 1
 	if Input.is_action_pressed("ui_up"):
 		input_velocity.y -= 1
+
 	input_velocity = input_velocity.normalized() * speed
 
 	# If there's input, accelerate to the input velocity
 	if input_velocity.length() > 0:
-		velocity = velocity.linear_interpolate(input_velocity, acceleration)
+		velocity = velocity.lerp(input_velocity, acceleration)
 	else:
-		# If there's no input, slow down to (0, 0)
-		velocity = velocity.linear_interpolate(Vector2.ZERO, friction)
-	velocity = move_and_slide(velocity)
-	
+		velocity = velocity.lerp(Vector2.ZERO, friction)
+
+	# Apply movement
+	move_and_slide()
+
 	direction.x = Input.get_action_strength("ui_right") - Input.get_action_strength("ui_left")
 	direction.y = Input.get_action_strength("ui_down") - Input.get_action_strength("ui_up")
 		
-	# If input is digital, normalize it for diagonal movemeadnt
+	# If input is digital, normalize it for diagonal movement
 	if abs(direction.x) == 1 and abs(direction.y) == 1:
 		direction = direction.normalized()
 		
-	# Apply movement
-	#var movement = speed * direction * delta
-	if attack_playing:
-		speed = 5 + speed
-	else:
-		speed = 500
-#	move_and_collide(movement)
-	# Animate player based on direction
-	# Animate player based on direction
 	# Turn RayCast2D toward movement direction
 	if direction != Vector2.ZERO:
-		$RayCast2D.cast_to = direction.normalized() * 8
+		$RayCast2D.target_position = direction.normalized() * 8
 	if not attack_playing:
 		animates_player(direction)
 
 func animates_player(direction: Vector2):
 	if direction != Vector2.ZERO:
-		# update last_direction
 		last_direction = 0.5 * last_direction + 0.5 * direction
-		
-		# Choose walk animation based on movement direction
 		var animation = get_animation_direction(last_direction) + "_walk"
-		
-		# Play the walk animation
-		$AnimatedSprite.play(animation)
+		$AnimatedSprite2D.play(animation, 2 + 8 * direction.length())  # Set animation speed dynamically
 	else:
-		# Choose idle animation based on last movement direction and play it
 		var animation = get_animation_direction(last_direction) + "_idle"
-		$AnimatedSprite.frames.set_animation_speed(animation, 2 + 8 * direction.length())
-		$AnimatedSprite.play(animation)
+		$AnimatedSprite2D.play(animation, 1)  # Default speed for idle
+
 
 func get_animation_direction(direction: Vector2):
 	var norm_direction = direction.normalized()
@@ -135,26 +113,20 @@ func get_animation_direction(direction: Vector2):
 	elif norm_direction.x >= 0.707:
 		return "right"
 	return "down"
-	
+
 func _input(event):
 	if event.is_action_pressed("attack"):
-	# Check if player can attack
 		$SharkBite.play()
-		var now = OS.get_ticks_msec()
+		var now = Time.get_ticks_msec()
 		if now >= next_attack_time:
-		# What's the target?
 			var target = $RayCast2D.get_collider()
-		#	print(target)
 			if target != null:
 				print("Shark Player 149: " + str(target))
 				if target.name.find("Minnow") >= 0:
-					print("Shark Player 151: " + str(target))
 					target.hit(attack_damage)
-			# Play attack animation
 			attack_playing = true
 			var animation = get_animation_direction(last_direction) + "_attack"
-			$AnimatedSprite.play(animation)
-		# Add cooldown time to current time
+			$AnimatedSprite2D.play(animation)
 			next_attack_time = now + attack_cooldown_time
 		else:
 			attack_playing = false
@@ -164,12 +136,11 @@ func _input(event):
 
 func hit(damage):
 	print(damage)
-	return
 
 func _on_AnimatedSprite_animation_finished():
 	attack_playing = false
 	$Swimming.play()
-	
-func get_player():
+
+func get_player_node():
 	print("Playing")
-	return $"."
+	return $"."  

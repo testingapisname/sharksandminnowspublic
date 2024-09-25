@@ -2,14 +2,18 @@
 
 importer="mp3"
 type="AudioStreamMP3"
-path="res://.import/SwimmingSounds.mp3-048e379df4cce69d549e39adeef6dd27.mp3str"
+uid="uid://nlxslfpx2csp"
+path="res://.godot/imported/SwimmingSounds.mp3-048e379df4cce69d549e39adeef6dd27.mp3str"
 
 [deps]
 
 source_file="res://Entities/Shark/SwimmingSounds.mp3"
-dest_files=[ "res://.import/SwimmingSounds.mp3-048e379df4cce69d549e39adeef6dd27.mp3str" ]
+dest_files=["res://.godot/imported/SwimmingSounds.mp3-048e379df4cce69d549e39adeef6dd27.mp3str"]
 
 [params]
 
 loop=true
 loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

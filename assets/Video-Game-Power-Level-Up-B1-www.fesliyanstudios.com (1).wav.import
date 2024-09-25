@@ -1,13 +1,14 @@
 [remap]
 
 importer="wav"
-type="AudioStreamSample"
-path="res://.import/Video-Game-Power-Level-Up-B1-www.fesliyanstudios.com (1).wav-db71cc94b36ea3a62bf31fe967b1e578.sample"
+type="AudioStreamWAV"
+uid="uid://b5gt2sswxsdqf"
+path="res://.godot/imported/Video-Game-Power-Level-Up-B1-www.fesliyanstudios.com (1).wav-db71cc94b36ea3a62bf31fe967b1e578.sample"
 
 [deps]
 
 source_file="res://assets/Video-Game-Power-Level-Up-B1-www.fesliyanstudios.com (1).wav"
-dest_files=[ "res://.import/Video-Game-Power-Level-Up-B1-www.fesliyanstudios.com (1).wav-db71cc94b36ea3a62bf31fe967b1e578.sample" ]
+dest_files=["res://.godot/imported/Video-Game-Power-Level-Up-B1-www.fesliyanstudios.com (1).wav-db71cc94b36ea3a62bf31fe967b1e578.sample"]
 
 [params]
 

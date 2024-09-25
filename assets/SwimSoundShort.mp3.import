@@ -2,14 +2,18 @@
 
 importer="mp3"
 type="AudioStreamMP3"
-path="res://.import/SwimSoundShort.mp3-b520ec754c8be4316c79f91cc2667faf.mp3str"
+uid="uid://c60snhsowl6xj"
+path="res://.godot/imported/SwimSoundShort.mp3-b520ec754c8be4316c79f91cc2667faf.mp3str"
 
 [deps]
 
 source_file="res://assets/SwimSoundShort.mp3"
-dest_files=[ "res://.import/SwimSoundShort.mp3-b520ec754c8be4316c79f91cc2667faf.mp3str" ]
+dest_files=["res://.godot/imported/SwimSoundShort.mp3-b520ec754c8be4316c79f91cc2667faf.mp3str"]
 
 [params]
 
 loop=true
 loop_offset=0.0
+bpm=0
+beat_count=0
+bar_beats=4

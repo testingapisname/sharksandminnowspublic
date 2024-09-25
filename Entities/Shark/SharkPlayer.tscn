@@ -1,169 +1,260 @@
-[gd_scene load_steps=29 format=2]
+[gd_scene load_steps=30 format=3 uid="uid://ogwcsn0hdtw6"]
 
-[ext_resource path="res://SharkPlayer.gd" type="Script" id=1]
-[ext_resource path="res://Entities/Shark/shark_left_attack_02.png" type="Texture" id=2]
-[ext_resource path="res://Entities/Shark/shark_left_idle_02.png" type="Texture" id=3]
-[ext_resource path="res://Entities/Shark/shark_down_idle_01.png" type="Texture" id=4]
-[ext_resource path="res://Entities/Shark/shark_right_attack_02.png" type="Texture" id=5]
-[ext_resource path="res://Entities/Shark/shark_left_idle_01.png" type="Texture" id=6]
-[ext_resource path="res://Entities/Shark/shark_left_attack_01.png" type="Texture" id=7]
-[ext_resource path="res://Entities/Shark/shark_up_idle_01.png" type="Texture" id=8]
-[ext_resource path="res://Entities/Shark/shark_right_idle_01.png" type="Texture" id=9]
-[ext_resource path="res://Entities/Shark/shark_down_idle_02.png" type="Texture" id=10]
-[ext_resource path="res://Entities/Shark/shark_up_attack_02.png" type="Texture" id=11]
-[ext_resource path="res://Entities/Shark/shark_right_idle_02.png" type="Texture" id=12]
-[ext_resource path="res://Entities/Shark/shark_right_attack_01.png" type="Texture" id=13]
-[ext_resource path="res://Entities/Shark/shark_down_attack_01.png" type="Texture" id=14]
-[ext_resource path="res://Entities/Shark/shark_up_attack_01.png" type="Texture" id=15]
-[ext_resource path="res://Entities/Shark/shark_up_idle_02.png" type="Texture" id=16]
-[ext_resource path="res://Entities/Shark/shark_down_attack_02.png" type="Texture" id=17]
-[ext_resource path="res://assets/SharkBite2.mp3" type="AudioStream" id=18]
-[ext_resource path="res://PauseScene.tscn" type="PackedScene" id=19]
-[ext_resource path="res://assets/SwimSoundShort.mp3" type="AudioStream" id=20]
-[ext_resource path="res://Entities/Shark/ChainSkin_shark_right_idle_01.png" type="Texture" id=21]
-[ext_resource path="res://Entities/Shark/ChainSkin_shark_right_idle_02.png" type="Texture" id=22]
-[ext_resource path="res://HealthUi.tscn" type="PackedScene" id=23]
-[ext_resource path="res://HealthUi.gd" type="Script" id=24]
-[ext_resource path="res://Entities/Shark/SharkStats.gd" type="Script" id=25]
+[ext_resource type="Script" path="res://SharkPlayer.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://kil515si0el0" path="res://Entities/Shark/shark_left_attack_02.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://cws1wgrf7arrk" path="res://Entities/Shark/shark_left_idle_02.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://cmjwjf0tkg1dd" path="res://Entities/Shark/shark_down_idle_01.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://cgwl4f2er5bo7" path="res://Entities/Shark/shark_right_attack_02.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://dnwqqps8hrnpm" path="res://Entities/Shark/shark_left_idle_01.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://rm8dyob75i5b" path="res://Entities/Shark/shark_left_attack_01.png" id="7"]
+[ext_resource type="Texture2D" uid="uid://cisaaj1p1jnfo" path="res://Entities/Shark/shark_up_idle_01.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://b820ej3ixgoqq" path="res://Entities/Shark/shark_right_idle_01.png" id="9"]
+[ext_resource type="Texture2D" uid="uid://dr2lslusyo13s" path="res://Entities/Shark/shark_down_idle_02.png" id="10"]
+[ext_resource type="Texture2D" uid="uid://dl2ytg1mf6b5t" path="res://Entities/Shark/shark_up_attack_02.png" id="11"]
+[ext_resource type="Texture2D" uid="uid://bnbuangsux7st" path="res://Entities/Shark/shark_right_idle_02.png" id="12"]
+[ext_resource type="Texture2D" uid="uid://trf4umbv65q0" path="res://Entities/Shark/shark_right_attack_01.png" id="13"]
+[ext_resource type="Texture2D" uid="uid://b82qa1whwcyub" path="res://Entities/Shark/shark_down_attack_01.png" id="14"]
+[ext_resource type="Texture2D" uid="uid://fn3n3bs4mn6u" path="res://Entities/Shark/shark_up_attack_01.png" id="15"]
+[ext_resource type="Texture2D" uid="uid://b2136jkpo84vv" path="res://Entities/Shark/shark_up_idle_02.png" id="16"]
+[ext_resource type="Texture2D" uid="uid://60ifskgh8mii" path="res://Entities/Shark/shark_down_attack_02.png" id="17"]
+[ext_resource type="AudioStream" uid="uid://c3cli0x5k2ldf" path="res://assets/SharkBite2.mp3" id="18"]
+[ext_resource type="PackedScene" uid="uid://dylr5n27ds7vr" path="res://PauseScene.tscn" id="19"]
+[ext_resource type="AudioStream" uid="uid://c60snhsowl6xj" path="res://assets/SwimSoundShort.mp3" id="20"]
+[ext_resource type="Texture2D" uid="uid://cu6v5ibtxfaj7" path="res://Entities/Shark/ChainSkin_shark_right_idle_01.png" id="21"]
+[ext_resource type="Texture2D" uid="uid://cwy2f3f74wewb" path="res://Entities/Shark/ChainSkin_shark_right_idle_02.png" id="22"]
+[ext_resource type="PackedScene" path="res://HealthUi.tscn" id="23"]
+[ext_resource type="Script" path="res://HealthUi.gd" id="24"]
+[ext_resource type="Script" path="res://Entities/Shark/SharkStats.gd" id="25"]
 
-[sub_resource type="Animation" id=3]
+[sub_resource type="Animation" id="3"]
 resource_name = "Hit"
 tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
 tracks/0/path = NodePath(".:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
-tracks/0/imported = false
-tracks/0/enabled = true
 tracks/0/keys = {
-"times": PoolRealArray(  ),
-"transitions": PoolRealArray(  ),
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
 "update": 0,
-"values": [  ]
+"values": []
 }
 
-[sub_resource type="SpriteFrames" id=2]
-animations = [ {
-"frames": [ ExtResource( 4 ), ExtResource( 14 ), ExtResource( 17 ) ],
-"loop": true,
-"name": "down_attack",
-"speed": 7.0
-}, {
-"frames": [ ExtResource( 4 ), ExtResource( 10 ) ],
-"loop": true,
-"name": "down_idle",
-"speed": 1.0
-}, {
-"frames": [ ExtResource( 4 ), ExtResource( 10 ) ],
-"loop": true,
-"name": "down_walk",
-"speed": 10.0
-}, {
-"frames": [ ExtResource( 6 ), ExtResource( 7 ), ExtResource( 2 ) ],
-"loop": true,
-"name": "left_attack",
-"speed": 7.0
-}, {
-"frames": [ ExtResource( 6 ), ExtResource( 3 ) ],
-"loop": true,
-"name": "left_idle",
-"speed": 1.0
-}, {
-"frames": [ ExtResource( 6 ), ExtResource( 3 ) ],
-"loop": true,
-"name": "left_walk",
-"speed": 10.0
-}, {
-"frames": [ ExtResource( 9 ), ExtResource( 13 ), ExtResource( 5 ) ],
-"loop": true,
-"name": "right_attack",
-"speed": 7.0
-}, {
-"frames": [ ExtResource( 21 ), ExtResource( 22 ) ],
-"loop": true,
-"name": "right_idle",
-"speed": 1.0
-}, {
-"frames": [ ExtResource( 9 ), ExtResource( 12 ) ],
-"loop": true,
-"name": "right_walk",
-"speed": 10.0
-}, {
-"frames": [ ExtResource( 8 ), ExtResource( 15 ), ExtResource( 11 ) ],
-"loop": true,
-"name": "up_attack",
-"speed": 7.0
-}, {
-"frames": [ ExtResource( 8 ), ExtResource( 16 ) ],
-"loop": true,
-"name": "up_idle",
-"speed": 1.0
-}, {
-"frames": [ ExtResource( 8 ), ExtResource( 16 ) ],
-"loop": true,
-"name": "up_walk",
-"speed": 10.0
-} ]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nph8i"]
+_data = {
+"Hit": SubResource("3")
+}
 
-[sub_resource type="RectangleShape2D" id=1]
-extents = Vector2( 10, 7 )
+[sub_resource type="SpriteFrames" id="2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17")
+}],
+"loop": true,
+"name": &"down_attack",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10")
+}],
+"loop": true,
+"name": &"down_idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10")
+}],
+"loop": true,
+"name": &"down_walk",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2")
+}],
+"loop": true,
+"name": &"left_attack",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3")
+}],
+"loop": true,
+"name": &"left_idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3")
+}],
+"loop": true,
+"name": &"left_walk",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5")
+}],
+"loop": true,
+"name": &"right_attack",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("21")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22")
+}],
+"loop": true,
+"name": &"right_idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12")
+}],
+"loop": true,
+"name": &"right_walk",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11")
+}],
+"loop": true,
+"name": &"up_attack",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16")
+}],
+"loop": true,
+"name": &"up_idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16")
+}],
+"loop": true,
+"name": &"up_walk",
+"speed": 10.0
+}]
 
-[node name="SharkPlayer" type="KinematicBody2D"]
-script = ExtResource( 1 )
+[sub_resource type="RectangleShape2D" id="1"]
+size = Vector2(20, 14)
+
+[node name="SharkPlayer" type="CharacterBody2D"]
+script = ExtResource("1")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-anims/Hit = SubResource( 3 )
+libraries = {
+"": SubResource("AnimationLibrary_nph8i")
+}
 
 [node name="Camera2D" type="Camera2D" parent="."]
-current = true
-zoom = Vector2( 0.75, 0.75 )
+zoom = Vector2(0.75, 0.75)
 
 [node name="RayCast2D" type="RayCast2D" parent="."]
-scale = Vector2( 8, 16 )
-enabled = true
-cast_to = Vector2( 5.25, 0 )
+scale = Vector2(8, 16)
+target_position = Vector2(5.25, 0)
 
 [node name="MinnowCountLabel" type="Label" parent="."]
-margin_left = -636.0
-margin_top = -329.0
-margin_right = -521.0
-margin_bottom = -311.0
+offset_left = -636.0
+offset_top = -329.0
+offset_right = -521.0
+offset_bottom = -311.0
 text = "Minnow Count: 10"
 
-[node name="PauseScene" parent="." instance=ExtResource( 19 )]
-pause_mode = 2
+[node name="PauseScene" parent="." instance=ExtResource("19")]
+process_mode = 3
 visible = false
 
 [node name="SharkBite" type="AudioStreamPlayer2D" parent="."]
-stream = ExtResource( 18 )
-bus = "SFX"
+stream = ExtResource("18")
+bus = &"SFX"
 
 [node name="Swimming" type="AudioStreamPlayer2D" parent="."]
-stream = ExtResource( 20 )
-bus = "SFX"
+stream = ExtResource("20")
+bus = &"SFX"
 
 [node name="CountDownLabel" type="Label" parent="."]
-margin_left = -42.0
-margin_top = -379.0
-margin_right = 46.0
-margin_bottom = -344.0
+offset_left = -42.0
+offset_top = -379.0
+offset_right = 46.0
+offset_bottom = -344.0
 
-[node name="HealthUi" parent="." instance=ExtResource( 23 )]
-margin_left = -486.0
-margin_top = -343.0
-margin_right = -446.0
-margin_bottom = -303.0
-script = ExtResource( 24 )
+[node name="HealthUi" parent="." instance=ExtResource("23")]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -486.0
+offset_top = -343.0
+offset_right = -446.0
+offset_bottom = -303.0
+script = ExtResource("24")
 
 [node name="SharkStats" type="Node" parent="."]
-script = ExtResource( 25 )
+script = ExtResource("25")
 
-[node name="AnimatedSprite" type="AnimatedSprite" parent="."]
-scale = Vector2( 2, 2 )
-frames = SubResource( 2 )
-animation = "right_idle"
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("2")
+animation = &"right_idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-scale = Vector2( 2, 2 )
-shape = SubResource( 1 )
+scale = Vector2(2, 2)
+shape = SubResource("1")
 
-[connection signal="animation_finished" from="AnimatedSprite" to="." method="_on_AnimatedSprite_animation_finished"]
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_AnimatedSprite_animation_finished"]

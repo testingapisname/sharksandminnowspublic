@@ -1,4 +1,4 @@
-extends KinematicBody2D
+extends CharacterBody2D
 var player
 
 # Random number generator
@@ -8,7 +8,7 @@ var collisionLeft = 1
 
 
 # Movement variables
-export var speed = 100
+@export var speed = 100
 var direction : Vector2
 var last_direction = Vector2(0, 1)
 var bounce_countdown = 0
@@ -50,7 +50,7 @@ func _ready():
 	var randomVector = Vector2(rng.randf(),rng1.randf())
 	
 	timer = Timer.new()
-	timer.connect("timeout",self,"_on_timer_Timeout")
+	timer.connect("timeout", Callable(self, "_on_timer_Timeout"))
 	timer.set_wait_time(1)
 	timer.set_one_shot(false)
 	add_child(timer)
@@ -197,22 +197,22 @@ func animates_monster(direction):
 		var animation = get_animation_direction(last_direction) + "_walk"
 		
 		# Play the walk animation
-		$AnimatedSprite.play(animation)
+		$AnimatedSprite2D.play(animation)
 	else:
 		# Choose idle animation based on last movement direction and play it
 		var animation = get_animation_direction(last_direction) + "_idle"
-		$AnimatedSprite.play(animation)
+		$AnimatedSprite2D.play(animation)
 		
 func arise():
 	other_animation_playing = true
-	$AnimatedSprite.play("birth")
+	$AnimatedSprite2D.play("birth")
 
 func _on_AnimatedSprite_animation_finished():
 	#print($AnimatedSprite.animation)
-	if $AnimatedSprite.animation == "birth":
-		$AnimatedSprite.animation = "down_idle"
+	if $AnimatedSprite2D.animation == "birth":
+		$AnimatedSprite2D.animation = "down_idle"
 		$Timer.start()
-	elif $AnimatedSprite.animation == "death":
+	elif $AnimatedSprite2D.animation == "death":
 		#print(Level.level_parameters.minnow_count)
 		if Level.level_parameters.minnow_count == 1:
 			time = str(minutes) + ":" + str(seconds)
@@ -236,7 +236,7 @@ func _process(delta):
 	# Regenerates health
 	health = min(health + health_regeneration * delta, health_max)
 	# Check if Skeleton can attack
-	var now = OS.get_ticks_msec()
+	var now = Time.get_ticks_msec()
 	if now:# >= next_attack_time:
 		# What's the target?
 		var target = $RayCast2D.get_collider()
@@ -248,7 +248,7 @@ func _process(delta):
 			#i +=1
 			other_animation_playing = true
 			var animation = get_animation_direction(last_direction) + "_attack"
-			$AnimatedSprite.play(animation)
+			$AnimatedSprite2D.play(animation)
 			# Add cooldown time to current time
 			next_attack_time = now #+ attack_cooldown_time
 		#	print("After Target 240")
@@ -281,7 +281,7 @@ func hit(damage):
 func _on_AnimatedSprite_frame_changed():
 	#print("Boat 266")
 	#print($AnimatedSprite.animation)
-	if $AnimatedSprite.animation.ends_with("_attack"):# and $AnimatedSprite.frame == 1:
+	if $AnimatedSprite2D.animation.ends_with("_attack"):# and $AnimatedSprite2D.frame == 1:
 		var boat = $"."
 		var target = $RayCast2D.get_collider()
 	#	print(target.name)

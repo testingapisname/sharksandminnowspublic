@@ -11,7 +11,7 @@ var tilemap
 var tree_tilemap
 
 # Spawner variables
-export var spawn_area : Rect2 = Rect2(50, 150, 700, 700)
+@export var spawn_area : Rect2 = Rect2(50, 150, 700, 700)
 
 # Random number generator
 var rng = RandomNumberGenerator.new()

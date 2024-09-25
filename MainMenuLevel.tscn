@@ -6,7 +6,7 @@
 [ext_resource path="res://assets/Door-Bell-Ding-A1-www.fesliyanstudios.com.wav" type="AudioStream" id=4]
 [ext_resource path="res://Entities/Shark/SharkPlayer.tscn" type="PackedScene" id=5]
 [ext_resource path="res://assets/Beachside_-_Festival.mp3" type="AudioStream" id=6]
-[ext_resource path="res://assets/raleway24.tres" type="DynamicFont" id=7]
+[ext_resource path="res://assets/raleway24.tres" type="FontFile" id=7]
 [ext_resource path="res://Entities/Boat/Boat.tscn" type="PackedScene" id=8]
 
 [node name="MainMenuLevel" type="Node2D"]
@@ -16,15 +16,15 @@ level_name = "MainMenuLevel"
 
 [node name="MinnowCountLabel" type="Label" parent="."]
 visible = false
-margin_left = 4.0
-margin_top = 48.0
-margin_right = 43.0
-margin_bottom = 62.0
+offset_left = 4.0
+offset_top = 48.0
+offset_right = 43.0
+offset_bottom = 62.0
 
 [node name="ClickLabel" type="Label" parent="."]
 visible = false
-margin_right = 40.0
-margin_bottom = 14.0
+offset_right = 40.0
+offset_bottom = 14.0
 
 [node name="ButtonClickedSound" type="AudioStreamPlayer" parent="."]
 stream = ExtResource( 3 )
@@ -33,8 +33,8 @@ stream = ExtResource( 3 )
 stream = ExtResource( 4 )
 
 [node name="ChangeSceneButton" type="Button" parent="."]
-margin_right = 12.0
-margin_bottom = 20.0
+offset_right = 12.0
+offset_bottom = 20.0
 
 [node name="TileMap" type="TileMap" parent="."]
 z_index = -1
@@ -47,24 +47,24 @@ tile_data = PoolIntArray( -3670112, -1073741824, 0, -3670111, -1073741824, 0, -3
 position = Vector2( 312, -181 )
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="SharkPlayer"]
-pause_mode = 2
+process_mode = 3
 position = Vector2( -312, 181 )
 stream = ExtResource( 6 )
 autoplay = true
 bus = "Music"
 
 [node name="CountDownLabel" type="Label" parent="."]
-margin_left = 252.0
-margin_top = -498.0
-margin_right = 662.0
-margin_bottom = -352.0
+offset_left = 252.0
+offset_top = -498.0
+offset_right = 662.0
+offset_bottom = -352.0
 
 [node name="HighScoreButton" type="Button" parent="."]
-margin_left = 261.0
-margin_top = 61.0
-margin_right = 818.0
-margin_bottom = 106.0
-custom_fonts/font = ExtResource( 7 )
+offset_left = 261.0
+offset_top = 61.0
+offset_right = 818.0
+offset_bottom = 106.0
+theme_override_fonts/font = ExtResource( 7 )
 text = "Fastest Times"
 
 [node name="Boat" parent="." instance=ExtResource( 8 )]

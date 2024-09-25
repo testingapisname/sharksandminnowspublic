@@ -1,13 +1,14 @@
 [remap]
 
 importer="wav"
-type="AudioStreamSample"
-path="res://.import/Door-Bell-Ding-A1-www.fesliyanstudios.com.wav-11a99ca76f14dd821e801dc24d52e12a.sample"
+type="AudioStreamWAV"
+uid="uid://dqxiwtii7myfb"
+path="res://.godot/imported/Door-Bell-Ding-A1-www.fesliyanstudios.com.wav-11a99ca76f14dd821e801dc24d52e12a.sample"
 
 [deps]
 
 source_file="res://assets/Door-Bell-Ding-A1-www.fesliyanstudios.com.wav"
-dest_files=[ "res://.import/Door-Bell-Ding-A1-www.fesliyanstudios.com.wav-11a99ca76f14dd821e801dc24d52e12a.sample" ]
+dest_files=["res://.godot/imported/Door-Bell-Ding-A1-www.fesliyanstudios.com.wav-11a99ca76f14dd821e801dc24d52e12a.sample"]
 
 [params]
 

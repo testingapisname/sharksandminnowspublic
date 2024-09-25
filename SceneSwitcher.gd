@@ -6,9 +6,9 @@ var next_level = null
 const FADE_IN_TIME := 0.5
 const FADE_OUT_TIME := 5.5
 
-onready var screen_fader: TextureRect = $FadeLayer/ScreenFader
-onready var current_level = $GrassLevel
-onready var anim = $AnimationPlayer
+@onready var screen_fader: TextureRect = $FadeLayer/ScreenFader
+@onready var current_level = $GrassLevel
+@onready var anim = $AnimationPlayer
 var myString = "This thing"
 
 
@@ -17,7 +17,7 @@ func _ready() -> void:
 	screen_fader.fade_out()
 	screen_fader.fade_in()
 	#print(current_level)
-	current_level.connect("level_changed", self, "handle_level_changed")
+	current_level.connect("level_changed", Callable(self, "handle_level_changed"))
 	#print("Level Connected")
 
 func handle_level_changed(current_level_name: String):
@@ -44,7 +44,7 @@ func handle_level_changed(current_level_name: String):
 				next_level_name = "Grass"
 				Level.level_parameters.score = 1
 		#	print(next_level_name
-		"OneLevel":
+		"TestLevel":
 		#	print(current_level_name)
 		#	print("level garbage")
 			Level.level_parameters.currentLevel += 1
@@ -69,7 +69,7 @@ func handle_level_changed(current_level_name: String):
 			#print(current_level_name)
 			print("garbage")
 			#Level.level_parameters.currentLevel += 1
-			next_level_name = "One"
+			next_level_name = "Test"
 			Level.level_parameters.currentLevel = 1
 			SharkStats.health = 2
 		#	print(next_level_name)
@@ -78,10 +78,10 @@ func handle_level_changed(current_level_name: String):
 	screen_fader.fade_out()
 	screen_fader.fade_in()
 	#print(next_level_name)
-	next_level = load("res://" + next_level_name + "Level.tscn").instance()
+	next_level = load("res://" + next_level_name + "Level.tscn").instantiate()
 	print("Next Level 77 "+ str(next_level))
 	add_child(next_level)
-	next_level.connect("level_changed", self, "handle_level_changed")
+	next_level.connect("level_changed", Callable(self, "handle_level_changed"))
 	transfer_data_between_scenes(current_level, next_level)
 	current_level.cleanup()
 	current_level = next_level

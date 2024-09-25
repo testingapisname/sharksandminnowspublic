@@ -2,14 +2,18 @@
 
 importer="mp3"
 type="AudioStreamMP3"
-path="res://.import/MinnowScream.mp3-a06fdf3c0a31f5bef871dedfa5d0a6cc.mp3str"
+uid="uid://50cnitpjq7e5"
+path="res://.godot/imported/MinnowScream.mp3-a06fdf3c0a31f5bef871dedfa5d0a6cc.mp3str"
 
 [deps]
 
 source_file="res://Entities/Minnow/MinnowScream.mp3"
-dest_files=[ "res://.import/MinnowScream.mp3-a06fdf3c0a31f5bef871dedfa5d0a6cc.mp3str" ]
+dest_files=["res://.godot/imported/MinnowScream.mp3-a06fdf3c0a31f5bef871dedfa5d0a6cc.mp3str"]
 
 [params]
 
 loop=true
 loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

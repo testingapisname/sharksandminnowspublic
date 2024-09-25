@@ -31,7 +31,7 @@ func _on_MusicVolumeSlider_value_changed(value):
 
 func _on_MainMenu_pressed():
 	get_tree().paused = false
-	get_tree().change_scene("res://Main.tscn")
+	get_tree().change_scene_to_file("res://Main.tscn")
 	#level_name = "level"
 	#print(print_tree_pretty())
 	#print("Pressed Change Scene")
