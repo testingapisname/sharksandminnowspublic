@@ -67,7 +67,7 @@ func handle_level_changed(current_level_name: String):
 		#	print(next_level_name)
 		_:
 			#print(current_level_name)
-			print("garbage")
+			print("No level name found garbage")
 			#Level.level_parameters.currentLevel += 1
 			next_level_name = "Test"
 			Level.level_parameters.currentLevel = 1

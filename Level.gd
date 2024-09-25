@@ -89,9 +89,6 @@ func load_level_parameters(new_level_parameters: Dictionary):
 	level_parameters = new_level_parameters
 	Level.level_parameters.minnow_count = 2
 	print("Does this happen?")
-	tilemaps = get_tilemaps()
-	tilemap = tilemaps[0]
-	tree_tilemap = tilemaps[1]
 
 	if level_name == "MainMenuLevel":
 		y = -470
@@ -109,6 +106,9 @@ func load_level_parameters(new_level_parameters: Dictionary):
 		for time in Level.level_parameters.fastestTimes["Level One"]:
 			fastestScoresItemList.add_item("Level One: " + str(minutes_and_seconds(int(time))))
 	else:
+		tilemaps = get_tilemaps()
+		tilemap = tilemaps[0]
+		tree_tilemap = tilemaps[1]
 		for i in range(Level.level_parameters.minnow_count):
 			y = 200
 			x += 50
