@@ -28,3 +28,11 @@ res://assets/new_tileset.tres
 res://Entities/Shark/SharkPlayer.tscn
 res://LatestTileset.tres
 res://TestLevel.tscn
+res://SceneSwitch.md
+res://README/SceneSwitch.md
+res://README/HealthUi.md
+res://README/Level.md
+res://README/PauseScene.md
+res://README/ScreenFader.md
+res://README/SharkPlayer.md
+res://README/spawnArea.md
