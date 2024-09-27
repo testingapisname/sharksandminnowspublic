@@ -9,6 +9,8 @@ var minutes: int = 0
 var timer
 var time
 
+var MinnowClass = preload("res://Entities/Minnow/Minnow.gd")
+
 # Attack variables
 @export var attack_cooldown_time = 1000
 var next_attack_time = 0
@@ -120,9 +122,11 @@ func _input(event):
 		var now = Time.get_ticks_msec()
 		if now >= next_attack_time:
 			var target = $RayCast2D.get_collider()
-			if target != null:
+			if target != null and target.name.begins_with("Minnow"):# and target.name == "Minnow":
+				print(MinnowClass)
 				print("Shark Player 149: " + str(target))
-				target.hit(attack_damage)
+				print(target.get_name())
+				target.hit(attack_damage) 
 			attack_playing = true
 			var animation = get_animation_direction(last_direction) + "_attack"
 			$AnimatedSprite2D.play(animation)

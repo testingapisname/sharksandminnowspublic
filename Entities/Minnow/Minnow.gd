@@ -1,10 +1,14 @@
 extends CharacterBody2D
 
+
 # Declare member variables here. Examples:
 # var a = 2
 # var b = "text"
 # Node references
 var player
+
+# Minnow class properties
+var minnow_name: String = "Minnow"  # Set a default name
 
 # Random number generator
 var rng = RandomNumberGenerator.new()
@@ -41,6 +45,7 @@ signal death()
 
 
 func _ready():
+	self.name = minnow_name
 	print("Current Scene Tree:")
 	print_scene_tree(get_tree().get_current_scene())
 	rng.randomize()
