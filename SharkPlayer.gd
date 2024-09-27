@@ -38,7 +38,7 @@ func _ready():
 func _process(delta):
 	if Level.level_parameters.minnow_count == 0:
 		time = str(minutes) + ":" + str(seconds)
-		Level.level_parameters.fastestTimes.append(time)
+		Level.level_parameters.fastestTimes[Level.level_parameters.currentLevel] = time  # Store time with level as key
 	if Level.level_parameters.currentLevel == 0:
 		$MinnowCountLabel.text = "Minnow Count: " + str(Level.level_parameters.minnow_count)
 	else:

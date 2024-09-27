@@ -73,6 +73,14 @@ func _ready() -> void:
 func get_tilemaps() -> Array:
 	print("Level Script: get_tilemaps() function start")
 	
+	# Print the current scene name for debugging
+	var current_scene_name = get_tree().get_current_scene().name
+	print("Current Scene Name: ", current_scene_name)
+	
+	# Check if the current scene is the fastest times scene
+	if current_scene_name == "HighScoreScreenLevel":  # Replace with your actual scene name
+		print("Skipping tilemap loading for Fastest Times scene.")
+		return []
 	# Get the current level node
 	var level_node = get_parent().get_node(get_level())
 	
@@ -84,6 +92,8 @@ func get_tilemaps() -> Array:
 	print("Using Level Node - Item TileMap:", item_tile_map)
 	return [background_tile_map, item_tile_map]
 
+
+
 func load_level_parameters(new_level_parameters: Dictionary):
 	print("Level Script: load_level_parameters() function start")
 	level_parameters = new_level_parameters
@@ -94,7 +104,7 @@ func load_level_parameters(new_level_parameters: Dictionary):
 		y = -470
 	if level_name == "HighScore":
 		for time in Level.level_parameters.fastestTimes:
-			$ItemList.add_item(time)
+			$ItemList.add_item(str(time))
 		self.add_child(fastestScoresItemList)
 		fastestScoresItemList.global_position.x = 743
 		fastestScoresItemList.global_position.y = -950
@@ -105,7 +115,9 @@ func load_level_parameters(new_level_parameters: Dictionary):
 		Level.level_parameters.fastestTimes["Level Three"].sort()
 		for time in Level.level_parameters.fastestTimes["Level One"]:
 			fastestScoresItemList.add_item("Level One: " + str(minutes_and_seconds(int(time))))
+		return
 	if level_name == "TestLevel":
+		print(level_name)
 		tilemaps = get_tilemaps()
 		tilemap = tilemaps[0]
 		tree_tilemap = tilemaps[1]
@@ -121,6 +133,7 @@ func load_level_parameters(new_level_parameters: Dictionary):
 			y = 200
 			x += 50
 			instance_minnow(x, y, level_parameters)
+			
 
 func get_level() -> String:
 	print("Level Script: get_level() function start")
