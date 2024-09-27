@@ -58,7 +58,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("17")
 }],
-"loop": true,
+"loop": false,
 "name": &"down_attack",
 "speed": 7.0
 }, {
@@ -69,7 +69,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("10")
 }],
-"loop": true,
+"loop": false,
 "name": &"down_idle",
 "speed": 1.0
 }, {
@@ -80,7 +80,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("10")
 }],
-"loop": true,
+"loop": false,
 "name": &"down_walk",
 "speed": 10.0
 }, {
@@ -94,7 +94,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("2")
 }],
-"loop": true,
+"loop": false,
 "name": &"left_attack",
 "speed": 7.0
 }, {
@@ -105,7 +105,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("3")
 }],
-"loop": true,
+"loop": false,
 "name": &"left_idle",
 "speed": 1.0
 }, {
@@ -116,7 +116,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("3")
 }],
-"loop": true,
+"loop": false,
 "name": &"left_walk",
 "speed": 10.0
 }, {
@@ -130,7 +130,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("5")
 }],
-"loop": true,
+"loop": false,
 "name": &"right_attack",
 "speed": 7.0
 }, {
@@ -141,7 +141,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("22")
 }],
-"loop": true,
+"loop": false,
 "name": &"right_idle",
 "speed": 1.0
 }, {
@@ -152,7 +152,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("12")
 }],
-"loop": true,
+"loop": false,
 "name": &"right_walk",
 "speed": 10.0
 }, {
@@ -166,7 +166,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("11")
 }],
-"loop": true,
+"loop": false,
 "name": &"up_attack",
 "speed": 7.0
 }, {
@@ -177,7 +177,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("16")
 }],
-"loop": true,
+"loop": false,
 "name": &"up_idle",
 "speed": 1.0
 }, {
@@ -188,7 +188,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("16")
 }],
-"loop": true,
+"loop": false,
 "name": &"up_walk",
 "speed": 10.0
 }]
@@ -251,7 +251,7 @@ script = ExtResource("25")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 scale = Vector2(2, 2)
 sprite_frames = SubResource("2")
-animation = &"right_idle"
+animation = &"up_walk"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 scale = Vector2(2, 2)

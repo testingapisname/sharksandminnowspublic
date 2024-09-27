@@ -120,7 +120,7 @@ func load_level_parameters(new_level_parameters: Dictionary):
 		for i in range(Level.level_parameters.minnow_count):
 			y = 200
 			x += 50
-		#	instance_minnow(x, y, level_parameters)
+			instance_minnow(x, y, level_parameters)
 
 func get_level() -> String:
 	print("Level Script: get_level() function start")

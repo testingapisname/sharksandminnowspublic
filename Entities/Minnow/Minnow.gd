@@ -80,7 +80,7 @@ func _on_Timer_timeout():
 	
 	# Get the current scene name for potential future logic (currently unused)
 	var current_scene = get_tree().get_current_scene().get_name()
-	print("Current scene: " + str(current_scene))
+	#print("Current scene: " + str(current_scene))
 	
 	# Calculate player's relative position to the minnow
 	var player_relative_position = player.position - position
@@ -90,28 +90,28 @@ func _on_Timer_timeout():
 	if player_distance <= 16:
 		direction = Vector2.ZERO + random_vector
 		last_direction = -player_relative_position.normalized() + random_vector
-		print("Player is very close, facing but not moving.")
+	#	print("Player is very close, facing but not moving.")
 	
 	# If player is within range (<= 100) and not in bounce cooldown, move toward player
 	elif player_distance <= 100 and bounce_countdown == 0:
 		direction = -player_relative_position.normalized() + random_vector
-		print("Player is nearby, moving towards them.")
+		#print("Player is nearby, moving towards them.")
 	
 	# If player is far, apply random movement logic (with random chance to stay still)
 	elif bounce_countdown == 0:
 		var random_number = rng1.randf_range(0, 1)
 		if random_number < 0.05:
 			direction = Vector2.ZERO + random_vector
-			print("Staying still (random chance).")
+		#	print("Staying still (random chance).")
 		else:
 			random_vector = Vector2(rng.randf(), rng1.randf())
 			direction = Vector2.DOWN.rotated(0) + random_vector
-			print("Moving randomly downwards.")
+			#print("Moving randomly downwards.")
 	
 	# Handle bounce cooldown
 	if bounce_countdown > 0:
 		bounce_countdown -= 1
-		print("Bounce countdown: " + str(bounce_countdown))
+	#	print("Bounce countdown: " + str(bounce_countdown))
 
 func _on_timer_Timeout():
 	pureSeconds +=1

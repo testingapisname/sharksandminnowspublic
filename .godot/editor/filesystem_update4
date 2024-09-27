@@ -19,3 +19,4 @@ res://TestLevel.tscn
 res://Entities/Minnow/Minnow.tscn
 res://Level.gd
 res://Entities/Minnow/Minnow.gd
+res://SharkPlayer.gd

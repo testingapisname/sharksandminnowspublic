@@ -139,7 +139,8 @@ func hit(damage):
 
 func _on_AnimatedSprite_animation_finished():
 	attack_playing = false
-	$Swimming.play()
+	if !$Swimming.is_playing():
+		$Swimming.play()
 
 func get_player_node():
 	print("Playing")
