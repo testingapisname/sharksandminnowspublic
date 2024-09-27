@@ -53,59 +53,56 @@ func _ready():
 	timer.set_one_shot(false)
 	add_child(timer)
 	timer.start()
+	arise()
 
 func _on_Timer_timeout():
-	player = get_parent().get_node("SharkPlayer")
-	#print(player)
+	# Check if the player exists, delete the minnow if not
 	if !player:
-		get_tree().queue_delete(self)
-	#var current_sceneChild = str(get_node("/root/Main/SceneSwitcher/MainMenuLevel"))
-	#print("Current Scene Child in Minnow: " + str(current_sceneChild))
+		player = get_node_or_null("..SharkPlayer")
+		if !player:
+			print("Minnow: Cannot find player, deleting...")
+			queue_free()
+			return
+	
 	rng.randomize()
 	rng1.randomize()
-	var randomVector = Vector2(rng.randf(),rng1.randf())
-	#if !get_node("/root/Main/SceneSwitcher/MainMenuLevel"):
-		#print("!Current Scene Child in Minnow: " + str(current_sceneChild))
-		#current_sceneChild = str(get_node("/root/Main/SceneSwitcher/MainMenuLevelUp"))
-	var current_scene = str(get_tree().get_current_scene().get_name())
-	#		player = get_tree().root.get_node("/root/Main/SceneSwitcher/MainMenuLevel/SharkPlayer")
-	if !player:
-		player = get_parent().get_node("SharkPlayer")#get_tree().root.get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/SharkPlayer")
-			#if player == null:
-			#	print("Delete Minnow")
-			#	print(self)
-			#	get_tree().queue_delete(self)
-		#	print(player)
-	if player != null:
-		var player_relative_position = player.position - position
-		if player_relative_position.length() <= 16:
-					# If player is near, don't move but turn toward it
-			direction = Vector2.ZERO + randomVector
-			last_direction = -player_relative_position.normalized() + randomVector
-		elif player_relative_position.length() <= 100 and bounce_countdown == 0:
-				# If player is within range, move toward it
-			direction = -player_relative_position.normalized() + randomVector
-		elif bounce_countdown == 0:
-					# If player is too far, randomly decide whether to stand still or where to move
-					#var random_number = rng.randf()
-			var random_number = rng1.randf_range(0,1) #forces the if below to make all minnows swim down. need to set line for safety then flip them to go up
-			if random_number < 0.05:
-				direction = Vector2.ZERO + randomVector
-			elif random_number < 0.1:
-				rng1.randomize()
-				rng1.randf()
-				rng.randomize()
-				rng.randf()
-				randomVector.y = rng1.randf()
-				randomVector.x = rng.randf()
-				direction = Vector2.DOWN.rotated(0) + randomVector
+	var random_vector = Vector2(rng.randf(), rng1.randf())
+	
+	# Get the current scene name for potential future logic (currently unused)
+	var current_scene = get_tree().get_current_scene().get_name()
+	print("Current scene: " + str(current_scene))
+	
+	# Calculate player's relative position to the minnow
+	var player_relative_position = player.position - position
+	var player_distance = player_relative_position.length()
+	
+	# If the player is very close (<= 16), face the player but don't move
+	if player_distance <= 16:
+		direction = Vector2.ZERO + random_vector
+		last_direction = -player_relative_position.normalized() + random_vector
+		print("Player is very close, facing but not moving.")
+	
+	# If player is within range (<= 100) and not in bounce cooldown, move toward player
+	elif player_distance <= 100 and bounce_countdown == 0:
+		direction = -player_relative_position.normalized() + random_vector
+		print("Player is nearby, moving towards them.")
+	
+	# If player is far, apply random movement logic (with random chance to stay still)
+	elif bounce_countdown == 0:
+		var random_number = rng1.randf_range(0, 1)
+		if random_number < 0.05:
+			direction = Vector2.ZERO + random_vector
+			print("Staying still (random chance).")
 		else:
-			pass
-				#	print(get_tree())
-				#	print("DELETING MYSELF 1")
-				#	get_tree().queue_delete(self)
-	#elif Level.level_parameters.score == 1:
-	#	print("Test")
+			random_vector = Vector2(rng.randf(), rng1.randf())
+			direction = Vector2.DOWN.rotated(0) + random_vector
+			print("Moving randomly downwards.")
+	
+	# Handle bounce cooldown
+	if bounce_countdown > 0:
+		bounce_countdown -= 1
+		print("Bounce countdown: " + str(bounce_countdown))
+
 	
 			
 func _on_timer_Timeout():
@@ -117,23 +114,51 @@ func _on_timer_Timeout():
 	if minutes == 60:
 		minutes  = 0
 
+#var velocity := Vector2.ZERO  # Declare a velocity variable
+
 func _physics_process(delta):
-	var movement = direction * speed * delta
-	
-	var collision = move_and_collide(movement)
-	
-	if collision != null and collision.collider.name != "Player":
-		print("Minnow physics first if")
-		direction = direction.rotated(rng.randf_range(PI/4, PI/2))
-		bounce_countdown = rng.randi_range(2, 5)
-		
+	if direction == Vector2.ZERO:
+		direction = get_random_direction()
+
+	# Calculate the movement vector based on direction and speed
+	velocity = direction.normalized() * speed
+
+	# Move and check for collisions using move_and_slide
+	move_and_slide()  # Call without arguments
+
+	# Check for collisions using get_slide_collision_count() and get_slide_collision()
+	var slide_count = get_slide_collision_count()
+	print(slide_count)
+
+	if slide_count > 0:  # Only proceed if there are collisions
+		for i in range(slide_count):
+			var collision = get_slide_collision(i)
+			
+			# Check if collision is valid and has a collider
+			if collision and collision.get_collider():
+				print("Collided with: ", collision.get_collider())
+				if collision.get(name) != "Player":
+					# Adjust direction when bouncing off a non-player object
+					direction = direction.rotated(rng.randf_range(PI / 4, PI / 2))
+					bounce_countdown = rng.randi_range(2, 5)
+			else:
+				print("Invalid collision object at index: ", i)
+
 	if not other_animation_playing:
-		print("Minnow physics second if")
 		animates_monster(direction)
+
 	# Turn RayCast2D toward movement direction
 	if direction != Vector2.ZERO:
-		print("Minnow physics third if")
 		$RayCast2D.target_position = direction.normalized() * 16
+
+
+
+
+
+
+
+func get_random_direction() -> Vector2:
+	return Vector2(rng.randf_range(-1, 1), rng.randf_range(-1, 1)).normalized()
 
 func get_animation_direction(direction):
 	var _norm_direction = direction.normalized()
@@ -148,8 +173,10 @@ func get_animation_direction(direction):
 	return "down"
 
 func animates_monster(direction):
-#	print("Line 146 animate_monster: " + str($AnimatedSprite.animation))
+	#print("Line 146 animate_monster: " + $AnimatedSprite.animation)
+	#print("animates_monster func start")
 	if direction != Vector2.ZERO:
+		print("animates_monster first if")
 		last_direction = direction
 		
 		# Choose walk animation based on movement direction
@@ -158,6 +185,7 @@ func animates_monster(direction):
 		# Play the walk animation
 		$AnimatedSprite2D.play(animation)
 	else:
+		print("animates_monster else")
 		# Choose idle animation based on last movement direction and play it
 		var animation = get_animation_direction(last_direction) + "_idle"
 		$AnimatedSprite2D.play(animation)
@@ -192,14 +220,6 @@ func _on_AnimatedSprite_animation_finished():
 		Level.level_parameters.minnow_count = Level.level_parameters.minnow_count - 1
 		minnowCountLabel = get_parent().get_node("SharkPlayer/MinnowCountLabel")
 		minnowCountLabel.text = "Minnow Count: " + str(Level.level_parameters.minnow_count)
-	
-	
-	#	if get_node("/root/Main/SceneSwitcher/MainMenuLevel/MinnowCountLabel"):
-			#print("Get MainMenu Level Minnow Count Label")
-	#		get_node("/root/Main/SceneSwitcher/MainMenuLevel/SharkPlayer/MinnowCountLabel").text = "Minnow Count: " + str(Level.level_parameters.minnow_count)
-	#	if get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/MinnowCountLabel"):
-			#print("Get MainMenu Up Level Minnow Count Label")
-	#		get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/SharkPlayer/MinnowCountLabel").text = "Minnow Count: " + str(Level.level_parameters.minnow_count)
 		print("Before delete self")
 		get_tree().queue_delete(self)
 	other_animation_playing = false
@@ -257,7 +277,7 @@ func hit(damage):
 		other_animation_playing = true
 		$AnimatedSprite2D.play("death")
 		print("After death before signal")
-		print($AnimatedSprite2D.animation)
+		print("This is the last print AnimatedSprite2D.animation: " + $AnimatedSprite2D.animation)
 		emit_signal("death")
 
 func _on_AnimatedSprite_frame_changed():
@@ -266,3 +286,7 @@ func _on_AnimatedSprite_frame_changed():
 		var target = $RayCast2D.get_collider()
 		if target != null and target.name == "Player" and player.health > 0:
 			player.hit(attack_damage)
+
+
+func _on_animated_sprite_2d_animation_finished() -> void:
+	pass # Replace with function body.

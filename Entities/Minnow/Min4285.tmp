@@ -1,0 +1,240 @@
+[gd_scene load_steps=15 format=3 uid="uid://bwh334sk8pteg"]
+
+[ext_resource type="Texture2D" uid="uid://b1onamxqmsfwl" path="res://Entities/Minnow/minnow_left_idle_01.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://d3asmlprbau2k" path="res://Entities/Minnow/minnow_left_idle_02.png" id="2"]
+[ext_resource type="Script" path="res://Entities/Minnow/Minnow.gd" id="3"]
+[ext_resource type="Texture2D" uid="uid://dkqxb77257hjf" path="res://Entities/Minnow/minnow_right_idle_01.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://bepktpw0qceds" path="res://Entities/Minnow/minnow_right_idle_02.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://7n46y8qmb834" path="res://Entities/Minnow/minnow_up_idle_01.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://d0gam0ulay85m" path="res://Entities/Minnow/minnow_up_idle_02.png" id="7"]
+[ext_resource type="Texture2D" uid="uid://bpeql3k0qonsw" path="res://Entities/Minnow/minnow_down_idle_01.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://ks0n4twkrv14" path="res://Entities/Minnow/minnow_down_idle_02.png" id="9"]
+[ext_resource type="AudioStream" uid="uid://dp5by4tmid0dn" path="res://assets/MinnowScream.mp3" id="10"]
+
+[sub_resource type="SpriteFrames" id="1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8")
+}],
+"loop": true,
+"name": &"birth",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2")
+}],
+"loop": true,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9")
+}],
+"loop": true,
+"name": &"down_attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9")
+}],
+"loop": true,
+"name": &"down_idle",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9")
+}],
+"loop": true,
+"name": &"down_walk",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2")
+}],
+"loop": true,
+"name": &"left_attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2")
+}],
+"loop": true,
+"name": &"left_idle",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2")
+}],
+"loop": true,
+"name": &"left_walk",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5")
+}],
+"loop": true,
+"name": &"right_attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5")
+}],
+"loop": true,
+"name": &"right_idle",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5")
+}],
+"loop": true,
+"name": &"right_walk",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7")
+}],
+"loop": true,
+"name": &"up_attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7")
+}],
+"loop": true,
+"name": &"up_idle",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7")
+}],
+"loop": true,
+"name": &"up_walk",
+"speed": 7.0
+}]
+
+[sub_resource type="RectangleShape2D" id="2"]
+size = Vector2(30.8708, 22.7322)
+
+[sub_resource type="Animation" id="3"]
+resource_name = "hit"
+length = 2.0
+step = 2.0
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DeadMinnow")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": null
+}],
+"times": PackedFloat32Array(0.01)
+}
+tracks/0/use_blend = true
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"values": []
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_p7sh0"]
+_data = {
+"hit": SubResource("3")
+}
+
+[node name="Minnow" type="CharacterBody2D"]
+z_index = 1
+script = ExtResource("3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("1")
+animation = &"death"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0.561234, -0.561234)
+shape = SubResource("2")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.08
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_p7sh0")
+}
+
+[node name="RayCast2D" type="RayCast2D" parent="."]
+rotation = 1.5708
+scale = Vector2(1, 1.2)
+target_position = Vector2(0, 10)
+
+[node name="DeadMinnow" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("10")
+
+[node name="Timer2" type="Timer" parent="."]
+wait_time = 0.059
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_AnimatedSprite_animation_finished"]
+[connection signal="frame_changed" from="AnimatedSprite2D" to="." method="_on_AnimatedSprite_frame_changed"]
+[connection signal="timeout" from="Timer" to="." method="_on_Timer_timeout"]
