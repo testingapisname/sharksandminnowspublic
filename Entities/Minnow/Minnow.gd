@@ -56,12 +56,14 @@ func _ready():
 	arise()
 
 func _on_Timer_timeout():
-	# Check if the player exists, delete the minnow if not
+	# Check if the player exists, and if not, try to find it
 	if !player:
 		player = get_node_or_null("..SharkPlayer")
 		if !player:
-			print("Minnow: Cannot find player, deleting...")
-			queue_free()
+			print("Minnow: Player not found, continuing to search...")
+			return  # Just return instead of deleting the minnow
+		else:
+			print("Player found")
 			return
 	
 	rng.randomize()
@@ -103,6 +105,7 @@ func _on_Timer_timeout():
 		bounce_countdown -= 1
 		print("Bounce countdown: " + str(bounce_countdown))
 
+
 	
 			
 func _on_timer_Timeout():
@@ -128,7 +131,7 @@ func _physics_process(delta):
 
 	# Check for collisions using get_slide_collision_count() and get_slide_collision()
 	var slide_count = get_slide_collision_count()
-	print(slide_count)
+	#print(slide_count)
 
 	if slide_count > 0:  # Only proceed if there are collisions
 		for i in range(slide_count):
@@ -136,7 +139,7 @@ func _physics_process(delta):
 			
 			# Check if collision is valid and has a collider
 			if collision and collision.get_collider():
-				print("Collided with: ", collision.get_collider())
+				#print("Collided with: ", collision.get_collider())
 				if collision.get(name) != "Player":
 					# Adjust direction when bouncing off a non-player object
 					direction = direction.rotated(rng.randf_range(PI / 4, PI / 2))
@@ -195,8 +198,8 @@ func arise():
 	$AnimatedSprite2D.play("birth")
 
 func _on_AnimatedSprite_animation_finished():
-	print("BEGIN _on_AnimatedSprite_animation_finished()")
-	print("Animation Finished " + str($AnimatedSprite2D.animation))
+	#print("BEGIN _on_AnimatedSprite_animation_finished()")
+	#print("Animation Finished " + str($AnimatedSprite2D.animation))
 	if $AnimatedSprite2D.animation == "birth":
 		$AnimatedSprite2D.animation = "down_idle"
 		$Timer.start()
