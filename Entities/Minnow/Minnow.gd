@@ -41,6 +41,8 @@ signal death()
 
 
 func _ready():
+	print("Current Scene Tree:")
+	print_scene_tree(get_tree().get_current_scene())
 	rng.randomize()
 	rng1.randomize()
 	rng.randf_range(0,10)
@@ -55,16 +57,22 @@ func _ready():
 	timer.start()
 	arise()
 
+func print_scene_tree(node, indent = ""):  # Renamed function
+	print(indent + node.name)
+	for child in node.get_children():
+		print_scene_tree(child, indent + "  ")
+
 func _on_Timer_timeout():
 	# Check if the player exists, and if not, try to find it
 	if !player:
-		player = get_node_or_null("..SharkPlayer")
+		print("Searching for SharkPlayer at path: SceneSwitcher/TestLevel/SharkPlayer")
+		player = get_node_or_null("../SharkPlayer")
 		if !player:
 			print("Minnow: Player not found, continuing to search...")
-			return  # Just return instead of deleting the minnow
+			# Just return instead of deleting the minnow
 		else:
 			print("Player found")
-			return
+
 	
 	rng.randomize()
 	rng1.randomize()
@@ -105,9 +113,6 @@ func _on_Timer_timeout():
 		bounce_countdown -= 1
 		print("Bounce countdown: " + str(bounce_countdown))
 
-
-	
-			
 func _on_timer_Timeout():
 	pureSeconds +=1
 	seconds += 1
@@ -122,17 +127,13 @@ func _on_timer_Timeout():
 func _physics_process(delta):
 	if direction == Vector2.ZERO:
 		direction = get_random_direction()
-
 	# Calculate the movement vector based on direction and speed
 	velocity = direction.normalized() * speed
-
 	# Move and check for collisions using move_and_slide
 	move_and_slide()  # Call without arguments
-
 	# Check for collisions using get_slide_collision_count() and get_slide_collision()
 	var slide_count = get_slide_collision_count()
 	#print(slide_count)
-
 	if slide_count > 0:  # Only proceed if there are collisions
 		for i in range(slide_count):
 			var collision = get_slide_collision(i)
@@ -146,19 +147,11 @@ func _physics_process(delta):
 					bounce_countdown = rng.randi_range(2, 5)
 			else:
 				print("Invalid collision object at index: ", i)
-
 	if not other_animation_playing:
 		animates_monster(direction)
-
 	# Turn RayCast2D toward movement direction
 	if direction != Vector2.ZERO:
 		$RayCast2D.target_position = direction.normalized() * 16
-
-
-
-
-
-
 
 func get_random_direction() -> Vector2:
 	return Vector2(rng.randf_range(-1, 1), rng.randf_range(-1, 1)).normalized()
@@ -179,7 +172,7 @@ func animates_monster(direction):
 	#print("Line 146 animate_monster: " + $AnimatedSprite.animation)
 	#print("animates_monster func start")
 	if direction != Vector2.ZERO:
-		print("animates_monster first if")
+		#print("animates_monster first if")
 		last_direction = direction
 		
 		# Choose walk animation based on movement direction
@@ -188,7 +181,7 @@ func animates_monster(direction):
 		# Play the walk animation
 		$AnimatedSprite2D.play(animation)
 	else:
-		print("animates_monster else")
+		#print("animates_monster else")
 		# Choose idle animation based on last movement direction and play it
 		var animation = get_animation_direction(last_direction) + "_idle"
 		$AnimatedSprite2D.play(animation)
