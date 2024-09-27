@@ -20,3 +20,5 @@ res://Entities/Minnow/Minnow.tscn
 res://Level.gd
 res://Entities/Minnow/Minnow.gd
 res://SharkPlayer.gd
+res://Entities/Boat/Boat.tscn
+res://Entities/Boat/Boat.gd

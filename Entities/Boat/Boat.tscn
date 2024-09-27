@@ -1,174 +1,274 @@
-[gd_scene load_steps=12 format=2]
+[gd_scene load_steps=13 format=3 uid="uid://nihcel3cftdc"]
 
-[ext_resource path="res://Entities/Boat/Boat.gd" type="Script" id=1]
-[ext_resource path="res://assets/MinnowScream.mp3" type="AudioStream" id=2]
-[ext_resource path="res://Entities/Boat/BoatRightLarge2.png" type="Texture2D" id=3]
-[ext_resource path="res://Entities/Boat/BoatRightLarge.png" type="Texture2D" id=4]
-[ext_resource path="res://Entities/Boat/BoatLeftLarge2.png" type="Texture2D" id=5]
-[ext_resource path="res://Entities/Boat/BoatLeftLarge.png" type="Texture2D" id=6]
-[ext_resource path="res://Entities/Boat/BoatLargeDown.png" type="Texture2D" id=7]
-[ext_resource path="res://Entities/Boat/BoatLargeUp.png" type="Texture2D" id=8]
+[ext_resource type="Script" path="res://Entities/Boat/Boat.gd" id="1"]
+[ext_resource type="AudioStream" uid="uid://dp5by4tmid0dn" path="res://assets/MinnowScream.mp3" id="2"]
+[ext_resource type="Texture2D" uid="uid://v7u3jurt50nm" path="res://Entities/Boat/BoatRightLarge2.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://btmwptaccgsao" path="res://Entities/Boat/BoatRightLarge.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://wp1dj3n2v58w" path="res://Entities/Boat/BoatLeftLarge2.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://de5gfy5ch2vjh" path="res://Entities/Boat/BoatLeftLarge.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://cdr8o5cwk8jmb" path="res://Entities/Boat/BoatLargeDown.png" id="7"]
+[ext_resource type="Texture2D" uid="uid://beuhqwbkvccb6" path="res://Entities/Boat/BoatLargeUp.png" id="8"]
 
-[sub_resource type="RectangleShape2D" id=1]
-extents = Vector2( 35, 21 )
+[sub_resource type="RectangleShape2D" id="1"]
+size = Vector2(70, 42)
 
-[sub_resource type="SpriteFrames" id=3]
-animations = [ {
-"frames": [ ExtResource( 5 ), ExtResource( 6 ) ],
-"loop": true,
-"name": "birth",
+[sub_resource type="SpriteFrames" id="3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6")
+}],
+"loop": false,
+"name": &"birth",
 "speed": 5.0
 }, {
-"frames": [ ExtResource( 5 ), ExtResource( 6 ) ],
-"loop": true,
-"name": "death",
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6")
+}],
+"loop": false,
+"name": &"death",
 "speed": 5.0
 }, {
-"frames": [ ExtResource( 7 ), ExtResource( 7 ) ],
-"loop": true,
-"name": "down_attack",
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7")
+}],
+"loop": false,
+"name": &"down_attack",
 "speed": 5.0
 }, {
-"frames": [ ExtResource( 7 ), ExtResource( 7 ) ],
-"loop": true,
-"name": "down_idle",
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7")
+}],
+"loop": false,
+"name": &"down_idle",
 "speed": 3.0
 }, {
-"frames": [ ExtResource( 7 ), ExtResource( 7 ) ],
-"loop": true,
-"name": "down_walk",
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7")
+}],
+"loop": false,
+"name": &"down_walk",
 "speed": 7.0
 }, {
-"frames": [ ExtResource( 5 ), ExtResource( 5 ) ],
-"loop": true,
-"name": "hit",
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5")
+}],
+"loop": false,
+"name": &"hit",
 "speed": 5.0
 }, {
-"frames": [ ExtResource( 5 ), ExtResource( 6 ) ],
-"loop": true,
-"name": "hit_attack",
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6")
+}],
+"loop": false,
+"name": &"hit_attack",
 "speed": 5.0
 }, {
-"frames": [ ExtResource( 5 ), ExtResource( 6 ) ],
-"loop": true,
-"name": "left_attack",
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6")
+}],
+"loop": false,
+"name": &"left_attack",
 "speed": 5.0
 }, {
-"frames": [ ExtResource( 5 ), ExtResource( 6 ) ],
-"loop": true,
-"name": "left_idle",
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6")
+}],
+"loop": false,
+"name": &"left_idle",
 "speed": 3.0
 }, {
-"frames": [ ExtResource( 5 ), ExtResource( 6 ) ],
-"loop": true,
-"name": "left_walk",
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6")
+}],
+"loop": false,
+"name": &"left_walk",
 "speed": 7.0
 }, {
-"frames": [ ExtResource( 3 ), ExtResource( 4 ) ],
-"loop": true,
-"name": "right_attack",
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4")
+}],
+"loop": false,
+"name": &"right_attack",
 "speed": 5.0
 }, {
-"frames": [ ExtResource( 3 ), ExtResource( 4 ) ],
-"loop": true,
-"name": "right_idle",
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4")
+}],
+"loop": false,
+"name": &"right_idle",
 "speed": 3.0
 }, {
-"frames": [ ExtResource( 3 ), ExtResource( 4 ) ],
-"loop": true,
-"name": "right_walk",
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4")
+}],
+"loop": false,
+"name": &"right_walk",
 "speed": 7.0
 }, {
-"frames": [ ExtResource( 8 ), ExtResource( 8 ) ],
-"loop": true,
-"name": "up_attack",
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8")
+}],
+"loop": false,
+"name": &"up_attack",
 "speed": 5.0
 }, {
-"frames": [ ExtResource( 8 ), ExtResource( 8 ) ],
-"loop": true,
-"name": "up_idle",
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8")
+}],
+"loop": false,
+"name": &"up_idle",
 "speed": 3.0
 }, {
-"frames": [ ExtResource( 8 ), ExtResource( 8 ) ],
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8")
+}],
 "loop": true,
-"name": "up_walk",
+"name": &"up_walk",
 "speed": 7.0
-} ]
+}]
 
-[sub_resource type="Animation" id=2]
+[sub_resource type="Animation" id="2"]
 resource_name = "hit"
 length = 2.0
 step = 2.0
 tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
 tracks/0/path = NodePath("DeadMinnow")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
-tracks/0/imported = false
-tracks/0/enabled = true
 tracks/0/keys = {
-"clips": [ {
+"clips": [{
 "end_offset": 0.0,
 "start_offset": 0.0,
 "stream": null
-} ],
-"times": PackedFloat32Array( 0.01 )
+}],
+"times": PackedFloat32Array(0.01)
 }
+tracks/0/use_blend = true
 tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
 tracks/1/path = NodePath(".")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
-tracks/1/imported = false
-tracks/1/enabled = true
 tracks/1/keys = {
-"times": PackedFloat32Array( 2 ),
-"transitions": PackedFloat32Array( 1 ),
-"values": [ {
-"args": [  ],
-"method": "queue_free"
-} ]
+"times": PackedFloat32Array(2),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cbhk7"]
+_data = {
+"hit": SubResource("2")
 }
 
 [node name="Boat" type="CharacterBody2D"]
-script = ExtResource( 1 )
+script = ExtResource("1")
 
 [node name="Area2D" type="Area2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
-position = Vector2( 8, 24 )
-scale = Vector2( 2, 2 )
-shape = SubResource( 1 )
+position = Vector2(8, 24)
+scale = Vector2(2, 2)
+shape = SubResource("1")
 
 [node name="RayCast2D" type="RayCast2D" parent="."]
-modulate = Color( 0.631373, 0.313726, 0.313726, 1 )
-position = Vector2( 1, 23 )
-rotation = 1.5708
+modulate = Color(0.631373, 0.313726, 0.313726, 1)
 z_index = 100
-enabled = true
-target_position = Vector2( -0.884995, 15.3 )
+position = Vector2(1, 23)
+rotation = 1.5708
+target_position = Vector2(-0.884995, 15.3)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-frames = SubResource( 3 )
-animation = "hit_attack"
+sprite_frames = SubResource("3")
+animation = &"up_idle"
 
 [node name="Timer" type="Timer" parent="."]
 wait_time = 0.08
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-anims/hit = SubResource( 2 )
+libraries = {
+"": SubResource("AnimationLibrary_cbhk7")
+}
 
 [node name="DeadMinnow" type="AudioStreamPlayer2D" parent="."]
-position = Vector2( 0, 7 )
-stream = ExtResource( 2 )
-__meta__ = {
-"_edit_lock_": true
-}
+position = Vector2(0, 7)
+stream = ExtResource("2")
 
 [node name="Timer2" type="Timer" parent="."]
 wait_time = 0.059
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2( 7.8125, 25.8125 )
-shape = SubResource( 1 )
+position = Vector2(7.8125, 25.8125)
+shape = SubResource("1")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_Area2D_body_entered"]
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_AnimatedSprite_animation_finished"]

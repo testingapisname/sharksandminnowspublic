@@ -156,20 +156,26 @@ func _physics_process(delta):
 
 func moveBoatLeftandRight(delta):
 	var movement = direction * speed * delta
-	
-	var collision = move_and_collide(movement)
-	
-	if collision != null and collision.collider.name != "Player" and collisionLeft == 1:
-	#	direction = direction.rotated(rng.randf_range(PI/4, PI/2))
-		var vectorRight = Vector2(10, 0)
-		direction = Vector2.ZERO + vectorRight
-		bounce_countdown = rng.randi_range(2, 5)
-		collisionLeft = 0
-	elif collision != null and collision.collider.name != "Player" and collisionLeft == 0:
-		var vectorLeft = Vector2(-10, 0)
-		direction = Vector2.ZERO + vectorLeft
-		bounce_countdown = rng.randi_range(2, 5)
-		collisionLeft = 1
+	var slide_count = get_slide_collision_count()
+	move_and_slide()
+	if slide_count > 0:  # Only proceed if there are collisions
+		for i in range(slide_count):
+			var collision = get_slide_collision(i)
+			
+			# Check if collision is valid and has a collider
+			if collision and collision.get_collider():
+				#print("Collided with: ", collision.get_collider())
+				if collision.get(name) == "Player":
+					# Adjust direction when bouncing off a non-player object
+					var vectorRight = Vector2(10, 0)
+					direction = Vector2.ZERO + vectorRight
+					bounce_countdown = rng.randi_range(2, 5)
+					collisionLeft = 0
+			else:
+				print("Invalid collision object at index: ", i)
+	# Turn RayCast2D toward movement direction
+	if direction != Vector2.ZERO:
+		$RayCast2D.target_position = direction.normalized() * 16
 		
 	if not other_animation_playing:
 		animates_monster(direction)
