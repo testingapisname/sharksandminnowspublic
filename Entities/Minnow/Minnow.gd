@@ -55,7 +55,6 @@ func _ready():
 	timer.set_one_shot(false)
 	add_child(timer)
 	timer.start()
-	arise()
 
 func print_scene_tree(node, indent = ""):  # Renamed function
 	print(indent + node.name)

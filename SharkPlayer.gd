@@ -122,8 +122,7 @@ func _input(event):
 			var target = $RayCast2D.get_collider()
 			if target != null:
 				print("Shark Player 149: " + str(target))
-				if target.name.find("Minnow") >= 0:
-					target.hit(attack_damage)
+				target.hit(attack_damage)
 			attack_playing = true
 			var animation = get_animation_direction(last_direction) + "_attack"
 			$AnimatedSprite2D.play(animation)
