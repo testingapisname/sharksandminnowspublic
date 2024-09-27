@@ -2,7 +2,7 @@
 
 [ext_resource type="TileSet" uid="uid://cj0spt7tpnt3s" path="res://assets/MapTileset.tres" id="1"]
 [ext_resource type="PackedScene" uid="uid://ogwcsn0hdtw6" path="res://Entities/Shark/SharkPlayer.tscn" id="2"]
-[ext_resource type="PackedScene" path="res://Entities/Minnow/Minnow.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://bwh334sk8pteg" path="res://Entities/Minnow/Minnow.tscn" id="3"]
 
 [node name="ThirdLevel" type="Node2D"]
 

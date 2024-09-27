@@ -123,13 +123,16 @@ func _physics_process(delta):
 	var collision = move_and_collide(movement)
 	
 	if collision != null and collision.collider.name != "Player":
+		print("Minnow physics first if")
 		direction = direction.rotated(rng.randf_range(PI/4, PI/2))
 		bounce_countdown = rng.randi_range(2, 5)
 		
 	if not other_animation_playing:
+		print("Minnow physics second if")
 		animates_monster(direction)
 	# Turn RayCast2D toward movement direction
 	if direction != Vector2.ZERO:
+		print("Minnow physics third if")
 		$RayCast2D.target_position = direction.normalized() * 16
 
 func get_animation_direction(direction):
@@ -164,6 +167,7 @@ func arise():
 	$AnimatedSprite2D.play("birth")
 
 func _on_AnimatedSprite_animation_finished():
+	print("BEGIN _on_AnimatedSprite_animation_finished()")
 	print("Animation Finished " + str($AnimatedSprite2D.animation))
 	if $AnimatedSprite2D.animation == "birth":
 		$AnimatedSprite2D.animation = "down_idle"
@@ -196,7 +200,7 @@ func _on_AnimatedSprite_animation_finished():
 	#	if get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/MinnowCountLabel"):
 			#print("Get MainMenu Up Level Minnow Count Label")
 	#		get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/SharkPlayer/MinnowCountLabel").text = "Minnow Count: " + str(Level.level_parameters.minnow_count)
-		
+		print("Before delete self")
 		get_tree().queue_delete(self)
 	other_animation_playing = false
 
@@ -233,12 +237,18 @@ func _process(delta):
 			$AnimatedSprite2D.play(animation)
 			# Add cooldown time to current time
 			next_attack_time = now + attack_cooldown_time
+
 func hit(damage):
 	#$AnimationPlayer.play("DeadMinnow")
+	print("Health before damage: ")
+	print(health)
 	health -= damage
+	print("Health After Damage: ")
+	print(health)
 	if health > 0:
 		$AnimationPlayer.play("hit")
 	else:
+		$AnimationPlayer.play("hit")
 		$Timer.stop()
 		direction = Vector2.ZERO
 		print("Before process false")
@@ -248,10 +258,9 @@ func hit(damage):
 		$AnimatedSprite2D.play("death")
 		print("After death before signal")
 		print($AnimatedSprite2D.animation)
-		#emit_signal("death")
+		emit_signal("death")
 
 func _on_AnimatedSprite_frame_changed():
-	print("Line 235 on anmiated sprite frame change")
 	if $AnimatedSprite2D.animation.ends_with("_attack") and $AnimatedSprite2D.frame == 1:
 		print("No way")
 		var target = $RayCast2D.get_collider()

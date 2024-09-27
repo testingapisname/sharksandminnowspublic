@@ -105,6 +105,14 @@ func load_level_parameters(new_level_parameters: Dictionary):
 		Level.level_parameters.fastestTimes["Level Three"].sort()
 		for time in Level.level_parameters.fastestTimes["Level One"]:
 			fastestScoresItemList.add_item("Level One: " + str(minutes_and_seconds(int(time))))
+	if level_name == "TestLevel":
+		tilemaps = get_tilemaps()
+		tilemap = tilemaps[0]
+		tree_tilemap = tilemaps[1]
+		for i in range(Level.level_parameters.minnow_count):
+			y = 200
+			x += 50
+			instance_minnow(x, y, level_parameters)
 	else:
 		tilemaps = get_tilemaps()
 		tilemap = tilemaps[0]

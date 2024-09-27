@@ -126,7 +126,6 @@ margins = Vector2i(16, 128)
 
 [resource]
 physics_layer_0/collision_layer = 1
-physics_layer_0/collision_mask = 3
 sources/0 = SubResource("TileSetAtlasSource_g6q30")
 sources/1 = SubResource("TileSetAtlasSource_s2ed5")
 sources/2 = SubResource("TileSetAtlasSource_udmh3")
