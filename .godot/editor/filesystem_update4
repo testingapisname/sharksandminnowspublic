@@ -22,3 +22,5 @@ res://Entities/Minnow/Minnow.gd
 res://SharkPlayer.gd
 res://Entities/Boat/Boat.tscn
 res://Entities/Boat/Boat.gd
+res://SceneSwitcher.gd
+res://PauseScene.gd

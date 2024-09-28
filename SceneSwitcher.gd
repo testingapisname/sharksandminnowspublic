@@ -44,7 +44,7 @@ func handle_level_changed(current_level_name: String):
 				next_level_name = "Grass"
 				Level.level_parameters.score = 1
 		#	print(next_level_name
-		"TestLevel":
+		"OneLevel":
 		#	print(current_level_name)
 		#	print("level garbage")
 			Level.level_parameters.currentLevel += 1
@@ -69,7 +69,7 @@ func handle_level_changed(current_level_name: String):
 			#print(current_level_name)
 			print("No level name found garbage")
 			#Level.level_parameters.currentLevel += 1
-			next_level_name = "Test"
+			next_level_name = "One"
 			Level.level_parameters.currentLevel = 1
 			SharkStats.health = 2
 		#	print(next_level_name)

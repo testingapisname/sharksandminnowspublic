@@ -60,6 +60,7 @@ func _ready() -> void:
 		var item_tile_map = get_node("MyMap/ItemTileMap") as TileMapLayer
 		
 		print("Current Node: ", self.name)
+		level_name = self.name
 		print("Background TileMap: ", background_tile_map)  # Use the variable directly
 		print("Item Tile Map: ", item_tile_map)  # Use the variable directly
 		
@@ -116,16 +117,18 @@ func load_level_parameters(new_level_parameters: Dictionary):
 		for time in Level.level_parameters.fastestTimes["Level One"]:
 			fastestScoresItemList.add_item("Level One: " + str(minutes_and_seconds(int(time))))
 		return
-	if level_name == "TestLevel":
+	if level_name == "OneLevel":
+		print("In testlevel if levelname")
 		print(level_name)
 		tilemaps = get_tilemaps()
 		tilemap = tilemaps[0]
 		tree_tilemap = tilemaps[1]
 		for i in range(Level.level_parameters.minnow_count):
-			y = 200
-			x += 50
+			y = -200
+			x += -50
 			instance_minnow(x, y, level_parameters)
 	else:
+		print(level_name)
 		tilemaps = get_tilemaps()
 		tilemap = tilemaps[0]
 		tree_tilemap = tilemaps[1]
@@ -139,7 +142,7 @@ func get_level() -> String:
 	print("Level Script: get_level() function start")
 	print(Level.level_parameters.currentLevel)
 	if Level.level_parameters.currentLevel == 1:
-		return "TestLevel"
+		return "OneLevel"
 	if Level.level_parameters.currentLevel == 2:
 		return "TwoLevel"
 	if Level.level_parameters.currentLevel == 3:
@@ -162,7 +165,8 @@ func instance_minnow(x, y, level_parameters):
 	var minnow = minnow_scene.instantiate()
 	
 	if get_level() == "OneLevel":
-		spawn_area = Rect2(-2850, 1750, 155, 85)
+		print("get_level() returned OneLevel")
+		spawn_area = Rect2(0, 0, 155, 85)
 	elif get_level() == "TwoLevel":
 		spawn_area = Rect2(5000, 0, 700, 1000)
 	elif get_level() == "ThreeLevel":
@@ -206,7 +210,7 @@ func test_position(position: Vector2) -> bool:
 		return false
 
 	# Get the cell ID (type of tile) at the given coordinates in the main tilemap
-	var cell_type_id = tilemap.get_cell(cell_coord)
+	var cell_type_id = tilemap.get_cell_source_id(cell_coord)
 	print("Main TileMap Cell Type ID:", cell_type_id)
 	
 	# Check for invalid tile (-1 indicates no tile at that position)
@@ -215,30 +219,10 @@ func test_position(position: Vector2) -> bool:
 		return false
 
 	# Assuming grass and sand have specific tile IDs (adjust these IDs as per your tile setup)
-	var grass_id = 7  # Replace with actual grass tile ID
-	var sand_id = 5   # Replace with actual sand tile ID
+	var grass_id = 1  # Replace with actual grass tile ID
+	var sand_id = 3   # Replace with actual sand tile ID
 	var grass_or_sand = (cell_type_id == grass_id or cell_type_id == sand_id)
 	print("Grass or Sand:", grass_or_sand)
-
-
-	# --- Tree TileMap ---
-	var tree_cell_coord = tree_tilemap.local_to_map(position)
-	print("Tree Cell Coord:", tree_cell_coord)
-
-	# Check if coordinates are within the tree tilemap bounds
-	if not tree_tilemap.get_used_rect().has_point(tree_cell_coord):
-		print("Error: Cell coordinates are out of bounds for tree tilemap:", tree_cell_coord)
-		return false
-
-	# Get the cell ID for the tree tilemap
-	var tree_type_id = tree_tilemap.get_cell(tree_cell_coord)
-	print("Tree TileMap Cell Type ID:", tree_type_id)
-	
-	# Assuming tree tiles have a specific ID (adjust accordingly)
-	var tree_tile_id = 0  # Replace with actual tree tile ID
-	var no_trees = (tree_type_id == -1 or tree_type_id != tree_tile_id)
-	print("No Trees:", no_trees)
-
 
 	# --- Water TileMap (Same as Main TileMap but checking for water) ---
 	var water_cell_coord = tilemap.local_to_map(position)
@@ -250,7 +234,7 @@ func test_position(position: Vector2) -> bool:
 		return false
 
 	# Get the cell ID for the water tilemap
-	var water_type_id = tilemap.get_cell(water_cell_coord)
+	var water_type_id = tilemap.get_cell_source_id(cell_coord)
 	print("Water TileMap Cell Type ID:", water_type_id)
 	
 	# Assuming water tiles have a specific ID (adjust accordingly)
@@ -260,7 +244,7 @@ func test_position(position: Vector2) -> bool:
 
 
 	# Return true if the tile is grass or sand, and there are no trees or water
-	return grass_or_sand and no_trees and no_water
+	return grass_or_sand and no_water
 
 
 

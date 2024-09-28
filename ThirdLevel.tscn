@@ -1,6 +1,5 @@
-[gd_scene load_steps=4 format=3 uid="uid://cblqv1momjc2i"]
+[gd_scene load_steps=3 format=3 uid="uid://cblqv1momjc2i"]
 
-[ext_resource type="TileSet" uid="uid://cj0spt7tpnt3s" path="res://assets/MapTileset.tres" id="1"]
 [ext_resource type="PackedScene" uid="uid://ogwcsn0hdtw6" path="res://Entities/Shark/SharkPlayer.tscn" id="2"]
 [ext_resource type="PackedScene" uid="uid://bwh334sk8pteg" path="res://Entities/Minnow/Minnow.tscn" id="3"]
 
@@ -17,9 +16,3 @@ position = Vector2(-1929, -627)
 
 [node name="SharkPlayer" parent="." instance=ExtResource("2")]
 position = Vector2(-2055, -1384)
-
-[node name="TileMap" type="TileMap" parent="."]
-z_index = -1
-position = Vector2(-2055, -1384)
-tile_set = ExtResource("1")
-format = 2
