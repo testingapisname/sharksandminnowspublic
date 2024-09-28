@@ -36,10 +36,10 @@ func _ready():
 	match getSceneChild:
 		"Root":
 			var _current_scene = str(get_tree().get_current_scene().get_name())
-			player = get_tree().root.get_node("/root/MainMenu/Root/Player")
+			player = get_tree().root.get_node_or_null("/root/MainMenu/Root/Player")
 		"upScene":
 			var _current_scene = str(get_tree().get_current_scene().get_name())
-			player = get_tree().root.get_node("/root/MainMenu/upScene/Player")
+			player = get_tree().root.get_node_or_null("/root/MainMenu/upScene/Player")
 		_:
 			var _current_scene = str(get_tree().get_current_scene().get_name())
 		#	player = get_tree().root.get_node("/root/MainMenu/"+str(getSceneChild)+"/SharkPlayer")
@@ -60,16 +60,16 @@ func _ready():
 
 func _on_Timer_timeout():
 	#print("I exist")
-	player = get_parent().get_node("SharkPlayer")
-	var current_sceneChild = str(get_node("/root/Main/SceneSwitcher/MainMenuLevel"))
+	player = get_parent().get_node_or_null("SharkPlayer")
+	var current_sceneChild = str(get_node_or_null("/root/Main/SceneSwitcher/MainMenuLevel"))
 	#print("Current Scene Child in Minnow: " + str(current_sceneChild))
 	rng.randomize()
 	rng1.randomize()
 	#var randomVector = Vector2(rng.randf(),rng1.randf())
 	var randomVector = Vector2(-10, 0)
-	if !get_node("/root/Main/SceneSwitcher/MainMenuLevel"):
+	if !get_node_or_null("/root/Main/SceneSwitcher/MainMenuLevel"):
 		#print("!Current Scene Child in Minnow: " + str(current_sceneChild))
-		current_sceneChild = str(get_node("/root/Main/SceneSwitcher/MainMenuLevelUp"))
+		current_sceneChild = str(get_node_or_null("/root/Main/SceneSwitcher/MainMenuLevelUp"))
 	var current_scene = str(get_tree().get_current_scene().get_name())
 	var boat = $"."
 #	print("What about here")
@@ -109,7 +109,7 @@ func _on_Timer_timeout():
 	#	print(get_tree().root.get_path())
 		#player = get_tree().root.get_node("/root/Main/SceneSwitcher/MainMenuLevel/SharkPlayer")
 		if !player:
-			player = get_tree().root.get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/SharkPlayer")
+			player = get_tree().root.get_node_or_null("/root/Main/SceneSwitcher/MainMenuLevelUp/SharkPlayer")
 	#	player = get_parent().get_node("SharkPlayer")
 		var player_relative_position = player.position - position
 		if player_relative_position.length() <= 16:
@@ -233,9 +233,9 @@ func _on_AnimatedSprite_animation_finished():
 
 
 func _getLevelName():
-	if get_node("/root/Main/SceneSwitcher/MainMenuLevel/MinnowCountLabel"):
+	if get_node_or_null("/root/Main/SceneSwitcher/MainMenuLevel/MinnowCountLabel"):
 		return "Level 1 - "
-	if get_node("/root/Main/SceneSwitcher/MainMenuLevelUp/MinnowCountLabel"):
+	if get_node_or_null("/root/Main/SceneSwitcher/MainMenuLevelUp/MinnowCountLabel"):
 		return "Level 2 - "
 
 func _process(delta):
