@@ -28,8 +28,14 @@ func handle_level_changed(current_level_name: String):
 	match current_level_name:
 		"mainmenu":
 			next_level_name = "Desert"
-		"grass":
+		"GrassLevel":
+			#print(current_level_name)
+			print("GrassLevel")
+			#Level.level_parameters.currentLevel += 1
 			next_level_name = "One"
+			Level.level_parameters.currentLevel = 1
+			SharkStats.health = 2
+		#	print(next_level_name)
 		"desert":
 			next_level_name = "Grass"
 			SharkStats.health = 10
@@ -59,7 +65,7 @@ func handle_level_changed(current_level_name: String):
 			SharkStats.health = 10
 		#	print(next_level_name)
 		"ThreeLevel":
-		#	print(current_level_name)
+			print("Three Level: " + str(current_level_name))
 		#	print("level garbage")
 			Level.level_parameters.currentLevel += 1
 			next_level_name = "Fourth"

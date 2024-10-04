@@ -168,11 +168,11 @@ func instance_minnow(x, y, level_parameters):
 		print("get_level() returned OneLevel")
 		spawn_area = Rect2(0, 0, 155, 85)
 	elif get_level() == "TwoLevel":
-		spawn_area = Rect2(5000, 0, 700, 1000)
+		spawn_area = Rect2(0, 0, 155, 85)
 	elif get_level() == "ThreeLevel":
-		spawn_area = Rect2(0, 0, 700, 500)
+		spawn_area = Rect2(0, 0, 155, 85)
 	else:
-		spawn_area = Rect2(0, 0, 700, 1000)
+		spawn_area = Rect2(0, 0, 155, 85)
 
 	var valid_position = false
 	var attempt_count = 0

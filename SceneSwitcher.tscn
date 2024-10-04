@@ -65,6 +65,7 @@ mouse_filter = 2
 color = Color(0, 0, 0, 0)
 
 [node name="GrassLevel" parent="." instance=ExtResource("1")]
+level_name = "GrassLevel"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
