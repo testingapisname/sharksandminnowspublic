@@ -1,39 +1,41 @@
 ea4bc82a6ad023ab7ee23ee620429895
-::res://::1728006227
+::res://::1729045084
+SimpleWater.gdshader.txt::TextFile::-1::1729045821::0::1::::<><>::
 default_bus_layout.tres::AudioBusLayout::-1::1727265705::0::1::::<><>::
-default_env.tres::Environment::8287261788399252120::1727728391::0::1::::<><>::
+default_env.tres::Environment::8287261788399252120::1728006956::0::1::::<><>::
 DesertLevel.tscn::PackedScene::6398458171572222379::1727464620::0::1::::<><>::res://assets/raleway48.tres<>res://assets/raleway32.tres<>res://Level.gd<>uid://b5gt2sswxsdqf::::res://assets/Video-Game-Power-Level-Up-B1-www.fesliyanstudios.com (1).wav<>uid://dqxiwtii7myfb::::res://assets/Door-Bell-Ding-A1-www.fesliyanstudios.com.wav
-FourthLevel.tscn::PackedScene::2803159661899770681::1727728390::0::1::::<><>::uid://ckb7ktu072s8t::::res://assets/NewSet.tres<>uid://db4aqbct6acgh::::res://assets/ItemNewSet.tres<>uid://b5gt2sswxsdqf::::res://assets/Video-Game-Power-Level-Up-B1-www.fesliyanstudios.com (1).wav<>uid://2wv6pfa4i7o5::::res://assets/Beachside_-_Festival.mp3<>uid://ogwcsn0hdtw6::::res://Entities/Shark/SharkPlayer.tscn<>uid://nihcel3cftdc::::res://Entities/Boat/Boat.tscn
+FourthLevel.tscn::PackedScene::2803159661899770681::1728006956::0::1::::<><>::uid://ckb7ktu072s8t::::res://assets/NewSet.tres<>res://Level.gd<>uid://db4aqbct6acgh::::res://assets/ItemNewSet.tres<>uid://b5gt2sswxsdqf::::res://assets/Video-Game-Power-Level-Up-B1-www.fesliyanstudios.com (1).wav<>uid://2wv6pfa4i7o5::::res://assets/Beachside_-_Festival.mp3<>uid://ogwcsn0hdtw6::::res://Entities/Shark/SharkPlayer.tscn
 GrassLevel.tscn::PackedScene::1740694590484685269::1727464620::0::1::::<><>::res://assets/raleway48.tres<>res://assets/raleway32.tres<>res://Level.gd<>uid://b5gt2sswxsdqf::::res://assets/Video-Game-Power-Level-Up-B1-www.fesliyanstudios.com (1).wav<>uid://dqxiwtii7myfb::::res://assets/Door-Bell-Ding-A1-www.fesliyanstudios.com.wav<>uid://cx0iavo8ng274::::res://ScreenFader.tscn<>uid://dptv83juc7w8c::::res://assets/StartMenuImage.PNG<>res://assets/raleway24.tres
 HealthUi.gd::GDScript::-1::1727274451::0::1::::<>Control<>::
 HealthUi.tscn::PackedScene::-1::1727265705::0::1::::<><>::
 HighScoreScreenLevel.tscn::PackedScene::-1::1727265705::0::1::::<><>::res://Level.gd<>res://assets/Video-Game-Power-Level-Up-B1-www.fesliyanstudios.com (1).wav<>res://assets/StartMenuImage.PNG<>res://assets/raleway24.tres
 LatestTileset.tres::TileSet::8786427661402162605::1727285192::0::1::::<><>::uid://blim227du3du3::::res://assets/Tilemaps/Shark-tiles_by_AxulArt.png
-Level.gd::GDScript::-1::1727491398::0::1::::<>Node2D<>::
-Main.tscn::PackedScene::2333413254356195964::1727728389::0::1::::<><>::uid://v55vd2kb4n1::::res://SceneSwitcher.tscn
-MainMenuLevel.tscn::PackedScene::6324621244744898635::1727728391::0::1::::<><>::res://Level.gd<>uid://b5gt2sswxsdqf::::res://assets/Video-Game-Power-Level-Up-B1-www.fesliyanstudios.com (1).wav<>uid://dqxiwtii7myfb::::res://assets/Door-Bell-Ding-A1-www.fesliyanstudios.com.wav<>uid://ogwcsn0hdtw6::::res://Entities/Shark/SharkPlayer.tscn<>uid://2wv6pfa4i7o5::::res://assets/Beachside_-_Festival.mp3<>res://assets/raleway24.tres<>uid://nihcel3cftdc::::res://Entities/Boat/Boat.tscn
+Level.gd::GDScript::-1::1728006234::0::1::::<>Node2D<>::
+Main.tscn::PackedScene::2333413254356195964::1728006955::0::1::::<><>::uid://v55vd2kb4n1::::res://SceneSwitcher.tscn
+MainMenuLevel.tscn::PackedScene::6324621244744898635::1728006956::0::1::::<><>::res://Level.gd<>uid://b5gt2sswxsdqf::::res://assets/Video-Game-Power-Level-Up-B1-www.fesliyanstudios.com (1).wav<>uid://dqxiwtii7myfb::::res://assets/Door-Bell-Ding-A1-www.fesliyanstudios.com.wav<>uid://ogwcsn0hdtw6::::res://Entities/Shark/SharkPlayer.tscn<>uid://2wv6pfa4i7o5::::res://assets/Beachside_-_Festival.mp3<>res://assets/raleway24.tres<>uid://nihcel3cftdc::::res://Entities/Boat/Boat.tscn
 MainMenuLevelUpLevel.tscn::PackedScene::-1::1727265705::0::1::::<><>::res://assets/Video-Game-Power-Level-Up-B1-www.fesliyanstudios.com (1).wav<>res://assets/Door-Bell-Ding-A1-www.fesliyanstudios.com.wav<>res://Entities/Shark/SharkPlayer.tscn<>res://Level.gd<>res://assets/new_tileset.tres<>res://assets/Beachside_-_Festival.mp3<>res://Entities/Boat/Boat.tscn
-OneLevel.tscn::PackedScene::3886293143653318117::1727728389::0::1::::<><>::uid://ogwcsn0hdtw6::::res://Entities/Shark/SharkPlayer.tscn<>res://Level.gd<>uid://db4aqbct6acgh::::res://assets/ItemNewSet.tres<>uid://ckb7ktu072s8t::::res://assets/NewSet.tres<>uid://2wv6pfa4i7o5::::res://assets/Beachside_-_Festival.mp3<>uid://b5gt2sswxsdqf::::res://assets/Video-Game-Power-Level-Up-B1-www.fesliyanstudios.com (1).wav
+OneLevel.tscn::PackedScene::3886293143653318117::1728006955::0::1::::<><>::uid://ogwcsn0hdtw6::::res://Entities/Shark/SharkPlayer.tscn<>res://Level.gd<>uid://db4aqbct6acgh::::res://assets/ItemNewSet.tres<>uid://ckb7ktu072s8t::::res://assets/NewSet.tres<>uid://2wv6pfa4i7o5::::res://assets/Beachside_-_Festival.mp3<>uid://b5gt2sswxsdqf::::res://assets/Video-Game-Power-Level-Up-B1-www.fesliyanstudios.com (1).wav
 PauseScene.gd::GDScript::-1::1727490462::0::1::::<>ColorRect<>::
-PauseScene.tscn::PackedScene::8867588942352873563::1727728390::0::1::::<><>::res://PauseScene.gd
+PauseScene.tscn::PackedScene::8867588942352873563::1728006955::0::1::::<><>::res://PauseScene.gd
 SceneSwitcher.gd::GDScript::-1::1727491193::0::1::::<>Node<>::
-SceneSwitcher.tscn::PackedScene::45228125300355472::1727728390::0::1::::<><>::uid://y2g8rlq48neb::::res://GrassLevel.tscn<>res://SceneSwitcher.gd<>uid://cx0iavo8ng274::::res://ScreenFader.tscn
-ScreenFader.gd::GDScript::-1::1727451986::0::1::::<>TextureRect<>::
-ScreenFader.tscn::PackedScene::6439281076989197417::1727728389::0::1::::<><>::res://ScreenFader.gd
+SceneSwitcher.tscn::PackedScene::45228125300355472::1728006955::0::1::::<><>::uid://y2g8rlq48neb::::res://GrassLevel.tscn<>res://SceneSwitcher.gd<>uid://cx0iavo8ng274::::res://ScreenFader.tscn
+ScreenFader.gd::GDScript::-1::1728006234::0::1::::<>TextureRect<>::
+ScreenFader.tscn::PackedScene::6439281076989197417::1728006955::0::1::::<><>::res://ScreenFader.gd
 SharkPlayer.gd::GDScript::-1::1727463434::0::1::::<>CharacterBody2D<>::
 spawnArea.gd::GDScript::-1::1727265705::0::1::::<>Area2D<>::
-TestLevel.tscn::PackedScene::7115641585297093119::1727728390::0::1::::<><>::res://Level.gd<>uid://ogwcsn0hdtw6::::res://Entities/Shark/SharkPlayer.tscn<>uid://bwh334sk8pteg::::res://Entities/Minnow/Minnow.tscn<>uid://2wv6pfa4i7o5::::res://assets/Beachside_-_Festival.mp3<>uid://b5gt2sswxsdqf::::res://assets/Video-Game-Power-Level-Up-B1-www.fesliyanstudios.com (1).wav<>uid://db4aqbct6acgh::::res://assets/ItemNewSet.tres<>uid://ckb7ktu072s8t::::res://assets/NewSet.tres<>uid://nihcel3cftdc::::res://Entities/Boat/Boat.tscn
+TestLevel.tscn::PackedScene::7115641585297093119::1728006955::0::1::::<><>::res://Level.gd<>uid://ogwcsn0hdtw6::::res://Entities/Shark/SharkPlayer.tscn<>uid://bwh334sk8pteg::::res://Entities/Minnow/Minnow.tscn<>uid://2wv6pfa4i7o5::::res://assets/Beachside_-_Festival.mp3<>uid://b5gt2sswxsdqf::::res://assets/Video-Game-Power-Level-Up-B1-www.fesliyanstudios.com (1).wav<>uid://db4aqbct6acgh::::res://assets/ItemNewSet.tres<>uid://ckb7ktu072s8t::::res://assets/NewSet.tres<>uid://nihcel3cftdc::::res://Entities/Boat/Boat.tscn
 ThirdLevel.tscn::PackedScene::4866748724672403950::1727487720::0::1::::<><>::uid://ogwcsn0hdtw6::::res://Entities/Shark/SharkPlayer.tscn<>uid://bwh334sk8pteg::::res://Entities/Minnow/Minnow.tscn
-ThreeLevel.tscn::PackedScene::4965483354490717254::1727728390::0::1::::<><>::uid://b5gt2sswxsdqf::::res://assets/Video-Game-Power-Level-Up-B1-www.fesliyanstudios.com (1).wav<>res://Level.gd<>uid://ogwcsn0hdtw6::::res://Entities/Shark/SharkPlayer.tscn<>uid://db4aqbct6acgh::::res://assets/ItemNewSet.tres<>uid://ckb7ktu072s8t::::res://assets/NewSet.tres<>uid://2wv6pfa4i7o5::::res://assets/Beachside_-_Festival.mp3
-TwoLevel.tscn::PackedScene::2475853934568035396::1727728390::0::1::::<><>::uid://b5gt2sswxsdqf::::res://assets/Video-Game-Power-Level-Up-B1-www.fesliyanstudios.com (1).wav<>res://Level.gd<>uid://ogwcsn0hdtw6::::res://Entities/Shark/SharkPlayer.tscn<>uid://db4aqbct6acgh::::res://assets/ItemNewSet.tres<>uid://ckb7ktu072s8t::::res://assets/NewSet.tres<>uid://2wv6pfa4i7o5::::res://assets/Beachside_-_Festival.mp3
-::res://assets/::1727492775
+ThreeLevel.tscn::PackedScene::4965483354490717254::1728006956::0::1::::<><>::uid://b5gt2sswxsdqf::::res://assets/Video-Game-Power-Level-Up-B1-www.fesliyanstudios.com (1).wav<>res://Level.gd<>uid://ogwcsn0hdtw6::::res://Entities/Shark/SharkPlayer.tscn<>uid://db4aqbct6acgh::::res://assets/ItemNewSet.tres<>uid://ckb7ktu072s8t::::res://assets/NewSet.tres<>uid://2wv6pfa4i7o5::::res://assets/Beachside_-_Festival.mp3
+TwoLevel.tscn::PackedScene::2475853934568035396::1728006955::0::1::::<><>::uid://b5gt2sswxsdqf::::res://assets/Video-Game-Power-Level-Up-B1-www.fesliyanstudios.com (1).wav<>res://Level.gd<>uid://ogwcsn0hdtw6::::res://Entities/Shark/SharkPlayer.tscn<>uid://db4aqbct6acgh::::res://assets/ItemNewSet.tres<>uid://ckb7ktu072s8t::::res://assets/NewSet.tres<>uid://2wv6pfa4i7o5::::res://assets/Beachside_-_Festival.mp3
+::res://assets/::1729045574
 Beachside_-_Festival.mp3::AudioStreamMP3::1941846300888716874::1727265650::1727265745::1::::<><>::
 Door-Bell-Ding-A1-www.fesliyanstudios.com.wav::AudioStreamWAV::8330290271748069355::1727265650::1727265745::1::::<><>::
-ItemNewSet.tres::TileSet::7289346478805208363::1727451986::0::1::::<><>::uid://blim227du3du3::::res://assets/Tilemaps/Shark-tiles_by_AxulArt.png
+Godot_icon.svg::CompressedTexture2D::8733899507556705102::1729045572::1729045574::1::::<><>::
+ItemNewSet.tres::TileSet::7289346478805208363::1728006234::0::1::::<><>::uid://blim227du3du3::::res://assets/Tilemaps/Shark-tiles_by_AxulArt.png
 MapTileset.tres::TileSet::5457271145019603790::1727451986::0::1::::<><>::uid://dq65xd4leich::::res://assets/map_tiles.png
 map_tiles.png::CompressedTexture2D::245533589575920923::1727265650::1727265745::1::::<><>::
 MinnowScream.mp3::AudioStreamMP3::8274131167402566959::1727265650::1727265745::1::::<><>::
-NewSet.tres::TileSet::5478756013247634101::1727491466::0::1::::<><>::uid://blim227du3du3::::res://assets/Tilemaps/Shark-tiles_by_AxulArt.png
+NewSet.tres::TileSet::5478756013247634101::1728006234::0::1::::<><>::uid://blim227du3du3::::res://assets/Tilemaps/Shark-tiles_by_AxulArt.png
 new_tileset.tres::TileSet::4549339262559865973::1727492775::0::1::::<><>::uid://dq65xd4leich::::res://assets/map_tiles.png
 raleway24.tres::FontFile::-1::1727265706::0::1::::<><>::res://assets/Raleway-Regular.ttf
 raleway32.tres::FontFile::-1::1727265706::0::1::::<><>::res://assets/Raleway-Regular.ttf
@@ -47,9 +49,9 @@ Video-Game-Power-Level-Up-B1-www.fesliyanstudios.com (1).wav::AudioStreamWAV::45
 ::res://assets/Tilemaps/::1727265745
 Shark-tiles_by_AxulArt.png::CompressedTexture2D::3175791273820898128::1727265650::1727265745::1::::<><>::
 ::res://Entities/::1727265650
-::res://Entities/Boat/::1727728390
+::res://Entities/Boat/::1728006956
 Boat.gd::GDScript::-1::1727486814::0::1::::<>CharacterBody2D<>::
-Boat.tscn::PackedScene::929398808225406524::1727728390::0::1::::<><>::res://Entities/Boat/Boat.gd<>uid://dp5by4tmid0dn::::res://assets/MinnowScream.mp3<>uid://v7u3jurt50nm::::res://Entities/Boat/BoatRightLarge2.png<>uid://btmwptaccgsao::::res://Entities/Boat/BoatRightLarge.png<>uid://wp1dj3n2v58w::::res://Entities/Boat/BoatLeftLarge2.png<>uid://de5gfy5ch2vjh::::res://Entities/Boat/BoatLeftLarge.png<>uid://cdr8o5cwk8jmb::::res://Entities/Boat/BoatLargeDown.png<>uid://beuhqwbkvccb6::::res://Entities/Boat/BoatLargeUp.png
+Boat.tscn::PackedScene::929398808225406524::1728006956::0::1::::<><>::res://Entities/Boat/Boat.gd<>uid://dp5by4tmid0dn::::res://assets/MinnowScream.mp3<>uid://v7u3jurt50nm::::res://Entities/Boat/BoatRightLarge2.png<>uid://btmwptaccgsao::::res://Entities/Boat/BoatRightLarge.png<>uid://wp1dj3n2v58w::::res://Entities/Boat/BoatLeftLarge2.png<>uid://de5gfy5ch2vjh::::res://Entities/Boat/BoatLeftLarge.png<>uid://cdr8o5cwk8jmb::::res://Entities/Boat/BoatLargeDown.png<>uid://beuhqwbkvccb6::::res://Entities/Boat/BoatLargeUp.png
 BoatLargeDown.png::CompressedTexture2D::5020532561799640997::1727265650::1727265745::1::::<><>::
 BoatLargeUp.png::CompressedTexture2D::2708918362519275561::1727265650::1727265745::1::::<><>::
 BoatLeftLarge2.png::CompressedTexture2D::1576704742133529576::1727265650::1727265745::1::::<><>::
@@ -58,9 +60,9 @@ BoatRightLarge2.png::CompressedTexture2D::1541290651018499946::1727265650::17272
 BoatRightLarge.png::CompressedTexture2D::3746144804651322214::1727265650::1727265745::1::::<><>::
 Boat_Left.png::CompressedTexture2D::2435714603255472536::1727265650::1727265745::1::::<><>::
 Boat_Right.png::CompressedTexture2D::4833007435393343980::1727265650::1727265745::1::::<><>::
-::res://Entities/Minnow/::1727728390
-Minnow.gd::GDScript::-1::1727463108::0::1::::<>CharacterBody2D<>::
-Minnow.tscn::PackedScene::3946777517517728674::1727728390::0::1::::<><>::uid://b1onamxqmsfwl::::res://Entities/Minnow/minnow_left_idle_01.png<>uid://d3asmlprbau2k::::res://Entities/Minnow/minnow_left_idle_02.png<>res://Entities/Minnow/Minnow.gd<>uid://dkqxb77257hjf::::res://Entities/Minnow/minnow_right_idle_01.png<>uid://bepktpw0qceds::::res://Entities/Minnow/minnow_right_idle_02.png<>uid://7n46y8qmb834::::res://Entities/Minnow/minnow_up_idle_01.png<>uid://d0gam0ulay85m::::res://Entities/Minnow/minnow_up_idle_02.png<>uid://bpeql3k0qonsw::::res://Entities/Minnow/minnow_down_idle_01.png<>uid://ks0n4twkrv14::::res://Entities/Minnow/minnow_down_idle_02.png<>uid://dp5by4tmid0dn::::res://assets/MinnowScream.mp3
+::res://Entities/Minnow/::1728006956
+Minnow.gd::GDScript::-1::1728006234::0::1::::<>CharacterBody2D<>::
+Minnow.tscn::PackedScene::3946777517517728674::1728006956::0::1::::<><>::uid://b1onamxqmsfwl::::res://Entities/Minnow/minnow_left_idle_01.png<>uid://d3asmlprbau2k::::res://Entities/Minnow/minnow_left_idle_02.png<>res://Entities/Minnow/Minnow.gd<>uid://dkqxb77257hjf::::res://Entities/Minnow/minnow_right_idle_01.png<>uid://bepktpw0qceds::::res://Entities/Minnow/minnow_right_idle_02.png<>uid://7n46y8qmb834::::res://Entities/Minnow/minnow_up_idle_01.png<>uid://d0gam0ulay85m::::res://Entities/Minnow/minnow_up_idle_02.png<>uid://bpeql3k0qonsw::::res://Entities/Minnow/minnow_down_idle_01.png<>uid://ks0n4twkrv14::::res://Entities/Minnow/minnow_down_idle_02.png<>uid://dp5by4tmid0dn::::res://assets/MinnowScream.mp3
 MinnowScream.mp3::AudioStreamMP3::2157419852531071958::1727265650::1727265745::1::::<><>::
 minnow_down_idle_01.png::CompressedTexture2D::3448503452156724286::1727265650::1727265745::1::::<><>::
 minnow_down_idle_02.png::CompressedTexture2D::740589929635399181::1727265650::1727265745::1::::<><>::
@@ -70,10 +72,10 @@ minnow_right_idle_01.png::CompressedTexture2D::7895580539601175571::1727265650::
 minnow_right_idle_02.png::CompressedTexture2D::2698783647561284536::1727265650::1727265745::1::::<><>::
 minnow_up_idle_01.png::CompressedTexture2D::2274697371903123041::1727265650::1727265745::1::::<><>::
 minnow_up_idle_02.png::CompressedTexture2D::8926392182561944236::1727265650::1727265745::1::::<><>::
-::res://Entities/Shark/::1727728390
+::res://Entities/Shark/::1728006955
 ChainSkin_shark_right_idle_01.png::CompressedTexture2D::6241943003813756682::1727265650::1727265745::1::::<><>::
 ChainSkin_shark_right_idle_02.png::CompressedTexture2D::6368190761165951677::1727265650::1727265745::1::::<><>::
-SharkPlayer.tscn::PackedScene::996370389533624639::1727728390::0::1::::<><>::res://SharkPlayer.gd<>uid://kil515si0el0::::res://Entities/Shark/shark_left_attack_02.png<>uid://cws1wgrf7arrk::::res://Entities/Shark/shark_left_idle_02.png<>uid://cmjwjf0tkg1dd::::res://Entities/Shark/shark_down_idle_01.png<>uid://cgwl4f2er5bo7::::res://Entities/Shark/shark_right_attack_02.png<>uid://dnwqqps8hrnpm::::res://Entities/Shark/shark_left_idle_01.png<>uid://rm8dyob75i5b::::res://Entities/Shark/shark_left_attack_01.png<>uid://cisaaj1p1jnfo::::res://Entities/Shark/shark_up_idle_01.png<>uid://b820ej3ixgoqq::::res://Entities/Shark/shark_right_idle_01.png<>uid://dr2lslusyo13s::::res://Entities/Shark/shark_down_idle_02.png<>uid://dl2ytg1mf6b5t::::res://Entities/Shark/shark_up_attack_02.png<>uid://bnbuangsux7st::::res://Entities/Shark/shark_right_idle_02.png<>uid://trf4umbv65q0::::res://Entities/Shark/shark_right_attack_01.png<>uid://b82qa1whwcyub::::res://Entities/Shark/shark_down_attack_01.png<>uid://fn3n3bs4mn6u::::res://Entities/Shark/shark_up_attack_01.png<>uid://b2136jkpo84vv::::res://Entities/Shark/shark_up_idle_02.png<>uid://60ifskgh8mii::::res://Entities/Shark/shark_down_attack_02.png<>uid://c3cli0x5k2ldf::::res://assets/SharkBite2.mp3<>uid://dylr5n27ds7vr::::res://PauseScene.tscn<>uid://c60snhsowl6xj::::res://assets/SwimSoundShort.mp3<>uid://cu6v5ibtxfaj7::::res://Entities/Shark/ChainSkin_shark_right_idle_01.png<>uid://cwy2f3f74wewb::::res://Entities/Shark/ChainSkin_shark_right_idle_02.png<>res://HealthUi.tscn<>res://HealthUi.gd<>res://Entities/Shark/SharkStats.gd
+SharkPlayer.tscn::PackedScene::996370389533624639::1728006955::0::1::::<><>::res://SharkPlayer.gd<>uid://kil515si0el0::::res://Entities/Shark/shark_left_attack_02.png<>uid://cws1wgrf7arrk::::res://Entities/Shark/shark_left_idle_02.png<>uid://cmjwjf0tkg1dd::::res://Entities/Shark/shark_down_idle_01.png<>uid://cgwl4f2er5bo7::::res://Entities/Shark/shark_right_attack_02.png<>uid://dnwqqps8hrnpm::::res://Entities/Shark/shark_left_idle_01.png<>uid://rm8dyob75i5b::::res://Entities/Shark/shark_left_attack_01.png<>uid://cisaaj1p1jnfo::::res://Entities/Shark/shark_up_idle_01.png<>uid://b820ej3ixgoqq::::res://Entities/Shark/shark_right_idle_01.png<>uid://dr2lslusyo13s::::res://Entities/Shark/shark_down_idle_02.png<>uid://dl2ytg1mf6b5t::::res://Entities/Shark/shark_up_attack_02.png<>uid://bnbuangsux7st::::res://Entities/Shark/shark_right_idle_02.png<>uid://trf4umbv65q0::::res://Entities/Shark/shark_right_attack_01.png<>uid://b82qa1whwcyub::::res://Entities/Shark/shark_down_attack_01.png<>uid://fn3n3bs4mn6u::::res://Entities/Shark/shark_up_attack_01.png<>uid://b2136jkpo84vv::::res://Entities/Shark/shark_up_idle_02.png<>uid://60ifskgh8mii::::res://Entities/Shark/shark_down_attack_02.png<>uid://c3cli0x5k2ldf::::res://assets/SharkBite2.mp3<>uid://dylr5n27ds7vr::::res://PauseScene.tscn<>uid://c60snhsowl6xj::::res://assets/SwimSoundShort.mp3<>uid://cu6v5ibtxfaj7::::res://Entities/Shark/ChainSkin_shark_right_idle_01.png<>uid://cwy2f3f74wewb::::res://Entities/Shark/ChainSkin_shark_right_idle_02.png<>res://HealthUi.tscn<>res://HealthUi.gd<>res://Entities/Shark/SharkStats.gd
 SharkStats.gd::GDScript::-1::1727274451::0::1::::<>Node<>::
 shark_down_attack_01.png::CompressedTexture2D::4759363594932402393::1727265650::1727265745::1::::<><>::
 shark_down_attack_02.png::CompressedTexture2D::2227959222693779328::1727265650::1727265745::1::::<><>::
