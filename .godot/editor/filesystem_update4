@@ -6,3 +6,15 @@ res://ScreenFader.gd
 res://assets/ItemNewSet.tres
 res://assets/NewSet.tres
 res://SimpleWater.gdshader
+res://Main.tscn
+res://ScreenFader.tscn
+res://SceneSwitcher.tscn
+res://PauseScene.tscn
+res://TwoLevel.tscn
+res://Entities/Shark/SharkPlayer.tscn
+res://TestLevel.tscn
+res://Entities/Minnow/Minnow.tscn
+res://Entities/Boat/Boat.tscn
+res://ThreeLevel.tscn
+res://FourthLevel.tscn
+res://MainMenuLevel.tscn
