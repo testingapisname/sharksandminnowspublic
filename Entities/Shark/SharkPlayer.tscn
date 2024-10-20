@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=3 uid="uid://ogwcsn0hdtw6"]
+[gd_scene load_steps=31 format=3 uid="uid://ogwcsn0hdtw6"]
 
 [ext_resource type="Script" path="res://SharkPlayer.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://kil515si0el0" path="res://Entities/Shark/shark_left_attack_02.png" id="2"]
@@ -25,6 +25,7 @@
 [ext_resource type="PackedScene" path="res://HealthUi.tscn" id="23"]
 [ext_resource type="Script" path="res://HealthUi.gd" id="24"]
 [ext_resource type="Script" path="res://Entities/Shark/SharkStats.gd" id="25"]
+[ext_resource type="PackedScene" uid="uid://ycxk73kamgrm" path="res://cpu_particles_2d.tscn" id="26_gtakw"]
 
 [sub_resource type="Animation" id="3"]
 resource_name = "Hit"
@@ -256,5 +257,7 @@ animation = &"up_walk"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 scale = Vector2(2, 2)
 shape = SubResource("1")
+
+[node name="CPUParticles2D" parent="." instance=ExtResource("26_gtakw")]
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_AnimatedSprite_animation_finished"]

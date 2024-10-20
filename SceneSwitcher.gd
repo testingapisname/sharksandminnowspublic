@@ -25,6 +25,7 @@ func handle_level_changed(current_level_name: String):
 	print("Line 25" + current_level_name)
 	print("Line 26 " + str(Level.level_parameters.currentLevel))
 	#Level.level_parameters.currentLevel += 1
+
 	match current_level_name:
 		"mainmenu":
 			next_level_name = "Desert"
@@ -49,7 +50,9 @@ func handle_level_changed(current_level_name: String):
 			if Level.level_parameters.score == 0:
 				next_level_name = "Grass"
 				Level.level_parameters.score = 1
-		#	print(next_level_name
+		"levelSelect":
+			next_level_name = "levelSelect"
+			SharkStats.health = 10
 		"OneLevel":
 		#	print(current_level_name)
 		#	print("level garbage")
@@ -79,6 +82,7 @@ func handle_level_changed(current_level_name: String):
 			Level.level_parameters.currentLevel = 1
 			SharkStats.health = 2
 		#	print(next_level_name)
+
 
 
 	screen_fader.fade_out()

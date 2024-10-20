@@ -96,6 +96,14 @@ offset_bottom = 106.0
 theme_override_fonts/font = ExtResource("8")
 text = "Fastest Times"
 
+[node name="LevelSelectScreen" type="Button" parent="."]
+offset_left = 269.0
+offset_top = 128.0
+offset_right = 818.0
+offset_bottom = 174.0
+text = "Select Level"
+
 [connection signal="pressed" from="ChangeSceneButton" to="." method="_on_ChangeSceneButton_pressed"]
 [connection signal="pressed" from="ClickButton" to="." method="_on_ClickButton_pressed"]
 [connection signal="pressed" from="HighScoreButton" to="." method="_on_HighScoreButton_pressed"]
+[connection signal="pressed" from="LevelSelectScreen" to="." method="_on_level_select_screen_pressed"]

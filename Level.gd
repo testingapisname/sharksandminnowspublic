@@ -50,10 +50,11 @@ var level_parameters := {
 func _ready() -> void:
 	print("Level Script: _ready() function start")
 	var parent_node = get_parent()
-	print("Get Parent Name: " + parent_node.name)
+	#print("Get Parent Name: " + parent_node.name)
 	print_tree_pretty()
 
 	# Check the name of the parent node or some condition to determine if the level is the one you want
+	print("The current level is : " + str(Level.level_parameters.currentLevel))
 	if Level.level_parameters.currentLevel > 0:
 		# Access TileMaps if the condition is met
 		var background_tile_map = get_node("MyMap/BackgroundTileMap") as TileMapLayer
@@ -99,7 +100,7 @@ func load_level_parameters(new_level_parameters: Dictionary):
 	print("Level Script: load_level_parameters() function start")
 	level_parameters = new_level_parameters
 	Level.level_parameters.minnow_count = 2
-	print("Does this happen?")
+	print("Does this happen?" + level_name)
 
 	if level_name == "MainMenuLevel":
 		y = -470
@@ -127,6 +128,8 @@ func load_level_parameters(new_level_parameters: Dictionary):
 			y = -200
 			x += -50
 			instance_minnow(x, y, level_parameters)
+	if level_name == "level":
+		print("Level Select")
 	else:
 		print(level_name)
 		tilemaps = get_tilemaps()
@@ -333,3 +336,18 @@ func minutes_and_seconds(seconds: int) -> String:
 		time = str(minutes) + ":" + str(remaining_seconds)
 
 	return time
+
+
+func _on_level_select_screen_pressed() -> void:
+	print("Level Script: _on_level_select_screen_pressed() function start")
+	$ButtonClickedSound.play()
+	$ChangeSceneButton.disabled = true
+	Level.level_parameters.currentLevel = -1000
+	emit_signal("level_changed", "levelSelect")
+
+
+func _on_level_one_pressed() -> void:
+	print("Level Script: _on_level_one_screen_pressed() function start")
+	$ButtonClickedSound.play()
+	Level.level_parameters.currentLevel = 1
+	emit_signal("level_changed", "One")

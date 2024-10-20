@@ -1,13 +1,13 @@
-[gd_scene load_steps=5 format=2]
+[gd_scene load_steps=5 format=3 uid="uid://dn7wn8k7u85dx"]
 
-[ext_resource path="res://Level.gd" type="Script" id=1]
-[ext_resource path="res://assets/Video-Game-Power-Level-Up-B1-www.fesliyanstudios.com (1).wav" type="AudioStream" id=2]
-[ext_resource path="res://assets/StartMenuImage.PNG" type="Texture2D" id=3]
-[ext_resource path="res://assets/raleway24.tres" type="FontFile" id=4]
+[ext_resource type="Script" path="res://Level.gd" id="1"]
+[ext_resource type="AudioStream" uid="uid://b5gt2sswxsdqf" path="res://assets/Video-Game-Power-Level-Up-B1-www.fesliyanstudios.com (1).wav" id="2"]
+[ext_resource type="Texture2D" uid="uid://dptv83juc7w8c" path="res://assets/StartMenuImage.PNG" id="3"]
+[ext_resource type="FontFile" path="res://assets/raleway24.tres" id="4"]
 
 [node name="HighScoreScreen" type="Node2D"]
-position = Vector2( -4, -840 )
-script = ExtResource( 1 )
+position = Vector2(-4, -840)
+script = ExtResource("1")
 level_name = "HighScore"
 
 [node name="ColorRect" type="ColorRect" parent="."]
@@ -30,38 +30,31 @@ offset_bottom = 448.0
 text = "Main Menu"
 
 [node name="Camera2D" type="Camera2D" parent="."]
-position = Vector2( 950, 283 )
-current = true
+position = Vector2(950, 283)
 
 [node name="ButtonClickedSound" type="AudioStreamPlayer" parent="."]
-stream = ExtResource( 2 )
+stream = ExtResource("2")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2( 970, 291 )
-scale = Vector2( 3.28094, 2.62005 )
 z_index = -1
-texture = ExtResource( 3 )
+position = Vector2(970, 291)
+scale = Vector2(3.28094, 2.62005)
+texture = ExtResource("3")
 
 [node name="Label" type="Label" parent="."]
 offset_left = 736.0
 offset_top = -165.0
 offset_right = 1141.0
 offset_bottom = -113.0
-theme_override_fonts/font = ExtResource( 4 )
+theme_override_fonts/font = ExtResource("4")
 text = "Fastest Times"
-align = 1
+horizontal_alignment = 1
 uppercase = true
 
 [node name="ClickLabel" type="Label" parent="."]
 visible = false
 offset_right = 40.0
 offset_bottom = 14.0
-
-[node name="BackgroundTileMap" type="TileMap" parent="."]
-format = 1
-
-[node name="ItemTileMap" type="TileMap" parent="."]
-format = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="."]
 offset_left = 865.0
@@ -70,14 +63,11 @@ offset_right = 1234.0
 offset_bottom = 506.0
 
 [node name="PreviousLevel" type="Button" parent="HBoxContainer"]
-offset_right = 82.0
-offset_bottom = 50.0
+layout_mode = 2
 text = "Prev. Level"
 
 [node name="NextLevel" type="Button" parent="HBoxContainer"]
-offset_left = 86.0
-offset_right = 166.0
-offset_bottom = 50.0
+layout_mode = 2
 text = "Next Level"
 
 [connection signal="pressed" from="MainMenu" to="." method="_on_MainMenu_pressed"]

@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://ycxk73kamgrm"]
+
+[ext_resource type="Texture2D" uid="uid://dmfnukf6a3eb1" path="res://Entities/Shark/Splash.png" id="1_61jtu"]
+
+[node name="CPUParticles2D" type="CPUParticles2D"]
+visible = false
+texture = ExtResource("1_61jtu")
