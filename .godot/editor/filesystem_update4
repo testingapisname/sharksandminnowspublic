@@ -18,8 +18,6 @@ res://Entities/Boat/Boat.tscn
 res://ThreeLevel.tscn
 res://FourthLevel.tscn
 res://MainMenuLevel.tscn
-res://MainMenu.tscn
 res://GrassLevel.tscn
-res://SceneSwitcher.gd
 res://levelSelectLevel.tscn
 res://HighScoreScreenLevel.tscn

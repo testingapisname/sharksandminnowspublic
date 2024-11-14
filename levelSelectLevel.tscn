@@ -69,10 +69,43 @@ offset_right = 1290.0
 offset_bottom = 518.0
 
 [node name="LevelOne" type="Button" parent="."]
-offset_left = 636.0
-offset_top = 350.0
-offset_right = 784.0
-offset_bottom = 381.0
+offset_left = 644.0
+offset_top = 355.0
+offset_right = 792.0
+offset_bottom = 386.0
+text = "Level One"
+
+[node name="LevelOne2" type="Button" parent="."]
+offset_left = 807.0
+offset_top = 355.0
+offset_right = 955.0
+offset_bottom = 386.0
+text = "Level Two"
+
+[node name="LevelOne3" type="Button" parent="."]
+offset_left = 969.0
+offset_top = 355.0
+offset_right = 1117.0
+offset_bottom = 386.0
+text = "Level Three"
+
+[node name="LevelOne4" type="Button" parent="."]
+offset_left = 1138.0
+offset_top = 355.0
+offset_right = 1286.0
+offset_bottom = 386.0
+text = "Level Four"
+
+[node name="LevelOne5" type="Button" parent="."]
+offset_left = 644.0
+offset_top = 310.0
+offset_right = 792.0
+offset_bottom = 341.0
+text = "Level Five"
 
 [connection signal="pressed" from="MainMenu" to="." method="_on_MainMenu_pressed"]
 [connection signal="pressed" from="LevelOne" to="." method="_on_level_one_pressed"]
+[connection signal="pressed" from="LevelOne2" to="." method="_on_level_one_2_pressed"]
+[connection signal="pressed" from="LevelOne3" to="." method="_on_level_one_3_pressed"]
+[connection signal="pressed" from="LevelOne4" to="." method="_on_level_one_4_pressed"]
+[connection signal="pressed" from="LevelOne5" to="." method="_on_level_one_5_pressed"]

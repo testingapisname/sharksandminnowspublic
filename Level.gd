@@ -337,7 +337,6 @@ func minutes_and_seconds(seconds: int) -> String:
 
 	return time
 
-
 func _on_level_select_screen_pressed() -> void:
 	print("Level Script: _on_level_select_screen_pressed() function start")
 	$ButtonClickedSound.play()
@@ -345,9 +344,34 @@ func _on_level_select_screen_pressed() -> void:
 	Level.level_parameters.currentLevel = -1000
 	emit_signal("level_changed", "levelSelect")
 
-
 func _on_level_one_pressed() -> void:
 	print("Level Script: _on_level_one_screen_pressed() function start")
 	$ButtonClickedSound.play()
 	Level.level_parameters.currentLevel = 1
 	emit_signal("level_changed", "One")
+
+func _on_level_one_2_pressed() -> void:
+	print("Level Script: _on_level_one_2_screen_pressed() function start")
+	$ButtonClickedSound.play()
+	Level.level_parameters.currentLevel = 2
+	emit_signal("level_changed", "Two")
+
+
+func _on_level_one_3_pressed() -> void:
+	print("Level Script: _on_level_one_3_screen_pressed() function start")
+	$ButtonClickedSound.play()
+	Level.level_parameters.currentLevel = 3
+	emit_signal("level_changed", "Three")
+
+func _on_level_one_4_pressed() -> void:
+	print("Level Script: _on_level_one_4_screen_pressed() function start")
+	$ButtonClickedSound.play()
+	Level.level_parameters.currentLevel = 4
+	emit_signal("level_changed", "Four")
+
+
+func _on_level_one_5_pressed() -> void:
+	print("Level Script: _on_level_one_5_screen_pressed() function start")
+	$ButtonClickedSound.play()
+	Level.level_parameters.currentLevel = 5
+	emit_signal("level_changed", "Five")
