@@ -21,3 +21,8 @@ res://MainMenuLevel.tscn
 res://GrassLevel.tscn
 res://levelSelectLevel.tscn
 res://HighScoreScreenLevel.tscn
+res://Entities/Boat2/Boat2.tscn
+res://Entities/Boat/Boat.gd
+res://Entities/Shark/SharkStats.gd
+res://SceneSwitcher.gd
+res://SharkPlayer.gd

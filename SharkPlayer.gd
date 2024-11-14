@@ -78,21 +78,26 @@ func _physics_process(delta):
 	else:
 		velocity = velocity.lerp(Vector2.ZERO, friction)
 
-	# Apply movement
-	move_and_slide()
+	# Apply movement with move_and_slide, which now automatically uses the velocity
+	move_and_collide(velocity * delta)
 
+	# Handle direction for RayCast2D (if needed)
 	direction.x = Input.get_action_strength("ui_right") - Input.get_action_strength("ui_left")
 	direction.y = Input.get_action_strength("ui_down") - Input.get_action_strength("ui_up")
-		
+	
 	# If input is digital, normalize it for diagonal movement
 	if abs(direction.x) == 1 and abs(direction.y) == 1:
 		direction = direction.normalized()
-		
+
 	# Turn RayCast2D toward movement direction
 	if direction != Vector2.ZERO:
 		$RayCast2D.target_position = direction.normalized() * 8
+	
 	if not attack_playing:
 		animates_player(direction)
+
+
+
 
 func animates_player(direction: Vector2):
 	if direction != Vector2.ZERO:

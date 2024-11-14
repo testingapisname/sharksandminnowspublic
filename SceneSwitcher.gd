@@ -35,7 +35,7 @@ func handle_level_changed(current_level_name: String):
 			#Level.level_parameters.currentLevel += 1
 			next_level_name = "One"
 			Level.level_parameters.currentLevel = 1
-			SharkStats.health = 2
+			SharkStats.health = 10
 		#	print(next_level_name)
 		"desert":
 			next_level_name = "Grass"
@@ -80,7 +80,7 @@ func handle_level_changed(current_level_name: String):
 			#Level.level_parameters.currentLevel += 1
 			next_level_name = "One"
 			Level.level_parameters.currentLevel = 1
-			SharkStats.health = 2
+			SharkStats.health = 10
 		#	print(next_level_name)
 
 

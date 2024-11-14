@@ -202,48 +202,48 @@ func test_position(position: Vector2) -> bool:
 
 	# --- Main TileMap (Background or Ground) ---
 	var tilemap_rect = tilemap.get_used_rect()
-	print("Tilemap Bounds: ", tilemap_rect)
+	#print("Tilemap Bounds: ", tilemap_rect)
 
 	var cell_coord = tilemap.local_to_map(position)
-	print("Cell Coord:", cell_coord)
+	#print("Cell Coord:", cell_coord)
 
 	# Check if coordinates are within the tilemap bounds
 	if not tilemap.get_used_rect().has_point(cell_coord):
-		print("Error: Cell coordinates are out of bounds for main tilemap:", cell_coord)
+		#print("Error: Cell coordinates are out of bounds for main tilemap:", cell_coord)
 		return false
 
 	# Get the cell ID (type of tile) at the given coordinates in the main tilemap
 	var cell_type_id = tilemap.get_cell_source_id(cell_coord)
-	print("Main TileMap Cell Type ID:", cell_type_id)
+	#print("Main TileMap Cell Type ID:", cell_type_id)
 	
 	# Check for invalid tile (-1 indicates no tile at that position)
 	if cell_type_id == -1:
-		print("No valid tile at position in main tilemap:", cell_coord)
+		#print("No valid tile at position in main tilemap:", cell_coord)
 		return false
 
 	# Assuming grass and sand have specific tile IDs (adjust these IDs as per your tile setup)
 	var grass_id = 1  # Replace with actual grass tile ID
 	var sand_id = 3   # Replace with actual sand tile ID
 	var grass_or_sand = (cell_type_id == grass_id or cell_type_id == sand_id)
-	print("Grass or Sand:", grass_or_sand)
+	#print("Grass or Sand:", grass_or_sand)
 
 	# --- Water TileMap (Same as Main TileMap but checking for water) ---
 	var water_cell_coord = tilemap.local_to_map(position)
-	print("Water Cell Coord:", water_cell_coord)
+	#print("Water Cell Coord:", water_cell_coord)
 
 	# Check if coordinates are within the water tilemap bounds
 	if not tilemap.get_used_rect().has_point(water_cell_coord):
-		print("Error: Cell coordinates are out of bounds for water tilemap:", water_cell_coord)
+		#print("Error: Cell coordinates are out of bounds for water tilemap:", water_cell_coord)
 		return false
 
 	# Get the cell ID for the water tilemap
 	var water_type_id = tilemap.get_cell_source_id(cell_coord)
-	print("Water TileMap Cell Type ID:", water_type_id)
+	#print("Water TileMap Cell Type ID:", water_type_id)
 	
 	# Assuming water tiles have a specific ID (adjust accordingly)
 	var water_tile_id = 2  # Replace with actual water tile ID
 	var no_water = (water_type_id == -1 or water_type_id != water_tile_id)
-	print("No Water:", no_water)
+	#print("No Water:", no_water)
 
 
 	# Return true if the tile is grass or sand, and there are no trees or water

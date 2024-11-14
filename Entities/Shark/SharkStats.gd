@@ -1,7 +1,7 @@
 extends Node
 
 
-@export var max_health: int = 1
+@export var max_health: int = 10
 @onready var health = max_health: set = set_health
 
 signal no_health
