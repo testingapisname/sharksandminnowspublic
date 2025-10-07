@@ -18,9 +18,8 @@ text_editor/spaces_per_tab=4
 
 [autoload]
 
-Level="*res://Level.gd"
+Level="*res://LevelGlobals.gd"
 SharkStats="*res://Entities/Shark/SharkStats.gd"
-LevelGlobals="*res://LevelGlobals.gd"
 
 [display]
 

@@ -91,7 +91,7 @@ func _physics_process(delta):
 
 	# Turn RayCast2D toward movement direction
 	if direction != Vector2.ZERO:
-		$RayCast2D.target_position = direction.normalized() * 8
+		$RayCast2D.target_position = direction.normalized() * 40
 	
 	if not attack_playing:
 		animates_player(direction)

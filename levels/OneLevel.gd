@@ -6,6 +6,8 @@ var rng := RandomNumberGenerator.new()
 
 @onready var bg_tilemap  : TileMapLayer = $"MyMap/BackgroundTileMap"
 @onready var item_tilemap: TileMapLayer = $"MyMap/ItemTileMap"
+var level_cleared: bool = false
+
 
 func _ready() -> void:
 	print("🟢 OneLevel ready")
@@ -47,3 +49,24 @@ func instance_minnow() -> void:
 	print("🫧 Spawned minnow at:", m.global_position)
 	if m.has_method("arise"):
 		m.arise()
+func _process(_delta: float) -> void:
+	# Advance when all minnows are gone (run once)
+	if not level_cleared and Level.level_parameters.minnow_count <= 0:
+		level_cleared = true
+
+		# Decide the next level name.
+		# If you track currentLevel numerically, increment it:
+		Level.level_parameters.currentLevel += 1
+
+		var next_level_name := ""
+		match int(Level.level_parameters.currentLevel):
+			2: next_level_name = "TwoLevel"
+			3: next_level_name = "ThreeLevel"
+			4: next_level_name = "FourthLevel"
+			_: 
+				# fallback (replay OneLevel or go to LevelSelect)
+				next_level_name = "LevelSelectLevel"  # or "OneLevel"
+
+		# Tell SceneSwitcher to load it
+		print("🎉 Level cleared, loading:", next_level_name)
+		emit_signal("level_changed", next_level_name)

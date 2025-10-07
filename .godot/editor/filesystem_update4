@@ -27,3 +27,4 @@ res://MainMenuLevel.gd
 res://Entities/Boat/Boat.gd
 res://LevelGlobals.gd
 res://levels/OneLevel.gd
+res://SharkPlayer.gd

@@ -10,11 +10,10 @@ var cache: Dictionary = {}  # path -> PackedScene
 # Map friendly names to scene paths. Anything not here falls back to "res://<Name>.tscn".
 const SCENE_MAP := {
 	"MainMenuLevel":        "res://MainMenuLevel.tscn",
-	"LevelSelectLevel":     "res://levelselectlevel.tscn",
+	"LevelSelectLevel":     "res://levelSelectLevel.tscn", # <-- fix this line
 	"HighScoreScreenLevel": "res://HighScoreScreenLevel.tscn",
-	# Add explicit entries if your level files live in folders or have different filenames:
-	# "OneLevel": "res://levels/OneLevel.tscn",
-	# "TwoLevel": "res://levels/TwoLevel.tscn",
+	# If a level file lives in a folder or has a different filename, add it explicitly:
+	"OneLevel":             "res://OneLevel.tscn",         # (you already have this file)
 }
 
 func _ready() -> void:
