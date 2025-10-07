@@ -1,15 +1,20 @@
 [gd_scene load_steps=7 format=4 uid="uid://dtp6fg8t2fcpd"]
 
 [ext_resource type="AudioStream" uid="uid://b5gt2sswxsdqf" path="res://assets/Video-Game-Power-Level-Up-B1-www.fesliyanstudios.com (1).wav" id="1_m4mao"]
-[ext_resource type="Script" path="res://Level.gd" id="1_r8qe3"]
+[ext_resource type="Script" uid="uid://bbc4ggcqu4pha" path="res://levelselectlevel.gd" id="1_mwtyt"]
 [ext_resource type="Texture2D" uid="uid://dptv83juc7w8c" path="res://assets/StartMenuImage.PNG" id="2_p2ipo"]
 [ext_resource type="FontFile" path="res://assets/raleway24.tres" id="3_thl04"]
 [ext_resource type="TileSet" uid="uid://db4aqbct6acgh" path="res://assets/ItemNewSet.tres" id="5_uhcg4"]
 [ext_resource type="TileSet" uid="uid://ckb7ktu072s8t" path="res://assets/NewSet.tres" id="6_n4v2n"]
 
-[node name="LevelSelectLevel" type="Node2D"]
-position = Vector2(2595, 72)
-script = ExtResource("1_r8qe3")
+[node name="LevelSelectLevel" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 2595.0
+offset_top = 72.0
+offset_right = 2595.0
+offset_bottom = 72.0
+script = ExtResource("1_mwtyt")
 
 [node name="ColorRect" type="ColorRect" parent="."]
 visible = false
@@ -102,10 +107,3 @@ offset_top = 310.0
 offset_right = 792.0
 offset_bottom = 341.0
 text = "Level Five"
-
-[connection signal="pressed" from="MainMenu" to="." method="_on_MainMenu_pressed"]
-[connection signal="pressed" from="LevelOne" to="." method="_on_level_one_pressed"]
-[connection signal="pressed" from="LevelOne2" to="." method="_on_level_one_2_pressed"]
-[connection signal="pressed" from="LevelOne3" to="." method="_on_level_one_3_pressed"]
-[connection signal="pressed" from="LevelOne4" to="." method="_on_level_one_4_pressed"]
-[connection signal="pressed" from="LevelOne5" to="." method="_on_level_one_5_pressed"]

@@ -42,7 +42,9 @@ func _ready():
 	timer.set_one_shot(false)
 	add_child(timer)
 	timer.start()
-	print("Timer started")
+	#print("Timer started")
+	#if true:
+		#print("true")
 
 func _on_timer_timeout():
 	player = get_parent().get_node_or_null("SharkPlayer")
@@ -50,7 +52,7 @@ func _on_timer_timeout():
 	rng1.randomize()
 
 func moveBoatLeftandRight(delta):
-	print("Start moveBoatLeftandRight")
+	#print("Start moveBoatLeftandRight")
 	var movement = direction * speed * delta
 	var collision = move_and_collide(movement)
 
@@ -118,6 +120,8 @@ func animates_monster(direction):
 		# Choose idle animation based on last movement direction and play it
 		var animation = get_animation_direction(last_direction) + "_idle"
 		$AnimatedSprite2D.play(animation)
+	if true:
+		print(true)
 		
 func arise():
 	other_animation_playing = true

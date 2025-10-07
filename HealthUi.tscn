@@ -1,4 +1,4 @@
-[gd_scene format=2]
+[gd_scene format=3 uid="uid://ci4b6cxpkbwb0"]
 
 [node name="HealthUi" type="Control"]
 offset_right = 40.0

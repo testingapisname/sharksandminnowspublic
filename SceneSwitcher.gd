@@ -1,101 +1,80 @@
+# SceneSwitcher.gd
 extends Node
 
-
-var next_level = null
-
-const FADE_IN_TIME := 0.5
-const FADE_OUT_TIME := 5.5
-
 @onready var screen_fader: TextureRect = $FadeLayer/ScreenFader
-@onready var current_level = $GrassLevel
-@onready var anim = $AnimationPlayer
-var myString = "This thing"
+@onready var anim: AnimationPlayer = $AnimationPlayer
 
+var current_level: Node = null
+var cache: Dictionary = {}  # path -> PackedScene
+
+# Map friendly names to scene paths. Anything not here falls back to "res://<Name>.tscn".
+const SCENE_MAP := {
+	"MainMenuLevel":        "res://MainMenuLevel.tscn",
+	"LevelSelectLevel":     "res://levelselectlevel.tscn",
+	"HighScoreScreenLevel": "res://HighScoreScreenLevel.tscn",
+	# Add explicit entries if your level files live in folders or have different filenames:
+	# "OneLevel": "res://levels/OneLevel.tscn",
+	# "TwoLevel": "res://levels/TwoLevel.tscn",
+}
 
 func _ready() -> void:
-	print(myString)
-	screen_fader.fade_out()
-	screen_fader.fade_in()
-	#print(current_level)
-	current_level.connect("level_changed", Callable(self, "handle_level_changed"))
-	#print("Level Connected")
+	print("🟢 SceneSwitcher _ready")
+	await fade_out()
+	_switch_to_name("MainMenuLevel")  # initial scene (no await needed)
+	fade_in()                         # start fade-in without awaiting
 
-func handle_level_changed(current_level_name: String):
-	var next_level_name: String
-	print("Line 25" + current_level_name)
-	print("Line 26 " + str(Level.level_parameters.currentLevel))
-	#Level.level_parameters.currentLevel += 1
+func on_level_changed(next_level_name: String) -> void:
+	print("➡️ Switching to:", next_level_name)
+	await fade_out()
+	_switch_to_name(next_level_name)
+	await fade_in()
 
-	match current_level_name:
-		"mainmenu":
-			next_level_name = "Desert"
-		"GrassLevel":
-			#print(current_level_name)
-			print("GrassLevel")
-			#Level.level_parameters.currentLevel += 1
-			next_level_name = "One"
-			Level.level_parameters.currentLevel = 1
-			SharkStats.health = 10
-		#	print(next_level_name)
-		"desert":
-			next_level_name = "Grass"
-			SharkStats.health = 10
-		"MainMenuLevel":
-			next_level_name = "MainMenuLevelUp"
-			SharkStats.health = 10
-		#	print(next_level_name)
-		"HighScoreScreen":
-			next_level_name = "HighScoreScreen"
-			SharkStats.health = 10
-			if Level.level_parameters.score == 0:
-				next_level_name = "Grass"
-				Level.level_parameters.score = 1
-		"levelSelect":
-			next_level_name = "levelSelect"
-			SharkStats.health = 10
-		"OneLevel":
-		#	print(current_level_name)
-		#	print("level garbage")
-			Level.level_parameters.currentLevel += 1
-			next_level_name = "Two"
-			SharkStats.health = 10
-		#	print(next_level_name)
-		"TwoLevel":
-			print("Two Level: " + str(current_level_name))
-		#	print("level garbage")
-			Level.level_parameters.currentLevel = Level.level_parameters.currentLevel + 1
-			next_level_name = "Three"
-			SharkStats.health = 10
-		#	print(next_level_name)
-		"ThreeLevel":
-			print("Three Level: " + str(current_level_name))
-		#	print("level garbage")
-			Level.level_parameters.currentLevel += 1
-			next_level_name = "Fourth"
-			SharkStats.health = 10
-		#	print(next_level_name)
-		_:
-			#print(current_level_name)
-			print("No level name found garbage")
-			#Level.level_parameters.currentLevel += 1
-			next_level_name = "One"
-			Level.level_parameters.currentLevel = 1
-			SharkStats.health = 10
-		#	print(next_level_name)
+func _switch_to_name(name: String) -> void:
+	# Disconnect and remove current scene
+	if current_level != null:
+		if current_level.has_signal("level_changed"):
+			if current_level.is_connected("level_changed", Callable(self, "on_level_changed")):
+				current_level.disconnect("level_changed", Callable(self, "on_level_changed"))
+		current_level.queue_free()
+		current_level = null
 
+	var scene_path := _resolve_scene_path(name)
+	var packed := _get_or_load(scene_path)
+	if packed == null:
+		push_error("SceneSwitcher: failed to load scene at %s" % scene_path)
+		return
 
+	var next_scene := packed.instantiate()
+	add_child(next_scene)
+	current_level = next_scene
 
-	screen_fader.fade_out()
-	screen_fader.fade_in()
-	#print(next_level_name)
-	next_level = load("res://" + next_level_name + "Level.tscn").instantiate()
-	print("Next Level 77 "+ str(next_level))
-	add_child(next_level)
-	next_level.connect("level_changed", Callable(self, "handle_level_changed"))
-	transfer_data_between_scenes(current_level, next_level)
-	current_level.cleanup()
-	current_level = next_level
-	next_level = null
+	# Auto-wire level_changed if present
+	if current_level.has_signal("level_changed"):
+		current_level.connect("level_changed", Callable(self, "on_level_changed"))
 
-func transfer_data_between_scenes(old_scene, new_scene):
-	new_scene.load_level_parameters(old_scene.level_parameters)
+func _resolve_scene_path(name: String) -> String:
+	if SCENE_MAP.has(name):
+		return String(SCENE_MAP[name])
+	# Fallback guess
+	return "res://%s.tscn" % name
+
+func _get_or_load(path: String) -> PackedScene:
+	if cache.has(path):
+		return cache[path]
+	var res := load(path)
+	if res is PackedScene:
+		cache[path] = res
+		return res
+	return null
+
+func fade_out() -> void:
+	if screen_fader.has_method("fade_out"):
+		screen_fader.fade_out()
+	anim.play("fade_out")
+	await anim.animation_finished
+
+func fade_in() -> void:
+	if screen_fader.has_method("fade_in"):
+		screen_fader.fade_in()
+	anim.play("fade_in")
+	await anim.animation_finished

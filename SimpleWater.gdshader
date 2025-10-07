@@ -22,7 +22,7 @@ void fragment() {
     float blended_noise = mix(random_noise1, random_noise2, 0.5); // Blend evenly for more randomness
 
     // Create a wave offset using the blended noise and sine wave for added randomness
-    float wave_offset = sin(UV.y * 10.0 + TIME * wave_speed + blended_noise) * wave_amplitude; 
+    float wave_offset = sin(UV.y * 10.0 + TIME * wave_speed + blended_noise) * wave_amplitude;
 
     // Add the wave effect to the base scroll values to create more natural movement
     vec2 scroll = scroll_base + vec2(wave_offset, wave_offset * 0.5); // Adjust the scroll direction with wave effect

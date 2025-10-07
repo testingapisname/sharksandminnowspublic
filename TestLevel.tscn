@@ -1,6 +1,6 @@
 [gd_scene load_steps=9 format=4 uid="uid://c8m4tvmi53d6v"]
 
-[ext_resource type="Script" path="res://Level.gd" id="1_iwkxl"]
+[ext_resource type="Script" uid="uid://d30sbdvaxhm24" path="res://Level.gd" id="1_iwkxl"]
 [ext_resource type="PackedScene" uid="uid://ogwcsn0hdtw6" path="res://Entities/Shark/SharkPlayer.tscn" id="2_p5els"]
 [ext_resource type="PackedScene" uid="uid://bwh334sk8pteg" path="res://Entities/Minnow/Minnow.tscn" id="2_u51nd"]
 [ext_resource type="AudioStream" uid="uid://2wv6pfa4i7o5" path="res://assets/Beachside_-_Festival.mp3" id="3_ceyi7"]

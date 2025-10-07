@@ -1,7 +1,7 @@
 [gd_scene load_steps=9 format=4 uid="uid://bbjk7nga87gp5"]
 
 [ext_resource type="AudioStream" uid="uid://b5gt2sswxsdqf" path="res://assets/Video-Game-Power-Level-Up-B1-www.fesliyanstudios.com (1).wav" id="1"]
-[ext_resource type="Script" path="res://Level.gd" id="1_yfdhj"]
+[ext_resource type="Script" uid="uid://d30sbdvaxhm24" path="res://Level.gd" id="1_yfdhj"]
 [ext_resource type="PackedScene" uid="uid://ogwcsn0hdtw6" path="res://Entities/Shark/SharkPlayer.tscn" id="2"]
 [ext_resource type="PackedScene" uid="uid://dlqgtfau7y6f2" path="res://Entities/Boat2/Boat2.tscn" id="2_8cg3a"]
 [ext_resource type="TileSet" uid="uid://db4aqbct6acgh" path="res://assets/ItemNewSet.tres" id="3"]

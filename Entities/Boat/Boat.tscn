@@ -1,6 +1,6 @@
 [gd_scene load_steps=13 format=3 uid="uid://nihcel3cftdc"]
 
-[ext_resource type="Script" path="res://Entities/Boat/Boat.gd" id="1"]
+[ext_resource type="Script" uid="uid://cmv4lj740mqxk" path="res://Entities/Boat/Boat.gd" id="1"]
 [ext_resource type="AudioStream" uid="uid://dp5by4tmid0dn" path="res://assets/MinnowScream.mp3" id="2"]
 [ext_resource type="Texture2D" uid="uid://v7u3jurt50nm" path="res://Entities/Boat/BoatRightLarge2.png" id="3"]
 [ext_resource type="Texture2D" uid="uid://btmwptaccgsao" path="res://Entities/Boat/BoatRightLarge.png" id="4"]
@@ -227,7 +227,7 @@ tracks/1/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_cbhk7"]
 _data = {
-"hit": SubResource("2")
+&"hit": SubResource("2")
 }
 
 [node name="Boat" type="CharacterBody2D"]
@@ -256,7 +256,7 @@ wait_time = 0.08
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
-"": SubResource("AnimationLibrary_cbhk7")
+&"": SubResource("AnimationLibrary_cbhk7")
 }
 
 [node name="DeadMinnow" type="AudioStreamPlayer2D" parent="."]

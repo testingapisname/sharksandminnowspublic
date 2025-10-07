@@ -1,6 +1,6 @@
 [gd_scene load_steps=8 format=3 uid="uid://dd757tubj7ouv"]
 
-[ext_resource type="Shader" path="res://SimpleWater.gdshader" id="1_44xi5"]
+[ext_resource type="Shader" uid="uid://ss1utsm2se4u" path="res://SimpleWater.gdshader" id="1_44xi5"]
 [ext_resource type="Texture2D" uid="uid://dwo1bwqbbrfd3" path="res://assets/Godot_icon.svg" id="2_eraap"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_pmmn7"]
@@ -21,6 +21,8 @@ noise = SubResource("FastNoiseLite_pekfa")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vbg7u"]
 shader = ExtResource("1_44xi5")
+shader_parameter/noise = SubResource("NoiseTexture2D_si6mw")
+shader_parameter/noise2 = SubResource("NoiseTexture2D_8ue5k")
 shader_parameter/scroll_base = Vector2(0.05, 0.05)
 shader_parameter/scroll2_base = Vector2(-0.05, -0.05)
 shader_parameter/distortion_strength = 0.0
@@ -30,8 +32,6 @@ shader_parameter/light_start = 0.275
 shader_parameter/light_end = 0.4
 shader_parameter/wave_speed = 1.0
 shader_parameter/wave_amplitude = 0.02
-shader_parameter/noise = SubResource("NoiseTexture2D_si6mw")
-shader_parameter/noise2 = SubResource("NoiseTexture2D_8ue5k")
 
 [node name="WaterMovement" type="Sprite2D"]
 z_index = 1

@@ -1,7 +1,7 @@
 [gd_scene load_steps=9 format=3 uid="uid://v55vd2kb4n1"]
 
-[ext_resource type="PackedScene" uid="uid://y2g8rlq48neb" path="res://GrassLevel.tscn" id="1"]
-[ext_resource type="Script" path="res://SceneSwitcher.gd" id="2"]
+[ext_resource type="PackedScene" uid="uid://y2g8rlq48neb" path="res://MainMenuLevel.tscn" id="1"]
+[ext_resource type="Script" uid="uid://cg37t8r67e4wd" path="res://SceneSwitcher.gd" id="2"]
 [ext_resource type="PackedScene" uid="uid://cx0iavo8ng274" path="res://ScreenFader.tscn" id="3"]
 
 [sub_resource type="Animation" id="1"]
@@ -38,8 +38,8 @@ tracks/0/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_53bmp"]
 _data = {
-"fade_in": SubResource("1"),
-"fade_out": SubResource("2")
+&"fade_in": SubResource("1"),
+&"fade_out": SubResource("2")
 }
 
 [sub_resource type="Gradient" id="3"]
@@ -64,12 +64,12 @@ offset_right = -0.535767
 mouse_filter = 2
 color = Color(0, 0, 0, 0)
 
-[node name="GrassLevel" parent="." instance=ExtResource("1")]
-level_name = "GrassLevel"
+[node name="MainMenuLevel" parent="." instance=ExtResource("1")]
+script = null
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
-"": SubResource("AnimationLibrary_53bmp")
+&"": SubResource("AnimationLibrary_53bmp")
 }
 
 [node name="FadeLayer" type="CanvasLayer" parent="."]

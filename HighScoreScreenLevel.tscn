@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://dn7wn8k7u85dx"]
 
-[ext_resource type="Script" path="res://Level.gd" id="1"]
+[ext_resource type="Script" uid="uid://d30sbdvaxhm24" path="res://Level.gd" id="1"]
 [ext_resource type="AudioStream" uid="uid://b5gt2sswxsdqf" path="res://assets/Video-Game-Power-Level-Up-B1-www.fesliyanstudios.com (1).wav" id="2"]
 [ext_resource type="Texture2D" uid="uid://dptv83juc7w8c" path="res://assets/StartMenuImage.PNG" id="3"]
 [ext_resource type="FontFile" path="res://assets/raleway24.tres" id="4"]

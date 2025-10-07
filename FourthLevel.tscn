@@ -1,7 +1,7 @@
 [gd_scene load_steps=7 format=4 uid="uid://bf64vom36gng0"]
 
 [ext_resource type="TileSet" uid="uid://ckb7ktu072s8t" path="res://assets/NewSet.tres" id="1"]
-[ext_resource type="Script" path="res://Level.gd" id="1_xqu4j"]
+[ext_resource type="Script" uid="uid://d30sbdvaxhm24" path="res://Level.gd" id="1_xqu4j"]
 [ext_resource type="TileSet" uid="uid://db4aqbct6acgh" path="res://assets/ItemNewSet.tres" id="2"]
 [ext_resource type="AudioStream" uid="uid://b5gt2sswxsdqf" path="res://assets/Video-Game-Power-Level-Up-B1-www.fesliyanstudios.com (1).wav" id="3"]
 [ext_resource type="AudioStream" uid="uid://2wv6pfa4i7o5" path="res://assets/Beachside_-_Festival.mp3" id="4"]

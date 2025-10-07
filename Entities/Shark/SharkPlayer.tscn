@@ -1,6 +1,6 @@
 [gd_scene load_steps=31 format=3 uid="uid://ogwcsn0hdtw6"]
 
-[ext_resource type="Script" path="res://SharkPlayer.gd" id="1"]
+[ext_resource type="Script" uid="uid://cfqxshcw32efx" path="res://SharkPlayer.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://kil515si0el0" path="res://Entities/Shark/shark_left_attack_02.png" id="2"]
 [ext_resource type="Texture2D" uid="uid://cws1wgrf7arrk" path="res://Entities/Shark/shark_left_idle_02.png" id="3"]
 [ext_resource type="Texture2D" uid="uid://cmjwjf0tkg1dd" path="res://Entities/Shark/shark_down_idle_01.png" id="4"]
@@ -22,9 +22,9 @@
 [ext_resource type="AudioStream" uid="uid://c60snhsowl6xj" path="res://assets/SwimSoundShort.mp3" id="20"]
 [ext_resource type="Texture2D" uid="uid://cu6v5ibtxfaj7" path="res://Entities/Shark/ChainSkin_shark_right_idle_01.png" id="21"]
 [ext_resource type="Texture2D" uid="uid://cwy2f3f74wewb" path="res://Entities/Shark/ChainSkin_shark_right_idle_02.png" id="22"]
-[ext_resource type="PackedScene" path="res://HealthUi.tscn" id="23"]
-[ext_resource type="Script" path="res://HealthUi.gd" id="24"]
-[ext_resource type="Script" path="res://Entities/Shark/SharkStats.gd" id="25"]
+[ext_resource type="PackedScene" uid="uid://ci4b6cxpkbwb0" path="res://HealthUi.tscn" id="23"]
+[ext_resource type="Script" uid="uid://ddsr6lx5iysrg" path="res://HealthUi.gd" id="24"]
+[ext_resource type="Script" uid="uid://f86ywh6qm7k8" path="res://Entities/Shark/SharkStats.gd" id="25"]
 [ext_resource type="PackedScene" uid="uid://ycxk73kamgrm" path="res://cpu_particles_2d.tscn" id="26_gtakw"]
 
 [sub_resource type="Animation" id="3"]
@@ -44,7 +44,7 @@ tracks/0/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_nph8i"]
 _data = {
-"Hit": SubResource("3")
+&"Hit": SubResource("3")
 }
 
 [sub_resource type="SpriteFrames" id="2"]
@@ -197,12 +197,13 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="1"]
 size = Vector2(20, 14)
 
-[node name="SharkPlayer" type="CharacterBody2D"]
+[node name="SharkPlayer" type="CharacterBody2D" groups=["SharkGroup"]]
+texture_filter = 1
 script = ExtResource("1")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
-"": SubResource("AnimationLibrary_nph8i")
+&"": SubResource("AnimationLibrary_nph8i")
 }
 
 [node name="Camera2D" type="Camera2D" parent="."]

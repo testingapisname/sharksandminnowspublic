@@ -3,6 +3,9 @@ extends Node2D
 signal level_changed(level_name)
 
 var minnow_scene = preload("res://Entities/Minnow/Minnow.tscn")
+@onready var bg_tilemap: TileMapLayer   = %BackgroundTileMap
+@onready var item_tilemap: TileMapLayer = %ItemTileMap
+
 
 @export var spawn_area_minnows : Rect2 = Rect2(0, 0, 0, 0)
 var shallowReachedCount = 0
@@ -36,7 +39,7 @@ var tilemap : TileMapLayer
 var tree_tilemap : TileMapLayer
 var rng = RandomNumberGenerator.new()
 
-@export var level_name: String = "level"
+@export var level_name: String = "GrassLevel"
 
 var level_parameters := {
 	"clicks": 0,
@@ -52,6 +55,11 @@ func _ready() -> void:
 	var parent_node = get_parent()
 	#print("Get Parent Name: " + parent_node.name)
 	print_tree_pretty()
+	var level_autoload := get_node_or_null("/root/Level")
+	if level_autoload:
+		load_level_parameters(Level.level_parameters)  # ← this will spawn
+	else:
+		push_error("Autoload '/root/Level' not found; cannot load parameters.")
 
 	# Check the name of the parent node or some condition to determine if the level is the one you want
 	print("The current level is : " + str(Level.level_parameters.currentLevel))
@@ -71,29 +79,22 @@ func _ready() -> void:
 			print("Error: Item TileMap is not initialized.")
 	else:
 		print("This level does not require loading TileMapLayers.")
+		# ✅ make sure minnows spawn
+	var lvl := get_node_or_null("/root/Level")
+	if lvl:
+		load_level_parameters(Level.level_parameters)
+	else:
+		push_error("Autoload '/root/Level' not found")
+
 
 func get_tilemaps() -> Array:
 	print("Level Script: get_tilemaps() function start")
-	
-	# Print the current scene name for debugging
-	var current_scene_name = get_tree().get_current_scene().name
-	print("Current Scene Name: ", current_scene_name)
-	
-	# Check if the current scene is the fastest times scene
-	if current_scene_name == "HighScoreScreenLevel":  # Replace with your actual scene name
-		print("Skipping tilemap loading for Fastest Times scene.")
+	var bg := get_node_or_null("MyMap/BackgroundTileMap") as TileMapLayer
+	var it := get_node_or_null("MyMap/ItemTileMap") as TileMapLayer
+	if bg == null or it == null:
+		push_error("TileMaps missing. bg=%s it=%s. Check paths under this scene." % [str(bg), str(it)])
 		return []
-	# Get the current level node
-	var level_node = get_parent().get_node(get_level())
-	
-	# Access the tile maps explicitly
-	var background_tile_map = level_node.get_node("MyMap/BackgroundTileMap") as TileMapLayer
-	var item_tile_map = level_node.get_node("MyMap/ItemTileMap") as TileMapLayer
-
-	print("Using Level Node - Background TileMap:", background_tile_map)
-	print("Using Level Node - Item TileMap:", item_tile_map)
-	return [background_tile_map, item_tile_map]
-
+	return [bg, it]
 
 
 func load_level_parameters(new_level_parameters: Dictionary):
@@ -119,22 +120,24 @@ func load_level_parameters(new_level_parameters: Dictionary):
 			fastestScoresItemList.add_item("Level One: " + str(minutes_and_seconds(int(time))))
 		return
 	if level_name == "OneLevel":
-		print("In testlevel if levelname")
-		print(level_name)
-		tilemaps = get_tilemaps()
-		tilemap = tilemaps[0]
-		tree_tilemap = tilemaps[1]
+		print("Spawning for OneLevel")
+		if bg_tilemap == null or item_tilemap == null:
+			push_error("TileMaps missing: bg=%s item=%s" % [str(bg_tilemap), str(item_tilemap)])
+			return
+
+		# If you still use 'tilemap'/'tree_tilemap' elsewhere, set them here:
+		tilemap      = bg_tilemap
+		tree_tilemap = item_tilemap
+
 		for i in range(Level.level_parameters.minnow_count):
 			y = -200
 			x += -50
 			instance_minnow(x, y, level_parameters)
+
 	if level_name == "level":
 		print("Level Select")
 	else:
 		print(level_name)
-		tilemaps = get_tilemaps()
-		tilemap = tilemaps[0]
-		tree_tilemap = tilemaps[1]
 		for i in range(Level.level_parameters.minnow_count):
 			y = 200
 			x += 50
@@ -159,42 +162,34 @@ func get_level() -> String:
 func _process(delta):
 	if Level.level_parameters.minnow_count == 0:
 		print("Emit Level Change on Minnow Count = 0")
-		emit_signal("level_changed", level_name)
+		print("Emitting level_changed with: OneLevel")
+		emit_signal("level_changed", "OneLevel")
 	if SharkStats.health < 1:
 		emit_signal("level_changed", "level")
 
-func instance_minnow(x, y, level_parameters):
-	print("Level Script: instance_minnow() function start")
+func instance_minnow(_x, _y, _params) -> void:
+	print("Level Script: instance_minnow()")
+	if minnow_scene == null:
+		push_error("Minnow scene failed to preload"); return
+
 	var minnow = minnow_scene.instantiate()
-	
-	if get_level() == "OneLevel":
-		print("get_level() returned OneLevel")
-		spawn_area = Rect2(0, 0, 155, 85)
-	elif get_level() == "TwoLevel":
-		spawn_area = Rect2(0, 0, 155, 85)
-	elif get_level() == "ThreeLevel":
-		spawn_area = Rect2(0, 0, 155, 85)
-	else:
-		spawn_area = Rect2(0, 0, 155, 85)
+	spawn_area = Rect2(-500, -300, 1000, 600)
 
-	var valid_position = false
-	var attempt_count = 0
-	var max_attempts = 100  # Set a limit to avoid infinite looping
+	var px = spawn_area.position.x + rng.randf_range(0.0, spawn_area.size.x)
+	var py = spawn_area.position.y + rng.randf_range(0.0, spawn_area.size.y)
+	minnow.position = Vector2(px, py)
 
-	while not valid_position and attempt_count < max_attempts:
-		minnow.position.x = spawn_area.position.x + rng.randf_range(0, spawn_area.size.x)
-		minnow.position.y = spawn_area.position.y + rng.randf_range(0, spawn_area.size.y)
-		
-		# Add a check for the position (assuming test_position() returns true if valid)
-		valid_position = test_position(minnow.position)
-		attempt_count += 1
-		
-		if attempt_count >= max_attempts:
-			print("Warning: Max attempts to find a valid spawn position reached.")
-			valid_position = true  # Exit the loop if the max attempts are reached
+	minnow.z_index = 100         # make sure it's above water
+	minnow.modulate = Color(1,0,0)  # temp: bright red to see it
 
 	add_child(minnow)
-	minnow.arise()
+	print("Spawned minnow at:", minnow.global_position)
+
+	if minnow.has_method("arise"):
+		minnow.arise()
+
+
+
 
 
 func test_position(position: Vector2) -> bool:
@@ -247,7 +242,8 @@ func test_position(position: Vector2) -> bool:
 
 
 	# Return true if the tile is grass or sand, and there are no trees or water
-	return grass_or_sand and no_water
+	#return grass_or_sand and no_water
+	return true
 
 
 

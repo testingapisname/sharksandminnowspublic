@@ -1,7 +1,7 @@
 [gd_scene load_steps=9 format=4 uid="uid://bvmsxen1tqk10"]
 
 [ext_resource type="PackedScene" uid="uid://ogwcsn0hdtw6" path="res://Entities/Shark/SharkPlayer.tscn" id="1"]
-[ext_resource type="Script" path="res://Level.gd" id="1_j4ixa"]
+[ext_resource type="Script" uid="uid://diaciov0ewnkf" path="res://levels/OneLevel.gd" id="1_rnyti"]
 [ext_resource type="PackedScene" uid="uid://dlqgtfau7y6f2" path="res://Entities/Boat2/Boat2.tscn" id="2_lnu33"]
 [ext_resource type="TileSet" uid="uid://db4aqbct6acgh" path="res://assets/ItemNewSet.tres" id="3"]
 [ext_resource type="TileSet" uid="uid://ckb7ktu072s8t" path="res://assets/NewSet.tres" id="4"]
@@ -11,7 +11,7 @@
 
 [node name="OneLevel" type="Node2D"]
 position = Vector2(-2035, -1474)
-script = ExtResource("1_j4ixa")
+script = ExtResource("1_rnyti")
 
 [node name="Boat2" parent="." instance=ExtResource("2_lnu33")]
 z_index = 1
